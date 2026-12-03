@@ -141,3 +141,40 @@ Checks on the round-4 build (commit fe9ab98, test build md5 4c6d20e45d9ed00a8d71
 - Children with/without neckwear (tools/kidnw.js): 288/288 back views identical. Gate byte-identical; perr clean.
 
 Full test set on the round-4 build (md5 4c6d20e45d9ed00a8d71a64cdb8ddbd2 before and after): ALL PASSED (wip/beard/out/run_all.txt).
+
+## Round 5: fourth independent review (origin/review/beard-back-4 f7d80b4, wip/beard/review4*)
+Finding: D1 a Bandana on Short or Teen (both bodies) leaves a 1-row line of background each side of the neck at row 51, behind and 3/4 behind
+(enclosed when side hair hangs past the nape; an open notch when bald). Doubtful: on Small, one dark pixel at row 83 col 43.
+
+Cause (traced): on the short body the head sinks into the shoulders (hSink), and the cut raised by what goes round the neck is moved down with
+it, to the row the head rests on (yc-1, just above the collar). The bandana's back is drawn in place (bottom on the collar's top row), so the
+sunk head hides its band and only its 4-px knot shows on that row; the cut took the whole width of the nape there and the head match was told
+not to grow, so background was shut in between head and collar. Regular is not affected: there the base cut (the collar's rise) already
+covers the rest row and the rows above open to the background beside the neck. Scarf and Muffler are drawn wider than the nape on that row.
+
+Fix (viewCollarBack and the head match's cut test), the rule "whatever raises the cut must cover what it cuts": on the row the head rests on,
+when it lies above the collar's own cut line (only on the short body), what goes round the neck is not cut into the nape: its pixels are laid
+on the nape where it covers it, and the rest of the row is as without neckwear (the nape stays; the head match grows where it would without).
+Laying the pixels on the nape instead of cutting a hole matters at 3/4 behind, which turns the head and the body each by its own columns:
+a hole cut in the back view came out a column off the knot (one 1-px hole, lone knot pixels on Afro). Rows higher up are unchanged.
+Tried and dropped: (a) cutting the nape only where neckwear covers on every raised row (Regular kept fragments of nape beside the band and got
+1-px holes at 3/4); (b) turning neckwear with the head at 3/4 (25 pictures with holes against the collar).
+
+Doubtful pixel on Small (row 83 col 43): the nape's own right-hand line (the shaded side's edge line, as every part is drawn) on its bottom
+row above the collar; main hid it under its hair band. Present since round 1 at Small; unchanged here.
+
+Checks on the round-5 build (commit 7f90b1f, test build md5 bc7e7a75a0c26f89db573577301824ad), main = 2873d377:
+- Reviewer-4 neckwear focus (nw4.js, 5040): front 0, new enclosed holes 0 (round 4: 132), cmp4 specks 0, outline.py holes 0, midgap 0.
+  Bandana against no neckwear at Short/Teen (tools/bnone.js, 672 looks x 2 views): the bandana adds only its knot on row 51 (395), nothing (186,
+  under hair), or row 51 plus rows 54/72 on today's body (the front-drawn bandana's own pixels below the collar, as before).
+- Reviewer-4 full set (rv4.js: cast, random, sweep, covers, posed; 8024): 1465 differ, front 0, holes 1 (sw_Flicked pregnant s0h1: the
+  colour-sharing hole the reviewer explained), midgap 3 (Charles and p4_02 "reach", 1 px, head-turn). cmp4 specks 22 pictures: the Small row-83
+  line (18) and s0h1/s1h2 colour pairs (Curly+Tie on Frank teen, Ringlets+Beanie+Scarf), Timi-crop small 1 px.
+- Reviewer-3 sets (3956): 373 differ, front 0, holes 7 (the explained posed ones), outline_hair 17 (as round 4); the Bandana Short/Teen gaps gone.
+- Long-hair sweep: identical to round 4. Review-2 shots: front 0, outline_hair 8, holes 9 (colour pairs). Colour matrix: as round 4.
+  Cast+random 592: 51 differ, holes 0. Head x neckwear 9600: holes 0; vs round 4 only Bandana at Short/Teen (512 pictures, rows 50-52).
+  Identity 724: 56 differ, holes 0; vs round 4 only rnd_53 (Short, Bandana: the knot on the nape instead of the collar's rise showing).
+  Children with/without neckwear 288/288 identical. Posed: plain canvas only the Tied/Aged tilt case; stage sway noise as round 4.
+- Gate byte-identical; perr clean.
+
+Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before and after): ALL PASSED (wip/beard/out/run_all.txt).

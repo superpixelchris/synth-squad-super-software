@@ -1,8 +1,9 @@
-# compose.py DIR A B OUT.png LH CS PS R3 : beard.png, main | now, 6x: the third review's cases first (R3: dir with r3M/, r3N/ (review3_tools/r3.js, main and now) and swM/, swN/
+# compose.py DIR A B OUT.png LH CS PS R3 R5 : beard.png, main | now, 6x: the fourth review's cases first (R5: dir with nwM/, nwN/ (review4_tools/nw4.js), v4M/, v4N/ (rv4.js),
+# smM/, smN/ (tools/small1.js); R3: dir with r3M/, r3N/ (review3_tools/r3.js, main and now) and swM/, swN/
 # (review3_tools/sweep.js); CS: dir with main/ and br/ of review2_tools/shots.js; PS: the same for tools/posed.js; LH unused now), then the pictures of tools/shots.js for builds A (main) and B (now) in DIR.
 import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-D, A, B, OUT, LH, CS, PS, R3 = sys.argv[1:9]; S = 6; BG = (205, 205, 212)
+D, A, B, OUT, LH, CS, PS, R3, R5 = sys.argv[1:10]; S = 6; BG = (205, 205, 212)
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20); FB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)
 def tile(tag, name, v, crop):
     im = Image.open(os.path.join(D, '%s_%s_%d.png' % (tag, name, v))).convert('RGBA').crop(crop)
@@ -17,15 +18,19 @@ def tile2(path, crop):
 def ch2(a, b):
     return int((np.array(Image.open(a).convert('RGBA')) != np.array(Image.open(b).convert('RGBA'))).any(2).sum())
 cols2 = ['behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now']; rows = []
-for base, f, sz, lab in [(R3, 'sw/o_Sophia-long_-_Sophia_regular_r1_h3_s5', 'regular', 'D1 Sophia long on Sophia, Regular, new body'), (R3, 'sw/o_Sophia-long_-_Darrick_regular_r0_h3_s5', 'regular', "D1 Sophia long on Darrick, Regular, today's body"),
-                         (R3, 'sw/o_Sophia-long_-_Jowly_child_r1_h3_s5', 'child', 'D1 Sophia long on Jowly, Child'), (R3, 'sw/o_Sophia-long_-_Frank_small_r1_h3_s5', 'small', 'D1 Sophia long on Frank, Small child'),
-                         (R3, 'r3/lh_Tied_Bandana_Cleft_regular_r1', 'regular', 'D2 Tied + bandana on Cleft, Regular, new body'), (R3, 'r3/lh_Tied_Scarf_Jowly_regular_r0', 'regular', "D2 Tied + scarf on Jowly, Regular, today's body"),
-                         (R3, 'r3/lh_Tied_-_Darrick_regular_r1', 'regular', 'D2 Tied on Darrick, Regular, new body'),
-                         (CS, 'cast_Charles_regular_new', 'regular', 'Charles preset, Regular, new body'), (CS, 'cast_Charles_short_old', 'short', "Charles preset, Short, today's body"),
-                         (R3, 'r3/prnd2_06_up', 'child', 'D3 Tied on Aged, Child, arms raised (your call)'), (PS, 'ps0_Tied_Aged_regular_b', 'regular', 'Tied on Aged, Regular, head tilted (your call)')]:
-    cr = CR[sz]; P = lambda k, v: os.path.join(base, k, '%s_%d.png' % (f, v)) if '/' not in f else os.path.join(base, f.split('/')[0] + ('M' if k == 'main' else 'N'), '%s_%d.png' % (f.split('/')[1], v))
+J = lambda *p: os.path.join(*p)
+for dm, dn, f, sz, lab in [(J(R5, 'nwM'), J(R5, 'nwN'), 'nw_Bandana_Bob_Long_short_r1', 'short', 'D1 Bandana + Bob, Long head, Short, new body'),
+                           (J(R5, 'nwM'), J(R5, 'nwN'), 'nw_Bandana_Feathered_Oval_teen_r1', 'teen', 'D1 Bandana + Feathered, Oval head, Teen'),
+                           (J(R5, 'nwM'), J(R5, 'nwN'), 'nw_Bandana_Asymmetric_Oval_short_r0', 'short', "D1 Bandana + Asymmetric, Oval, Short, today's body"),
+                           (J(R5, 'nwM'), J(R5, 'nwN'), 'nw_Bandana_-bald-_Long_short_r1', 'short', 'D1 Bandana, bald, Long head, Short (was an open notch)'),
+                           (J(R5, 'v4M'), J(R5, 'v4N'), 'cv_Darrick-swept_Cap-Bandana_Sophia_short_r1_s1_h3', 'short', 'D1 Cap + Bandana, Darrick swept, Short'),
+                           (J(R5, 'nwM'), J(R5, 'nwN'), 'nw_Bandana_Bob_Long_regular_r1', 'regular', 'Bandana + Bob at Regular (unchanged since round 4)'),
+                           (J(R5, 'smM'), J(R5, 'smN'), 'kn_Bob_Jowly_small_-', 'small', 'Small: the nape side line at row 83 (doubtful, explained)'),
+                           (J(CS, 'main'), J(CS, 'br'), 'cast_Charles_regular_new', 'regular', 'Charles preset, Regular, new body'), (J(CS, 'main'), J(CS, 'br'), 'cast_Charles_short_old', 'short', "Charles preset, Short, today's body"),
+                           (J(R3, 'r3M'), J(R3, 'r3N'), 'prnd2_06_up', 'child', 'D3 Tied on Aged, Child, arms raised (your call)'), (J(PS, 'main'), J(PS, 'br'), 'ps0_Tied_Aged_regular_b', 'regular', 'Tied on Aged, Regular, head tilted (your call)')]:
+    cr = CR[sz]; P = lambda k, v: J(dm if k == 'main' else dn, '%s_%d.png' % (f, v))
     rows.append((lab, [tile2(P('main', 4), cr), tile2(P('br', 4), cr), tile2(P('main', 3), cr), tile2(P('br', 3), cr)], 'now vs main: %d / %d px' % (ch2(P('main', 4), P('br', 4)), ch2(P('main', 3), P('br', 3)))))
-blocks.append(('Third review: Sophia long (D1) and Tied (D2) edges, Charles, then the two cases for you (D3, head tilted): main | now', cols2, rows))
+blocks.append(('Fourth review: Bandana on Short and Teen (D1), Charles, then the two cases for you (D3, head tilted): main | now', cols2, rows))
 cols3 = ['front (now)', 'behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now']; rows = []
 for n, sz, lab in [('col_Ringlets_regular_s0h1', 'regular', 'Ringlets, Regular (darkest skin, dark brown hair)'), ('col_Ringlets_child_s0h1', 'child', 'Ringlets, Child (darkest skin, dark brown hair)'),
                    ('col_Flicked_regular_s0h1', 'regular', 'Flicked, Regular (darkest skin, dark brown hair)'), ('col_Flicked_child_s0h1', 'child', 'Flicked, Child (darkest skin, dark brown hair)'),
