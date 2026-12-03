@@ -81,7 +81,7 @@ today's body in regular rows; the new body (rig2Items) and the tidy pass then re
 so "what lies under" is not known there: it closed off new holes (rnd2_12 22 px, Charles 3/4 behind 3-4 px).
 
 Checks on the round-3 build (test build md5 0734746949b9cf2c970463c2cab82790), main = 2873d377:
-- Review-2 long-hair sweep (15 long/tied styles x 16 heads x 7 size/body, behind + 3/4 behind, 3360): 448 differ, new enclosed holes 0
+- Review-2 long-hair sweep (15 long/tied styles x 16 heads x 7 size/body, behind + 3/4 behind, 3360): 444 differ, new enclosed holes 0
   (round 2: 116 pictures with holes).
 - Review-2 shots (cast 112, random 680, colour sweep 1350): front 0; new holes 9, all on the skin 1 + hair 2 pair, each identical in shape to
   MAIN with skin 7 (shares nothing): main only filled them by the colour accident. 0 elsewhere (rnd2_32, rnd3_09 fixed; no stray pixel).
@@ -94,3 +94,5 @@ Checks on the round-3 build (test build md5 0734746949b9cf2c970463c2cab82790), m
   over it); tilting the head swings the side hair down onto the collar line and closes it. Main filled it with jaw-shaped hair.
 - D3: not changed. The 1-px nub is the front's own curl edge, mirrored (hair the front has); the 3-px step on main was hair grown into the jaw.
 - Gate byte-identical; perr clean.
+
+Full test set on the round-3 build (md5 0734746949b9cf2c970463c2cab82790 before and after): ALL PASSED (wip/beard/out/run_all.txt).
