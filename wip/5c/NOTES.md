@@ -11,3 +11,9 @@ Live files == wip at start. Reference clean = stages/5b_child_trunks_ankles/.
 ## Moved into git (2 Dec, 16:40)
 This branch holds the live files as they were when the second agent was stopped: `template3.html`, `mannequin/*.py`, `mannequin/body_pack.json`, `mannequin/checks/` (incl. `wear_gaps.py`). The note above says identity was proven for build_D at 15:30; work after that (kid audit, UI checks, full suite, picture) was NOT done. `wip/5c/scratch/` holds that agent's helper scripts exactly as left; they still use the old workspace paths (`/tmp/claude-0/...`, `/home/claude/rig`), so fix paths before running them.
 Next: diff against main, rebuild (`bash cleanup/rebuild.sh`), rerun the identity check and the full test set, review the child renders, then the picture for Chris.
+
+## Agent 3 (3 Dec), branch wip/children-5c-2
+- [02:10] Branch = fix/scene-render-crash (main + pinholes fix) merged with origin/wip/children-5c: clean, pinholes fix kept.
+- [02:20] Generator verified: pack.py reproduces the committed pack byte for byte; gate (all 8 adult entries byte-identical to main), kids, ankle, dryrun_shift(3), wear_gaps pass.
+- New identity harness in wip/5c/id/ (idrun.sh TAG HTML OUTDIR; idcmp.py OUTDIR A B): cast 8 x today/new x regular/short x rest/pose x 4 views, 80 seeded adult looks x 4 views (+posed, +today's body). Reference = main built from `git archive main` in the scratchpad.
+- Chris's decisions (3 Dec): generated child shoe (Child, Small child) in the chosen shoe colour; jackets hidden on Child/Small child (control greyed); children stay on the new body (toggle disabled for child sizes, child size turns it on); children wear generated clothes.
