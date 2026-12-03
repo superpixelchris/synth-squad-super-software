@@ -96,3 +96,46 @@ Checks on the round-3 build (test build md5 0734746949b9cf2c970463c2cab82790), m
 - Gate byte-identical; perr clean.
 
 Full test set on the round-3 build (md5 0734746949b9cf2c970463c2cab82790 before and after): ALL PASSED (wip/beard/out/run_all.txt).
+
+## Round 4: third independent review (origin/review/beard-back-3 e142056, wip/beard/review3*)
+Findings: D1 Sophia long on long-chin heads loses its outer outline at the bottom corner (2-4 rows) and gains a stray dark pixel inside;
+D2 Tied loses 2-6 outline pixels where the band below the nape meets the background (Tied+Bandana on Cleft, Tied+Scarf on Jowly, Tied on Darrick);
+D3 (Chris's call) a 1-row line of background beside the neck under Tied on Aged Child with raised arms. Tidy: memo key, cut/hairF order.
+
+Cause (measured with debug maps of the head-match input and output, main against branch): the round-3 fill of long-hair rows ran after the
+edge passes and painted the head piece over the hair lying behind the head (hairback), which viewCollarBack had already cut away under the
+nape mask ("what the nape hid stays hidden"). Where main showed the hairback's own pixels (its dark line and strands, rows 37-41 Regular),
+the branch showed grown texture in the hair's main colour.
+
+Fix (viewBackHeadMatch and viewCollarBack only):
+- On a row that long hair runs through below the collar line (found from a first pass), the main pass runs again with the cut lifted
+  (pass(LR)): the nape grows exactly as every other row, hairFrom with the darkest tone swapped for the main one, then the edge passes.
+  (A round-4 trial that kept the hair's darkest tone on the cut nape gave stray dark rows on Tied+Bandana/Cleft: removed.)
+- On those rows the hairback pixels the nape cut took lie there again, the piece's own pixels (viewCollarBack keeps the piece as it was in
+  napeHid), and they count as already covered, so nothing grows over them.
+- Children: what goes round the neck is left off a child's body (rig2Items), so it no longer raises the nape cut (kidWear). With and without
+  neckwear a child is now drawn identically (288/288 back views; main differs in 264).
+- Memo key: the nape cut's signature carries an FNV hash of the cut mask (top:count:hash), not just top and count. hairF is declared before cut.
+- Tried and dropped: giving cut nape pixels an edge line where nothing lies below (adds lines main never had on 18-60 pictures).
+
+New program check: tools/outline.py MAIN NEW [...]: on back views, outline continuity (a pixel main has on its outer edge in its darkest
+local tone that becomes lighter, counted as hair outline lost when the new colour is a hair colour), new enclosed holes, slits open to the
+side (gap) and the head come away from the neck (midgap), and front views that differ. tools/d2skin.js: the D2 looks on all 7 skin tones.
+
+Checks on the round-4 build (commit fe9ab98, test build md5 4c6d20e45d9ed00a8d71a64cdb8ddbd2), main = 2873d377:
+- Reviewer-3 sets (r3.js cast/random/long x covers/posed + sweep.js, 3956): 371 differ (round 3: 451), front 0, outline_hair 17, holes 7, midgap 6.
+  Sweep: Sophia long 0 of 224 differ from main, Lauren long 0, Tied 8 (Tied on Aged: the jaw block gone, outline 0).
+  D2 looks: Tied+Bandana/Cleft and Tied+Scarf/Jowly identical to main on every skin tone; Tied/Darrick identical on skins 1-6 (skin 0 is
+  main's colour accident). Holes: only the explained posed ones (Charles arms up 4 pictures, prnd1_04_up 1 px, prnd2_06_up = D3).
+  midgap: only head-tilted looks (Charles tiltR, prnd2_06_tiltR). outline_hair 17: Curly on Aged (D3 of round 3, the front's own curl edge),
+  Sophia long with headwear on Frank/Pointed/Oval and rnd4_22/rnd6_01, all on colour-sharing tone pairs (skin 1 + hair 2, skin 3 + hair 4) or
+  children with neckwear, as explained in round 3.
+- Long-hair sweep (3360): 336 differ (round 3: 444), holes 0, midgap 0, outline_hair 8 = Curly on Aged only.
+- Review-2 shots (cast, random, colour sweep, 2142): front 0, outline_hair 8 (round 3: 33), all colour-sharing pairs; holes 9 = the s1h2 pairs
+  of round 3; midgap 0.
+- Posed: plain canvas: holes only Tied on Aged head tilted (3 px, as round 3). Stage with sway: 1-px holes on Tied/Sophia that move between
+  views from run to run of the same build; main against main on the stage differs on 94 of 160 pictures (sway state): noise.
+- Review-1 colour matrix (2640): front 0, shape depends on colour 0, holes 11 = the s0h1 cases of round 1. Cast + random (592): 51 differ,
+  front 0, holes 0. Head x neckwear (9600): 2553 differ, front 0, holes 0 (vs round 3: 768 child pictures change, all from kidWear).
+  Identity (724): 56 differ, front 0, holes 0; vs round 3 only rnd_24_qb (2 px, now as main).
+- Children with/without neckwear (tools/kidnw.js): 288/288 back views identical. Gate byte-identical; perr clean.
