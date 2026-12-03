@@ -65,6 +65,28 @@ def neck_cut(lm,view,na,nb,neck):
     if rows is None: cut[SH,na+OX:nb+OX+1]=True; return cut                     # behind: one straight row
     for dy,(a,b) in rows.items(): cut[SH+dy,max(0,a+OX):b+OX+1]=True
     return cut
+# A neckline is worn where it fits. Two of them are wider than a small body's shoulders or need a bust to hold them up; such a body wears the nearest
+# neckline that fits it under the same name (the tool asks by name, and need not know):
+#   a neckline that would leave less than two pixels of cloth beside it on some row (no strap) -> the next narrower one
+#   a strapless neckline on a body without breasts                                              -> the square one
+NARROWER={'deep':'v','sweet':'square'}
+def neck_for(p,view,na,nb,neck,body):
+    # body: the top's own body (high-necked) on this figure. Returns the name of the neckline to cut
+    if neck=='sweet': return neck if p.breast else NARROWER[neck]
+    if neck not in NARROWER or view not in('f','q'): return neck
+    cut=neck_cut(p.lm,view,na,nb,neck)
+    for y in np.where(cut.any(1))[0]:
+        xs=np.where(cut[y])[0]
+        if body[y].any() and min(body[y,:xs[0]].sum(),body[y,xs[-1]+1:].sum())<2: return NARROWER[neck]
+    return neck
+def on_shoulders(a,lm,front=None):
+    # a drawing that stands on the shoulders (a collar copied from the originals, a turtleneck's band) is as wide as an adult's shoulders. It is worn
+    # only by a body it stands on: seen from the front, no more than two of its pixels (the hood's two corners) may lie off the figure from the
+    # shoulder line down. A body with narrower shoulders goes without it until one is drawn for it. front: (the same drawing from the front, the
+    # figure's silhouette from the front); pack.py measures once per body and passes the verdict as a bool
+    return a if front else np.zeros_like(a)
+def stands_on(a,lm,inside):
+    b=a>0; b[:lm.shoulder]=False; return int((b&~inside).sum())<=2
 def _d8(m):
     p=np.pad(m,1); o=m.copy()
     for dy in (0,1,2):
@@ -102,15 +124,18 @@ def collar_art(lm,view,na,nb,kind):
         for i,ch in enumerate(r):
             if ch!='.' and not cut[y0+j,x0+i]: a[y0+j,x0+i]={'#':3,'+':2,'o':5}[ch]
     return a
-def tank_cut(lm,body,sides='LR'):
+def tank_cut(lm,body,sides='LR',na=None,nb=None):
     # a tank cut: the armholes scooped in from the side. Turned, only the near armhole shows: the far side stays a straight edge
     # with the far arm behind it, as the original draws it (a far scoop would show the far arm inside the garment)
     cut=np.zeros((H,WW),bool)
     for y in range(lm.shoulder,lm.armpit+1):                                             # from the shoulder line to the armpit: shallow at the strap (so a strap is never thinner than two pixels),
         ed=M.edges(body,y); k=2 if y<=lm.shoulder+2 else 3 if y<=lm.armpit-4 else 2 if y<=lm.armpit-2 else 1          # deepest in the middle, closing over the last rows above the armpit
         if ed:
-            if 'L' in sides: cut[y,ed[0]:ed[0]+k]=True
-            if 'R' in sides: cut[y,ed[1]-k+1:ed[1]+1]=True
+            kl=kr=k
+            if na is not None and y<=lm.shoulder+1:                                        # (a strap is never thinner than two pixels: on the two rows of the round neck's rim, one pixel
+                kl=max(0,min(k,(na+OX-1)-2-ed[0])); kr=max(0,min(k,ed[1]-((nb+OX+1)+2)))   # outside the neck each way, two pixels of cloth stay)
+            if 'L' in sides: cut[y,ed[0]:ed[0]+kl]=True
+            if 'R' in sides: cut[y,ed[1]-kr+1:ed[1]+1]=True
     return cut
 def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
     # p: the body's parts at rest (rig.parts_rest names, L = screen left). sleeve: none, short, long
@@ -134,6 +159,7 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
             if not ed: continue
             if view=='q' and toq>ed[1]: body[y,ed[1]:toq+1]=True
             if view=='qb' and WW-1-toq<ed[0]: body[y,WW-1-toq:ed[0]+1]=True
+    nw=3 if neck_for(p,view,na,nb,'deep',body)=='deep' else 1                          # how far outside the neck the widest neckline this body wears reaches (the deep one: three columns; without it, the round neck's rim: one)
     import rig as R
     for s in 'LR':
         if sleeve=='none': continue
@@ -156,7 +182,7 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
                 whole[y,a0:b0+1]=True
         elif sleeve in('34','long'):
             for y in range(end-3,end+1): clamp(whole,y,0)                                 # the cuff: back in to the arm
-        for y in range(y0+5,y0+9): clamp(whole,y,0)                                       # below the slope the sleeve is still on the arm's edge for four rows, then let out
+        for y in range(y0+len(p.slope),y0+len(p.slope)+4): clamp(whole,y,0)               # below the slope (the body's own: p.slope) the sleeve is still on the arm's edge for four rows, then let out
         whole[end+1:]=False                                                               # the sleeve is one tube, cut at the elbow by the joint standard on the arm's own pivot
         if sleeve in('34','long'): us,ls,_=R.joint(whole,ey,ex)
         if CHARACTER and sleeve in('34','long'):                                          # the elbow: a crease on the side that folds
@@ -164,12 +190,12 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
             if e:
                 for i in range(2): smark[int(ey),(e[1]-1-i) if lf else (e[0]+1+i)]=True
         else: us,ls=whole,None
-        sx,sy=piv['shoulder'+s]; rr=R.SHOULDER_R+1                                       # the shoulder: the arm's own ball, one pixel bigger, so the sleeve's top is round like the arm's
+        sx,sy=piv['shoulder'+s]; rr=p.shoulder_r+1                                       # the shoulder: the arm's own ball, one pixel bigger, so the sleeve's top is round like the arm's
         us|=(((X+0.5-sx)**2+(Y+0.5-sy)**2)<=rr*rr+0.01)&(Y+0.5<=sy)
-        # the cap lies on the arm's own sloping shoulder: on each row of the slope it reaches exactly as far out as the arm does (rig.SHOULDER_SLOPE, the one
+        # the cap lies on the arm's own sloping shoulder: on each row of the slope it reaches exactly as far out as the arm does (the body's own slope, p.slope: the one
         # place the slope is written), so no pixel of the arm's outline stands out beside it; its one row above the arm is a pixel further in again
-        clamp(us,y0-1,-(R.SHOULDER_SLOPE[0][1]+1))
-        for dy,inset in R.SHOULDER_SLOPE: clamp(us,y0+dy,-inset)
+        clamp(us,y0-1,-(p.slope[0][1]+1))
+        for dy,inset in p.slope: clamp(us,y0+dy,-inset)
         us[:y0-1]=False
         outer=-1 if np.where(us.any(0))[0].mean()<(na+nb)/2+OX else 1
         if sleeve in('short','elbow'):                                                    # a short sleeve stands off the arm: its last rows flare a pixel outward, with a hem line
@@ -177,7 +203,7 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
                 ed=M.edges(us,y)
                 if ed: us[y,(ed[0]-1) if outer<0 else (ed[1]+1)]=True
             smark|=us&(Y==end-2)
-        if view in('f','q'): us&=~((X>=na+OX-3)&(X<=nb+OX+3)&(Y<PIT-1))                    # (never inside the neck opening, however wide)
+        if view in('f','q'): us&=~((X>=na+OX-nw)&(X<=nb+OX+nw)&(Y<PIT-1))                  # (never inside the neck opening, however wide: nw)
         P['us'+s]=us; group['us'+s]='arm'+s
         if ls is not None: P['ls'+s]=ls; group['ls'+s]='arm'+s
     sl=lambda s:[k for k in ('us'+s,'ls'+s) if k in P]
@@ -310,7 +336,7 @@ def dress(p,view,na,nb,length):
     e=M.edges(lo,END); lo[END,e[0]:e[0]+3]=False; lo[END,e[1]-2:e[1]+1]=False              # (the hem: its last row turns under, three in from each side)
     body=up|lo; body[END+1:]=False
     chw=(M.edges(body,lm.chest)[1]-M.edges(body,lm.chest)[0]+1)/2; k=chw/14                  # (another body: the light keeps its proportion)
-    band=np.zeros((H,WW),bool); LIT=dress_lit(lm); bulge=breast_rows(lm,DRESS_BULGE); farw=breast_rows(lm,DRESS_FARW)
+    band=np.zeros((H,WW),bool); LIT=dress_lit(lm); bulge=breast_rows(lm,DRESS_BULGE) if p.breast else {}; farw=breast_rows(lm,DRESS_FARW) if p.breast else {}      # (the far breast's outline and shade: only on a body with breasts)
     for y in range(lm.shoulder,END+1):
         e=M.edges(body,y)
         if not e: continue
@@ -335,7 +361,7 @@ def dress_fit(p,view,body):
         for y in range(lm.shoulder+4,lm.torso_end):                                     # (from the strapless top edge to the end of the torso; the softer line from just above the waistband)
             e=M.edges(arm,y)
             if e and body[y].any() and not (view=='f' and y==lm.waist): a[y,e[1] if inner=='R' else e[0]]=4 if (view=='f' and y>=lm.waistband-1) else 2   # (the waist: where the original tucks in for a row)
-    if view=='q':
+    if view=='q' and p.breast:
         for y,d in breast_rows(lm,DRESS_BULGE).items():
                 d1,d2=d-1,d; e=M.edges(body,y)
                 if not e: continue
@@ -418,7 +444,7 @@ def shoes(p):
     # a shoe is the foot let out by a pixel, up over the ankle; the sole stays on the ground line
     P={}
     for s in 'RL':
-        f=(p['foot'+s]|p['calf'+s]).copy(); f[:p.lm.ankle-2]=False; P['shoe'+s]=f
+        f=(p['foot'+s]|p['calf'+s]).copy(); f[:p.lm.ankle-(p.lm.floor-p.lm.ankle)//3]=False; P['shoe'+s]=f      # (over the ankle by a third of the foot's height: two rows on an adult, one on a child)
     U=P['shoeR']|P['shoeL']; gap=np.zeros_like(U)
     for y in range(H):
         ed=M.edges(U,y)
@@ -478,7 +504,11 @@ def trouser_details(lm,spr,order,view):
         if 'thigh'+s in spr:
             T=spr['thigh'+s]; I=_inner(T); y0=np.where(T.any(1))[0][0]+9; xs=np.where(I[y0])[0] if y0<H else []
             if len(xs)>6:
-                x0=xs[0]+1 if xs.mean()<np.where(spr['seat'].any(0))[0].mean() else xs[-1]-5; a=new('thigh'+s,'cargo')
+                x0=xs[0]+1 if xs.mean()<np.where(spr['seat'].any(0))[0].mean() else xs[-1]-5
+                # the pocket needs a thigh to sit on: at least three of its six rows on the thigh piece (cargo shorts end in it), and, where a shin piece lies
+                # over the thigh at the knee, a thigh longer below the seat than the pocket is tall. A thigh too short for it (a child's in full-length trousers) has none.
+                if int(I[y0:y0+6].any(1).sum())<3 or ('calf'+s in spr and lm.knee-lm.crotch<=6): continue
+                a=new('thigh'+s,'cargo')
                 for y in range(y0,y0+6):
                     for x in range(x0,x0+5):
                         if (y in(y0,y0+5) or x in(x0,x0+4)) and y<H and I[y,x]: a[y,x]=2
@@ -535,25 +565,29 @@ def top_details(p,view,na,nb):
         for y in range(SH+3,SH+13): a[y,cx]=3 if y in(SH+4,SH+7,SH+10) else 2      # a henley: a short buttoned opening below a round neck, ten rows, a button every third
         out[('henley',None)]=a
         B=lm.bust                                                      # pockets sit on the wearer's right, as the old ones do: on the chest, ending just above the bust line (the patch on it)
-        a=new(); box(a,cx-8,B-5,5,5); out[('pocket',None)]=a
-        a=new(); box(a,cx-9,B-6,6,7); a[B-4,cx-8:cx-4]=2; out[('patch',None)]=a
-        a=new(); box(a,cx-8,B-5,6,5); a[B-4,cx-8:cx-2]=3; out[('workpocket',None)]=a
+        def px(x,y0,h,under=0):                                        # a pocket's first column: where the originals have it, but not under the arm that hangs beside it (a narrow chest: the pocket moves in).
+            arm=p['uarmL']|p['larmL']; e=[M.edges(arm,y) for y in range(y0,y0+h)]   # under: how many of its columns may lie under the arm (the patch pocket's outer line does, on the originals at 3/4)
+            return max([x]+[e_[1]+1-under for e_ in e if e_ and e_[1]<cx])
+        x=px(cx-8,B-5,5); a=new(); box(a,x,B-5,5,5); out[('pocket',None)]=a
+        x=px(cx-9,B-6,7,1); a=new(); box(a,x,B-6,6,7); a[B-4,x+1:x+5]=2; out[('patch',None)]=a
+        x=px(cx-8,B-5,5); a=new(); box(a,x,B-5,6,5); a[B-4,x:x+6]=3; out[('workpocket',None)]=a
         a=new()                                                        # cable knit: three broken lines down the chest
         for x in (cx-4,cx,cx+4):
             for y in range(SH+6,lm.waist+2):                           # (from under the neck to just below the waist)
                 if (y-SH-6)%4!=3: a[y,x]=2
         out[('cable',None)]=a
-        py=lm.waist-1                                                  # a hoodie's pouch: eight rows from just above the waist, its top corners cut
-        a=new(); box(a,cx-7,py,14,8); a[py,cx-7]=0; a[py,cx+6]=0; a[py+1,cx-7]=0; a[py+1,cx+6]=0; a[py+1,cx-6]=2; a[py+1,cx+5]=2; out[('pouch',None)]=a
+        py=lm.waist-1; ph=min(8,lm.torso_end-1-py)                      # a hoodie's pouch: eight rows from just above the waist (fewer on a short trunk: it ends a row above a hip-length hem), its top corners cut
+        a=new(); box(a,cx-7,py,14,ph); a[py,cx-7]=0; a[py,cx+6]=0; a[py+1,cx-7]=0; a[py+1,cx+6]=0; a[py+1,cx-6]=2; a[py+1,cx+5]=2; out[('pouch',None)]=a
         a=new(); x=cx-5                                                # the FIT print
         for ch in 'FIT':
             for j,r in enumerate(FONT[ch]):
                 for i2,v in enumerate(r):
-                    if v=='1': a[lm.bust-6+j,x+i2]=2               # (across the chest, its last row two above the bust line)
+                    if v=='1': a[max(lm.bust-6,SH+8)+j,x+i2]=2      # (across the chest, its last row two above the bust line; on a short chest, clear of the deepest neckline's rim instead)
             x+=len(FONT[ch][0])+1
         out[('fit',None)]=a
         a=new()
-        if view=='q': breasts_q(lm,a,cx)                                               # turned: their own shape (see breasts_q)
+        if not p.breast: pass                                                          # (a body without breasts has no bust detail: a child's)
+        elif view=='q': breasts_q(lm,a,cx)                                             # turned: their own shape (see breasts_q)
         else: breasts(lm,a,cx,2,True,4,2)                                                 # breasts under cloth: the crescent in the darker line tone, shade under it
         out[('bust',None)]=a
     else:
