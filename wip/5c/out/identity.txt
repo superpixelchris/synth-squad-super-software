@@ -1,4 +1,4 @@
-724 pictures in main ; 724 in br2
+724 pictures in main ; 724 in br3
   cast new regular pose              28 pictures, 0 differ
   cast new regular rest              28 pictures, 0 differ
   cast new short pose                28 pictures, 0 differ
@@ -10,6 +10,6 @@
   rnd new body                      320 pictures, 0 differ
   rnd new body posed                 20 pictures, 0 differ
   rnd today                         160 pictures, 0 differ
-errors: main [[], [], [], [], []] br2 [[], [], [], [], []]
+errors: main [[], [], [], [], []] br3 [[], [], [], [], []]
 look descriptions equal: True ; looks: 80
 cast: ['Frank loaded regular/regular', 'Roddy loaded regular/regular', 'Lauren loaded regular/regular', 'Darrick loaded regular/regular', 'Sophia loaded regular/regular', 'Charles loaded regular/regular', 'Timi loaded regular/regular', 'Shed MISSING']

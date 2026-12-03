@@ -4812,15 +4812,15 @@ function rig2Flare(items) {                               // a worn skirt: flare
   const wide = y => { let a = -1, b = -1; for (let x = 0; x < w; x++) if (P.d[(y * w + x) * 4 + 3] > 0) { if (a < 0) a = x; b = x; } return a < 0 ? 0 : b - a + 1; };
   return h > 8 && wide(h - 2) - wide(Math.min(h - 1, 8)) >= 4 ? 'a' : 's';
 }
-function rig2Tone(t, hex) {                               // how hard the clothes' shade and line step down from the main tone (0 = the full ramp; 1 = gentler, 2 = softer still).
+function rig2Tone(t, hex, line) {                         // line: a tone to use as the line instead of the 35% step (the made shoe: the original shoe drawings' outline tone)                               // how hard the clothes' shade and line step down from the main tone (0 = the full ramp; 1 = gentler, 2 = softer still).
   // Every tone is a point on the colour's own shade curve (shadesOf's rule: the hue moves as the palette ramps do), so no colour is invented by mixing.
   // The steps are the same for every colour, measured as brightness: shade 20% and line 35% darker than the main colour (option A, chosen 30 Nov);
   // a line inside the figure sits between them by the tool's rule for softer inner lines. Pieces drawn in their own colours (no hex) keep their tones.
   const k = window.__R2T ?? SETTINGS.rig2Tone ?? 1, [, m, s, d] = t, hi = t[5] || m; if (!hex || !k) return [null, m, s, d, k ? s : d, hi, s];
   const S = shadesOf(hex), f = shadeCurve(hex), lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], m0 = lum(S.main);
   const at = drop => { let lo = 0, hi2 = S.L; for (let n = 0; n < 24; n++) { const mid = (lo + hi2) / 2; if (lum(f(mid)) > m0 * (1 - drop)) hi2 = mid; else lo = mid; } return f((lo + hi2) / 2).map(c => Math.max(0, Math.min(255, Math.round(c)))); };
-  const [sd, ld] = k === 1 ? [0.20, 0.35] : [0.15, 0.30], soft = (SETTINGS.innerLines ?? 50) / 100 * 0.5;
-  return [null, m, at(sd), at(ld), at(ld - (ld - sd) * soft), hi, at(sd / 2)];   // (6: a woven pattern's own tone, half the shade's step, so a stripe never reads as shade; on shade it is the inner line)
+  const [sd, ld0] = k === 1 ? [0.20, 0.35] : [0.15, 0.30], soft = (SETTINGS.innerLines ?? 50) / 100 * 0.5, ld = line ? 1 - lum(line) / m0 : ld0;
+  return [null, m, at(sd), line ? line.map(c => Math.max(0, Math.min(255, Math.round(c)))) : at(ld), at(ld - (ld - sd) * soft), hi, at(sd / 2)];   // (6: a woven pattern's own tone, half the shade's step, so a stripe never reads as shade; on shade it is the inner line)
 }
 function rig2Sample(it) {                                 // a piece drawn in its own colours (shoes): its three tones are read off what the character wears
   if (!it) return null; const P = itemPix(it), n = new Map(); for (let i = 0; i < P.d.length; i += 4) if (P.d[i + 3] === 255) { const k = (P.d[i] << 16) | (P.d[i + 1] << 8) | P.d[i + 2]; n.set(k, (n.get(k) || 0) + 1); }
@@ -5045,7 +5045,7 @@ function rig2Items(items, v) {
       if (wear.top && q2 && ts) { const s2 = shadesOf(ts.color); add.push({ slot: ts, img: rig2Img(body, v, ak, q2, rig2Tone([null, s2.main, s2.partial, s2.dark, null, s2.hi], ts.color)), x: q2[0], y: q2[1], flip: false, clip: null, rig2: k }); } continue; }
     const cuts = g === 'top' && nm === 'top' ? [...[wear.neck !== 'high' && 'cut:' + wear.neck, wear.tank && 'cut:tank'].filter(c => c && V.parts[c]).map(c => ({ k: c, p: V.parts[c] })), ...(jacketClip(V.parts[pk0]) || [])] : (g === 'trs' && nm === 'hips') || g === 'skt' ? [...(jacketClip(V.parts[pk0], false) || []), ...((g === 'trs' && topClip(V.parts[pk0])) || [])] : null;   // (whatever is worn under a jacket at the waist shows only inside it)
     const q = V.parts[pk0]; if (!q) continue; const side = /[LR]$/.test(nm) ? nm.slice(-1) : '', slot = slotOf(side ? nm.slice(0, -1) : nm), tint = slot; if (!slot) continue;
-    const sh = shadesOf(tint.color), tn0 = (slot.tint === 'none' && rig2Sample(items.find(it => it.slot === slot && it.img && !it.lost && !it.ed))) || [null, sh.main, sh.partial, sh.dark, null, sh.hi], tn = rig2Tone(tn0, slot.tint === 'none' ? null : tint.color); add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk0, q, tn, g === 'trs' ? wear.pat : g === 'top' ? (nm === 'top' ? wear.tpat : wear.spat) : null, cuts), x: q[0], y: q[1], flip: false, clip: null, rig2: k });
+    const sh = shadesOf(tint.color), tn0 = (slot.tint === 'none' && rig2Sample(items.find(it => it.slot === slot && it.img && !it.lost && !it.ed))) || [null, sh.main, sh.partial, sh.dark, null, sh.hi], tn = rig2Tone(tn0, slot.tint === 'none' ? null : tint.color, g === 'sho' ? sh.dark : null); add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk0, q, tn, g === 'trs' ? wear.pat : g === 'top' ? (nm === 'top' ? wear.tpat : wear.spat) : null, cuts), x: q[0], y: q[1], flip: false, clip: null, rig2: k });
     for (const dn of [...(wear.det[g] || []), ...(g === 'top' && nm === 'top' && front && ['crew', 'v', 'deep', 'square', 'plain', 'sweet'].includes(wear.neck) ? ['rim_' + wear.neck] : [])]) { const pk = [dk0 && dk0 + '+' + dn, g + ':' + wear.hem + k.slice(3) + '+' + dn, g + k.slice(3) + '+' + dn].find(x => x && V.parts[x]), d = pk && V.parts[pk]; if (d) add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk, d, tn), x: d[0], y: d[1], flip: false, clip: null, rig2: k + '+' + dn }); } }
   // Specks of skin in a worn top. The old line pass took a pixel or two of skin shut in by clothes (beside a tie's knot, in a collar) into the cloth
   // around it; this body is not passed through it, so the same rule is kept here for a worn top: an island of one or two skin pixels of the torso or
@@ -6894,17 +6894,28 @@ function setSize(kind, quiet) {
 }
 // What a size cannot wear yet. A child's body (a drawn size) wears no jacket: a jacket worn is hidden, its sleeves go back to the top, and it comes back
 // when the character is an adult size again (kidOff marks it). Called wherever the size or the jacket changes: setSize, afterPick, a random look.
+// The sleeves as stored (a jacket's own, or sleeves coloured to go with it, linked or not) are kept in kidOff and the child's sleeves take the top's colour,
+// as the sleeves of a top with no jacket do; back on an adult or teen size the jacket and its sleeves are put back exactly as stored.
+// It is a rule on the state, so every route that changes clothes or size goes through it: renderAll runs it (and setSize, afterPick, random looks call it directly).
 function sizeFit() {
-  const j = slotById('jacket'); if (!j) return;
-  if (DRAWN_SIZES.includes(pupHeight())) { if (j.vis && j.a >= 0) { j.vis = false; j.kidOff = 1; jacketSleeves(false); } }
-  else if (j.kidOff) { delete j.kidOff; if (j.a >= 0) { j.vis = true; jacketSleeves(true); } }
+  const j = slotById('jacket'); if (!j) return; const SL = ['usleeve', 'lsleeve'].map(slotById).filter(Boolean), top = slotById('top');
+  if (DRAWN_SIZES.includes(pupHeight())) {
+    if (!(j.vis && j.a >= 0)) return;
+    j.vis = false; j.kidOff = { sleeves: Object.fromEntries(SL.map(s => [s.id, JSON.parse(JSON.stringify(s))])) }; jacketSleeves(false);
+    for (const s of SL) { Object.assign(s, { link: 'top', linked: true, color: top ? top.color : s.color, tint: top && top.tint !== 'tone' ? top.tint : 'smart', strength: top ? top.strength : s.strength });
+      delete s.shadeMid; delete s.shadeDark; delete s.shadeHi; if (top && top.shadeMid) { s.shadeMid = top.shadeMid; s.shadeDark = top.shadeDark; if (top.shadeHi) s.shadeHi = top.shadeHi; } }
+  } else if (j.kidOff) {
+    const kept = j.kidOff.sleeves; delete j.kidOff; if (j.a < 0) return; j.vis = true;
+    if (kept) for (const s of SL) { const o = kept[s.id]; if (!o) continue; for (const key of Object.keys(s)) delete s[key]; Object.assign(s, o); }   // (the same object, its keys as stored, in their order)
+    else jacketSleeves(true);
+  }
 }
 const kidSize = () => DRAWN_SIZES.includes(pupHeight());     // a child size: a body of its own, on the new body only
 function setRig2(on) { if (!on && kidSize()) return; puppet.rig2 = on ? 1 : 0; renderBodySeg(); }   // the new body's switch (a child has no body of today's: on a child size it stays on, and the button is greyed)
 // Body type: tops and jackets switch to their thin / big / pregnant version, arms move to suit, and the arm art matches.
 const BODY_ARMS = { regular: 'Medium', thin: 'Thin', big: 'Thick', pregnant: 'Medium' };
 function setBody(kind, quiet) {
-  if (!BODY_TYPES.includes(kind)) return;
+  if (!BODY_TYPES.includes(kind) || !sizeBuilds(pupHeight()).includes(kind)) return;   // (a child is drawn in the regular and thin builds only)
   puppet.body = kind;
   for (const id of ['uarm', 'larm']) { const s = slotById(id), i = s ? assetList(s.cat).findIndex(a => a && a.n === BODY_ARMS[kind]) : -1; if (s && i >= 0) s.a = i; }
   renderBodySeg(); if (!quiet) { renderAll(); scheduleCommit(); }
@@ -6998,12 +7009,14 @@ function randomizeLook0() {
   const extra = exList.length ? weighted(exList) : '';     // the stand-out extra
   for (const id of ['beard', 'mustache', 'glasses', 'hat', 'nosering', 'feature', 'scar', 'tattoo', 'jacket', 'earring', 'cape', 'mantle']) if (id !== extra) pickW(id, wearOff(id));   // (neckwear: once the top and its sleeves are known, below)
   for (const id of ['beard', 'mustache']) { const q = slotById(id); if (q && roll(fE)) q.a = -1; }
+  const kidL = kidSize();                                  // a child (Child, Small child): never facial hair, grey hair or make-up in a random look (hand-picking still can)
+  if (kidL) for (const id of ['beard', 'mustache']) { const q = slotById(id); if (q) q.a = -1; }
   for (const id of ['earring', 'nosering']) { const q = slotById(id); if (q && roll(mE)) q.a = -1; }
   if (extra) pickW(extra);                                  // always on (one that suits them), and not held back by the usual rules
   { const t1 = slotById('tattoo'), t2 = slotById('tattoo2');     // a second tattoo (on the other arm) only for some who have one
     if (t2) { if (t1 && t1.a >= 0 && Math.random() < (Number.isFinite(+SETTINGS.secondTattoo) ? +SETTINGS.secondTattoo : 30) / 100) { pickW('tattoo2', 0, i => i === t1.a ? 0.2 : 1); t2.color = t1.color; } else t2.a = -1; } }
   const mouthS = roleSlot('mouth');
-  if (mouthS) { const pl = 1 - wearOff('lipstick'); mouthS.lips = !roll(mE) && roll(pl + (0.95 - pl) * fE); if (mouthS.lips) { const L = LIPSTICKS(); mouthS.lipColor = L[r(L.length)]; } }
+  if (mouthS) { const pl = 1 - wearOff('lipstick'); mouthS.lips = !roll(mE) && roll(pl + (0.95 - pl) * fE); if (mouthS.lips) { const L = LIPSTICKS(); mouthS.lipColor = L[r(L.length)]; } if (kidSize()) mouthS.lips = false; }
   const pv = validIdx('hips').filter(i => assetList('thighs')[i] && assetList('calves')[i] && !isCharOnly('hips', i) && !isCharOnly('thighs', i) && !isCharOnly('calves', i));
   if (pv.length && slotById('trousers')) {
     const sk = validIdx('skirt').filter(i => !isCharOnly('skirt', i)), L = SETTINGS.lowerBy;
@@ -7028,7 +7041,7 @@ function randomizeLook0() {
   const setLink = (link, c) => puppet.slots.forEach(s => { if (s.link === link && s.linked && s.tint !== 'none') s.color = c; });
   // skin first, then hair and eyes weighted to suit it
   applyTone('skin', skin);
-  applyTone('hair', weighted(SETTINGS.hairWeights[skin].map((w, i) => [i, w * greyFactor(i, age)])));   // greyer with age
+  applyTone('hair', weighted(SETTINGS.hairWeights[skin].map((w, i) => [i, w * greyFactor(i, age) * (kidSize() && i >= 6 ? 0 : 1)])));   // greyer with age (tones 6 and 7, grey and white: never on a child)
   if (twist === 'dye') { const c = weighted(HAIR_DYES); puppet.slots.forEach(s => { if (s.link === 'hair' && s.linked) recolorSlot(s, c, false); }); }
   // clothes from one colour scheme
   const o = outfitColours(g);
@@ -9105,7 +9118,7 @@ function saveOutfit(name) {
 function wearOutfit(id) {
   const o = outfits.find(x => x.id === id); if (!o) return;
   for (const [sid, v] of Object.entries(o.slots)) { const s = slotById(sid); if (!s) continue; delete s.shadeMid; delete s.shadeDark; delete s.shadeHi; Object.assign(s, JSON.parse(JSON.stringify(v))); }
-  renderAll(); commitHistory(); toast(`Wearing "${o.name}".`);
+  sizeFit(); renderAll(); commitHistory(); toast(`Wearing "${o.name}".`);
 }
 function renderCastDlg() {
   const g = $('castGrid'); g.innerHTML = '';
@@ -18451,7 +18464,7 @@ function crSection(sec) {
     box.append(r);
   } else if (kind === 'bodytype') {
     head('Body type'); const g = grid();
-    for (const k of BODY_TYPES) tt(g, k[0].toUpperCase() + k.slice(1), (puppet.body || 'regular') === k, () => setBody(k, true));
+    for (const k of BODY_TYPES) { const b = tt(g, k[0].toUpperCase() + k.slice(1), (puppet.body || 'regular') === k, () => setBody(k, true)); if (!sizeBuilds(pupHeight()).includes(k)) { b.disabled = true; b.title = 'Not drawn for children yet: a child is regular or thin'; } }
     head('Size', el('span', { className: 'hint', textContent: 'short: shorter legs, body and arms; teen: short and thin; child and small child: their own bodies, on the new body' })); const g2 = grid();
     for (const [k, label] of SIZES) tt(g2, label, pupSize() === k, () => setSize(k, true));
   } else if (kind === 'arms') {
@@ -18668,6 +18681,7 @@ function syncBody2Btn() {                                       // the New body 
 }
 function renderAll() {
   if (RENDER_HOLD) { RENDER_PENDING = true; return; }
+  sizeFit();                                                // (what a size cannot wear: whatever changed the clothes or the size, the same rule)
   STAGE_DIRTY = true;
   $('pName').value = puppet.name; $('pW').value = puppet.w; $('pH').value = puppet.h;
   $('pBg').value = puppet.bg; if ($('pBob')) $('pBob').checked = !!puppet.bobOn;
