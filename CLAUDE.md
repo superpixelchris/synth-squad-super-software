@@ -170,9 +170,10 @@ Known noise:
 
 ## Where things stand (3 December 2026)
 
-- **Last release:** stage 5c (3 December). Children (Teen, Child, Small child) are in the tool on the new body, and the scene-render crash in `pinholes()` is fixed. Details in `docs/STAGES.md`; pictures and report in `wip/5c/out/`.
-- **Next job (Chris agreed):** from behind, Short and Teen characters show a two-row band of hair colour under the nape on some hairstyles. It was already there in 5b. Fix it on its own, with a before-and-after for Chris.
+- **Last release:** stage 5d (3 December): no hair band under the nape from behind on Short and Teen. Before that, 5c: children (Teen, Child, Small child) on the new body and the scene-render crash fixed. Details in `docs/STAGES.md`.
+- **Next job (Chris agreed):** from behind, a full beard leaves a beard-shaped block of hair colour under the head (Charles, bearded random looks), at every height. It comes from the back of the head being matched to the front outline (`viewBackHeadMatch`), which includes the beard. It changes regular-height pictures, so Chris sees a before-and-after first.
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added).
+- **Tags:** this cloud session can't push git tags. After each release Chris adds a GitHub Release on the release commit (he has done it for 5c).
 
 ## Ideas parked (later, unless Chris raises them)
 
