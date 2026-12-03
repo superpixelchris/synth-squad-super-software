@@ -326,7 +326,7 @@ def kid_build(body,size,lm=None,lm0=None):
             if ch!='.': hand[lm.hand_end-len(hr)+1+j,hx+i]=COL[ch]
     zero={'armL':0,'armR':0,'legL':0,'legR':0}
     out.update(arm=A,hand=hand,off={'f':zero,'q':d},shoulder_r=r,slope=K['arm_slope'],
-               jf=json.load(open(os.path.join(HERE,'raw_regular','info.json')))['info']['jf'],hand_centre=None)
+               jf=json.load(open(os.path.join(HERE,'raw_'+body,'info.json')))['info']['jf'],hand_centre=None,breast=False)   # (jf: the tool's own pivots for this build: it moves a thin body's limbs in itself)
     return out
 def shift_c(m,dx):                            # a shape in the body's 80-wide frame moved dx columns
     o=np.zeros_like(m)

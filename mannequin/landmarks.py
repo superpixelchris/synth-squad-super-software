@@ -122,9 +122,15 @@ def for_body(body,height='regular'):
 class Parts(dict):
     """A body's parts at rest (name -> shape on the sheet) that know which body they are:
        .lm  the body's landmark table      .piv  its pivots in sheet coordinates (joint name -> (x,y))
-    Every garment is made from one of these, so it is made on that body's rows and turns on that body's joints."""
-    def __init__(self,parts,lm,piv=None):
-        super().__init__(parts); self.lm=lm; self.piv=dict(piv or {})
+    Every garment is made from one of these, so it is made on that body's rows and turns on that body's joints.
+    Garments also read from them what is the body's own beside its rows: .shoulder_r (the shoulder ball's radius), .slope (the arm's shoulder slope:
+    rows below the arm's top and how far in its outer side sits), .breast (whether the body has breasts: a child has none),
+    .own_hand: the hand is the generator's own drawing (a child's), not the tool's drawn hand.  .off: how far each limb sits from its front place in this view."""
+    def __init__(self,parts,lm,piv=None,shoulder_r=SHOULDER_R,slope=None,breast=True,own_hand=False,off=None):
+        super().__init__(parts); self.lm=lm; self.piv=dict(piv or {}); self.shoulder_r=shoulder_r; self.slope=slope; self.breast=breast; self.own_hand=own_hand; self.off=dict(off or {})
+    def like(self,parts,piv):
+        """the same body seen another way (mirrored): other shapes and pivots, the same table and build"""
+        return Parts(parts,self.lm,piv,self.shoulder_r,self.slope,self.breast,self.own_hand,self.off)
 def check(p,head=None):
     """the table must describe the body it is used with: each part starts and ends on the row the table says"""
     import numpy as np

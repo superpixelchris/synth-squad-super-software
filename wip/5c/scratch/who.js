@@ -1,0 +1,5 @@
+LOOK({ top: 'Busty sweetheart', slv: { len: 'none' }, tc: '#b43b3b', low: ['skirt', 'Midi'], size: 'child', hair: 'Bob' }); const c = slotById('collar'); c.a = 1; c.vis = true; renderAll(); await wait(30);
+const cv = document.createElement('canvas'); cv.width = 80; cv.height = 128; VIEW_FORCE = 1; let cap; drawPuppet(cv.getContext('2d')); VIEW_CAPTURE = its => { cap = its; }; drawPuppet(cv.getContext('2d')); VIEW_CAPTURE = null; VIEW_FORCE = null;
+const d = cv.getContext('2d').getImageData(0, 0, 80, 128).data; const rows = []; for (let y = 64; y < 80; y++) { let r = ''; for (let x = 28; x < 52; x++) { const o = (y * 80 + x) * 4; r += d[o + 3] ? (d[o] > 200 ? '.' : d[o] > 160 ? 'o' : d[o] > 130 ? '+' : '#') : ' '; } rows.push(y + ' ' + r); }
+info.push(...rows); info.push(cap.filter(it => it.img && it.rig2 && it.y < 80 && it.y + it.img.height > 70 && /top|add|torso/.test(it.rig2)).map(it => it.rig2 + '@' + it.x + ',' + it.y + ' ' + it.img.width + 'x' + it.img.height).join(' | '));
+return { info };

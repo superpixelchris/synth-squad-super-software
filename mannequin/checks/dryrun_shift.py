@@ -13,6 +13,7 @@ def raw_shifted(body,name):
 M.raw=raw_shifted
 moved=LMK.REGULAR.moved('regular+%d'%K,lambda y:y+K)
 for b in LMK.BODIES: LMK.BODIES[b]=moved
+for n in list(LMK.DRAWN): LMK.DRAWN[n]=LMK.DRAWN[n].moved(n+'+%d'%K,lambda y:y+K)      # (the children's own tables move too: their bodies are drawn from them)
 sh=LMK.HEIGHTS['short']; LMK.HEIGHTS['short']=LMK.Height('short',[c+K for c in sh.cut],sh.head)
 import pack
 new=pack.build_pack(); ref=json.load(open(os.path.join(HERE,'body_pack.json')))
