@@ -4060,6 +4060,11 @@ function viewBackHeadMatch(out) {
           if (e1 !== e0) { const qa = ((Y - y0) * w + e1 - x0) * 4, qb = ((Y - y0) * w + e0 - x0) * 4; d[qa] = hDk >> 16; d[qa + 1] = (hDk >> 8) & 255; d[qa + 2] = hDk & 255; d[qb] = hDom >> 16; d[qb + 1] = (hDom >> 8) & 255; d[qb + 2] = hDom & 255; } }
         // a side trimmed back keeps its edge (the head's outline)
         if (l >= 0) for (const sd of [-1, 1]) { const e0 = sd < 0 ? l : r; let e = e0; while (e !== e0 - sd * 8 && d[((Y - y0) * w + e - x0) * 4 + 3] === 0) e -= sd; if (e !== e0 && e >= x0 && e < x1 && d[((Y - y0) * w + e - x0) * 4 + 3] > 0) { const q = ((Y - y0) * w + e - x0) * 4, o = at(e0, Y); d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; } } }
+      // below the collar line, a row that long hair (hair that hangs on down the back) runs through, wider than a strand, is hair across the front's outline, down to the collar:
+      // the nape and the gap beside the neck alike (the rule above, for the jaw and chin, is for the hair that ends above them)
+      if (hairCols && NC) for (let Y = Math.max(NC.top, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1, lg = false;
+        for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if ((d[q + 3] > 127 && !skinPx(d, q)) || hbk.some(i => opq(out[i], X, Y))) { if (a < 0) a = X; b = X; if (longCol[X]) lg = true; } }
+        if (lg && b - a > 6) for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (d[q + 3] <= 127 && want(X, Y)) { const o = hairFrom(X, Y); if (o >= 0) { const c = keyAt(o) === hDk ? hDom : keyAt(o); d[q] = c >> 16; d[q + 1] = (c >> 8) & 255; d[q + 2] = c & 255; d[q + 3] = 255; n++; } } } }
       // long hair hanging down both sides covers the nape between: no window of skin under it
       if (hairCols) for (let Y = Math.max(nk.y - 6, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1; for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (longCol[X] && d[q + 3] > 127 && !skinPx(d, q)) { if (a < 0) a = X; b = X; } }
         if (a >= 0 && b - a > 6) for (let X = a + 1; X < b; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (d[q + 3] > 127 && skinPx(d, q)) { const o = hairFrom(X, Y); if (o >= 0) { d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; n++; } } } }
