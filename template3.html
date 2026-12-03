@@ -3295,17 +3295,24 @@ function viewCollarBack(out) {                                      // the neck 
   // (a head that sits lower between the shoulders than at regular height, as on the short body, keeps the same rows of its nape as there, and the rows it sank go
   // under the collar: cut that much lower, never below the collar itself. Cut at the rise line, the nape was taken away above the collar, and the back of the head
   // matched to the front (viewBackHeadMatch) grew hair into the gap: a band of hair colour between the nape and the collar.)
-  const cutTop = Math.min(roundTop + hSink(yc), yc);
+  const cutTop = Math.min(roundTop + hSink(yc), yc), cutBase = Math.min(yc - 2 + hSink(yc), yc);
+  // (on the row the head rests on, just above the collar, what goes round the neck raises the cut only where it is drawn: the nape goes under it where it covers
+  // the nape and stays where it doesn't. Background there is shut in between the head and the collar: on the short body, sunk into the shoulders, a bandana shows
+  // only its knot below the head, and the nape cut across its whole width left background either side of the neck. Higher up, the cut opens the nape to the
+  // background beside the neck, as it is.)
+  const rest = yc - 1;
+  const rnd = out.filter(it => it.nbRound && !kidWear).map(it => it.nbRound === 'band' ? { x: nx0 - 1, y: yc - 1 - it.img.height, w, h: 1, d: null } : (P => ({ x: it.x, y: yc - it.img.height, w: P.w, h: P.h, d: P.d }))(viewPix(it)));
+  const covered = (X, Y) => Y >= cutBase || Y < rest || napeUnder(rnd, X, Y);
   // (napeCut: the pixels taken, in the figure's rows. The back of the head matched to the front (viewBackHeadMatch) leaves them empty: they are under the collar,
   // not missing hair. Where the front's head reaches lower than the collar line (a long chin, a head low between the shoulders, or what's wound round the neck
   // raising the cut), hair grown there made a block of hair colour in the shape of the jaw and chin under the back of the head.)
   out = out.map(it => { if (!it.hb) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d), S = viewPalette(viewPix(nk).d), sk = new Set(S.list.map(q => q.slice(0, 3).join(','))), m = new Uint8Array(P.w * P.h); let ch = false, n = 0;
     const SK = it.img && it.img.skin && !it.flip && it.img.skin.length === P.w * P.h ? it.img.skin : null;   // (the nape is the skin the back of the head was drawn with: by where it is, not by colour, which hair can share)
-    for (let y = Math.max(0, cutTop - it.y); y < P.h; y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; if (d[o + 3] > 200 && (SK ? SK[y * P.w + x] === 1 : sk.has(d[o] + ',' + d[o + 1] + ',' + d[o + 2]))) { d[o + 3] = 0; m[y * P.w + x] = 1; n++; ch = true; } }
-    if (!ch) return it; const o0 = it.napeCut; let top = cutTop; if (o0 && o0.x === it.x && o0.y === it.y && o0.w === P.w && o0.h === P.h) { top = Math.min(top, o0.top); for (let i = 0; i < m.length; i++) if (o0.m[i]) { m[i] = 1; n++; } }   // (cut again, a second pass over a piece already cut: what was taken before stays taken)
+    for (let y = Math.max(0, cutTop - it.y); y < P.h; y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; if (d[o + 3] > 200 && covered(it.flip ? it.x + P.w - 1 - x : it.x + x, it.y + y) && (SK ? SK[y * P.w + x] === 1 : sk.has(d[o] + ',' + d[o + 1] + ',' + d[o + 2]))) { d[o + 3] = 0; m[y * P.w + x] = 1; n++; ch = true; } }
+    if (!ch) return it; const o0 = it.napeCut; let top = cutTop, base = cutBase, rr = rnd; if (o0 && o0.x === it.x && o0.y === it.y && o0.w === P.w && o0.h === P.h) { top = Math.min(top, o0.top); base = Math.min(base, o0.base); rr = [...o0.rnd, ...rnd]; for (let i = 0; i < m.length; i++) if (o0.m[i]) { m[i] = 1; n++; } }   // (cut again, a second pass over a piece already cut: what was taken before stays taken)
     const img = viewCanvas(d, P.w, P.h); if (SK) img.skin = SK;   // (the cut piece keeps its skin mask, for a second pass)
     let hs = 2166136261; for (let i = 0; i < m.length; i++) if (m[i]) hs = Math.imul(hs ^ i, 16777619) >>> 0;   // (the cut's own pixels, hashed: it is part of the head match's memo key)
-    return { ...it, img, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, sig: top + ':' + n + ':' + hs.toString(36) } }; });
+    return { ...it, img, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, base, rest, rnd: rr, sig: top + ':' + base + ':' + rest + ':' + n + ':' + hs.toString(36) + ':' + rr.map(r => r.x + ',' + r.y + ',' + r.w + 'x' + r.h).join(';') } }; });
   // and the hair lying behind the head goes under the collar with it: what the nape hid stays hidden (it would show through, in the hair's own colours, where the nape was)
   { const NC = (out.find(it => it.hb && it.napeCut) || {}).napeCut;
     if (NC) out = out.map(it => { if (it.slot.id !== 'hairback' || !it.img || it.lost || it.ed) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d); let ch = false;
@@ -3316,6 +3323,7 @@ function viewCollarBack(out) {                                      // the neck 
     const P = viewPix(it), o = P.d, bc = makeCanvas(w, 1), bg = bc.getContext('2d'); bg.fillStyle = `rgb(${o[0]},${o[1]},${o[2]})`; bg.fillRect(0, 0, w, 1); return { ...it, img: bc, x: nx0 - 1, y }; });   // (a cord or chain: round the neck, as wide as the collar's rise)
   out = out.filter(it => !it.nbRound);
   const k = out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)); return [...out.slice(0, k + 1), rise, ...round, ...out.slice(k + 1)]; }
+const napeUnder = (rnd, X, Y) => rnd.some(r => X >= r.x && Y >= r.y && X < r.x + r.w && Y < r.y + r.h && (!r.d || r.d[((Y - r.y) * r.w + X - r.x) * 4 + 3] > 200));   // (what goes round the neck covers this pixel, from behind: viewCollarBack)
 function viewPinaforeBack(it, out, v) {                            // a pinafore from behind: its plain back panel up to the shoulder blades, two straps from it over the shoulders, the shirt (its sleeves' colour) between
   const kd = viewGarmentBack(it, 'top', true), pl = viewGarmentBack(it, 'top', false), sl = out.find(o => (o.slot.id === 'usleeve' || o.slot.id === 'lsleeve') && o.img && !o.lost);
   const key = itemKey(it) + '|pinback|' + v + '|' + (sl ? itemKey(sl) : ''); let c = viewMemo.get(key);
@@ -4026,7 +4034,7 @@ function viewBackHeadMatch(out) {
       while (st.length) { const q = st.pop(), X = q % W, Y = (q / W) | 0; seed(X + 1, Y); seed(X - 1, Y); seed(X, Y + 1); seed(X, Y - 1); }
       const NC = hb.napeCut, inNC = (X, Y) => !!NC && X >= NC.x && Y >= NC.y && X < NC.x + NC.w && Y < NC.y + NC.h && NC.m[(Y - NC.y) * NC.w + X - NC.x] === 1;   // (the nape the collar took, see viewCollarBack)
       const hairF = (X, Y) => { const xm = F.axis - X; return xm >= 0 && xm < W && F.MH[Y * W + xm] === 1; };   // (the front has hair there)
-      const cut = (X, Y) => !!NC && (inNC(X, Y) || (Y >= NC.top && !hairF(X, Y)));   // (the nape the collar took; and below the collar line, whatever the front has there but hair: the jaw and chin, not seen from behind)
+      const cut = (X, Y) => !!NC && (inNC(X, Y) || (Y >= NC.top && !hairF(X, Y) && (Y >= NC.base || Y < NC.rest || napeUnder(NC.rnd, X, Y))));   // (the nape the collar took; and below the collar line, whatever the front has there but hair: the jaw and chin, not seen from behind; on the row the head rests on, only what's wound round the neck covers, see viewCollarBack)
       const want = (X, Y) => X >= 0 && X < W && Y >= 0 && Y < yLim && !Out[Y * W + X];
       // the back's own mask: the head piece and the hair lying behind it
       const B = new Uint8Array(W * H), mark = it => { const Q = viewPix(it); for (let y = 0; y < Q.h; y++) { const Y = it.y + y; if (Y < 0 || Y >= yLim) continue; for (let x = 0; x < Q.w; x++) { const X = it.x + x; if (X >= 0 && X < W && Q.d[(y * Q.w + x) * 4 + 3] > 127) B[Y * W + X] = 1; } } }; mark(hb); hbk.forEach(i => mark(out[i]));
