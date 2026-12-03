@@ -1,0 +1,5 @@
+const P = allPoses(), A = n => P[n].pose.angles;
+const L = { tee: { top: 'Tee', slv: { len: 'short' }, low: ['trousers', { pocket: 'jeans' }] }, dress: { top: 'Scoop', slv: { len: 'short' }, tc: '#d8508c', low: ['dress', 'Sophia dress'], lc: '#d8508c' }, hood: { top: 'Hoodie', slv: { len: 'long', fit: 'baggy', end: 'rib' }, tc: '#7a4fd0', low: ['shorts', { len: 'shorts' }], lc: '#44474f' } };
+for (const n of ARGS.names || ['tee', 'dress', 'hood']) for (const size of ARGS.sizes || ['child', 'small']) { LOOK({ ...L[n], size, body: ARGS.body || 'regular', hair: 'Bob', shoe: 'Sneakers', ...(ARGS.extra || {}) }); await wait(20);
+  for (const [pn, ang] of [['walk', walkPose(0.2)], ['walk2', walkPose(0.7)], ['up', A('Arms up')], ['sit', A('Sit')], ['wave', A('Wave')], ['out', A('Arms out')], ['bend', { armR_u: -25, armR_f: -110, armL_u: 25, armL_f: 110, legL_t: 55, legL_c: -80 }]]) for (const v of ARGS.views || ['q', 'f']) SHOT('ps_' + n + '_' + size + '_' + pn + '_' + v, v, ang, 120, 150, 20, 20); }
+return { imgs, errs, info };

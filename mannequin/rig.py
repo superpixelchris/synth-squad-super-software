@@ -46,7 +46,7 @@ def parts_rest(body,view,height='regular',lm=None):
         return o
     off=r['off'][view]; dL,dR=off['armL'],off['armR']                    # where the limbs sit in this view (at 3/4: under the turned head)
     aL,aR=place(A,dL),place(A,dR,True); legA,legB=('legL','legR') if view=='f' else ('legN','legF')
-    p=LMK.Parts({},lm); Yg,Xg=np.mgrid[0:H,0:WW]; hips=[]
+    p=LMK.Parts({},lm,None,SHOULDER_R,r['slope'],r.get('breast',True),r['hand_centre'] is None,r['off'][view]); Yg,Xg=np.mgrid[0:H,0:WW]; hips=[]
     jf=r['jf']
     PIV.clear()                                                           # a joint's column is the tool's own (then moved onto the limb's centre line); its row is the body's landmark
     for side in 'LR':

@@ -1,0 +1,2 @@
+const n = c => assetList(c).map((a, i) => a ? i + ':' + a.n : '').filter(Boolean).join(', ');
+return { top: n('top'), skirt: n('skirt'), hips: n('hips'), shoe: n('shoe'), hair: n('hair'), presets: JSON.stringify((MODT.presets || {})).slice(0, 3000), poses: typeof POSES_BUILTIN !== 'undefined' ? Object.keys(POSES_BUILTIN).join(',') : Object.keys(window).filter(k => /pose/i.test(k)).join(','), trs: String(trsRandom).slice(0, 600), sl: String(setSleeves).slice(0, 500), low: String(setLowerStyle).slice(0, 700) };
