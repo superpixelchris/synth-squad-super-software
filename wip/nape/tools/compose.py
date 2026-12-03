@@ -12,7 +12,7 @@ def tile(path):
 rows = []
 CAST = ['Frank', 'Roddy', 'Lauren', 'Darrick', 'Sophia', 'Charles', 'Timi']
 for body, lab in [('new', 'new body'), ('today', "today's body")]:
-    rows.append(('Cast, Short, ' + lab, [(n, f'{ID}/M_cast_{n}_{body}_short_rest_{{v}}.png', f'{ID}/N_cast_{n}_{body}_short_rest_{{v}}.png') for n in CAST]))
+    rows.append(('Cast, Short, ' + lab, [(n, f'{ID}/M_cast_{n}_{body}_short_rest_{{v}}.png', f'{ID}/P_cast_{n}_{body}_short_rest_{{v}}.png') for n in CAST]))
 HS = [('h41', 'long'), ('h44', 'long 2'), ('h20', 'short'), ('h09', 'curly'), ('h00', 'afro'), ('h19', 'buns'), ('h12', 'updo'), ('h17', 'ponytail'), ('h35', 'feathered'), ('h10', 'bob'), ('hijab', 'hijab'), ('bald', 'bald')]
 for body, lab in [('new', 'new body'), ('today', "today's body")]:
     rows.append(('Teen, ' + lab + ', hairstyles', [(nm, f'{HR}/A_{h}_{body}_teen_{{v}}.png', f'{HR}/G_{h}_{body}_teen_{{v}}.png') for h, nm in HS[:6]]))

@@ -9,12 +9,18 @@ abcmp.py picture diff; holediff.py new clear pixels; cmap.py colour maps; dbg3.j
 - Disabling viewBackHeadMatch removes the band (checked). Same on today's body and the new body; regular height never reaches the cut.
 - Main: band detector hits 104 short + 104 teen back/3-4-behind pictures out of 184 each.
 
-## Fix (template3.html, viewCollarBack + viewBackHeadMatch)
-1. The head match never regrows what the collar cut (napeCut mask carried on the head piece).
-2. Above the collar the nape is cut only where the rise lies on the neck, or where something is round the neck (below the collar: everywhere, as before).
-3. Hair lying behind the head (hairback) is cleared where the nape was cut (it showed through in its own dark colour).
-- Hairstyle set: regular 0 changed; front views 0 changed; short/teen back + 3/4 behind: 32 of 46 looks change, rows 50-52 only.
+## First attempt (commit 7d7d351, replaced)
+Head match not regrowing the cut nape + cut only under the rise + hairback cleared: fixed short, but changed REGULAR pictures
+(Charles, Frank, random looks with a beard-shaped block / low head) -> rejected (regular must be identical).
+
+## Final fix (commit 14646f5): hSink in template3.html, used by viewCollarBack
+cutTop = min(roundTop + hSink(yc), yc): the short head (sinks 4 rows further than at regular) keeps the regular head's nape rows; the sunk rows go under the collar.
+Regular and drawn sizes: sink 0 -> identical by construction.
+- Hairstyle set (A=main, G=final): regular 276/276 identical, front views identical; short/teen b/qb 31-32 of 46 change, rows 50-52; 0 new holes.
+- Identity (wip/5c/id, M=main, P=final b6 md5 22a8dc8a): all regular identical; 64 differ, all short + back views, 1673 px, rows 49-51 (55-57 posed); errors none; looks equal.
+- Children (hairstyles x child/small x regular/thin x 4 views, 736 pics): identical.
+- Gate: byte-identical. perr clean.
+- Found, not fixed (pre-existing, regular height too): beard outline grows hair under the nape from behind (Charles, rnd_26).
 
 ## Status log
-- [b5] one remaining 1-px hole: Asymmetric (one-sided hair), new body, 3/4 behind, x44 y51 (the new body's own neck sits 1 px off the turned head there).
-- Next: identity harness (wip/5c/id) main vs build, cast pictures, nape.png, full test set.
+- nape.png composed (wip/nape/out). Full test set running on b6 (md5 22a8dc8a). report.md: the agent's file tool refused to write it; report text given in the hand-back.
