@@ -18,4 +18,15 @@
 - No per-character rule. Pack untouched.
 
 ## Status log
-- b1 built, perr clean. Identity M (main 2873d377) vs P (b1): 56 differ, all back/3-4-behind views, rows 36-58; front views identical.
+- b1 built (test build md5 86a5189c), perr clean. Gate: byte-identical.
+- Identity (wip/5c/id) M = main build 2873d377, P = b1: 724 pictures, 55 differ, all behind / 3/4 behind, none front or 3/4 front.
+  Cast: Charles 16 (regular rows 36-41 ~84 px, short rows 50-52 ~35 px, posed 42-47 / 56-58), Frank 8 (rows 40-41, 11-12 px). Others identical.
+  Random looks: 31 (16 looks); 19 of them on 10 looks with NO facial hair (03 11 13 24 51 60 61 65 73 79), 12 on 6 looks with facial hair.
+  Today's-body random looks (160) and posed (20) identical. Errors none, looks equal.
+- Facial-hair matrix (wip/beard/tools, 10 hairstyles x 8 size/body x none+13 beards+8 moustaches x 4 views, default head): 7040 pictures, 0 differ main vs b1,
+  and facial hair never changes a back view.
+- Head x neckwear matrix (16 heads x none/Chain/Bandana/Scarf/Muffler x bald/Tufts/Lauren long/Balding/Classic x 8 size/body; front, behind, 3/4 behind):
+  9600 pictures, 2548 differ, all behind / 3/4 behind (front 0). Triggers: long-chin heads (Aged, Jowly, Pointed, Darrick, Lauren, Sophia, Frank) with no
+  neckwear; any head with Bandana/Scarf/Muffler; Lauren long hair never changes. Rows: regular 36-42, short/teen 50-52, child 61-66, small 79-84.
+  Checked pictures by eye at 7-8x: in every case the hair (or skin) grown under the nape goes and the neck, collar or scarf shows, as on heads that never had it.
+- beard.png composed (wip/beard/out). Full test set started on b1.
