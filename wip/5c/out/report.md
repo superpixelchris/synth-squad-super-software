@@ -1,49 +1,59 @@
-# Stage 5c: children in the tool (report, 3 December)
+# Stage 5c: children in the tool (report, 3 December, round 2)
 
-**Bottom line:** Child and Small child now work in the tool on the new body, in regular and thin builds, in all four views, with generated clothes and a generated shoe in the chosen shoe colour. Jackets are hidden on children and the New body switch stays on for them. Every adult picture is unchanged: 724 of 724 test pictures match the last release pixel for pixel. Not released: waiting for your OK on the pictures.
+**Bottom line:** Child and Small child now work in the tool on the new body, in regular and thin builds, in all four views, with generated clothes and a generated shoe in the chosen shoe colour. Round 2 puts in your four decisions and fixes the two bugs from the review. Every adult picture is unchanged: 724 of 724 test pictures match the last release pixel for pixel. Not released: waiting for your OK on the pictures.
 
-Pictures: `children_sheet.png` (every child size and build, four views, five outfits, 4x) and `shoes.png` (the child shoe in four views at 8x, beside an adult's original shoe).
+Pictures:
+- `round2.png`: before and after round 2, at 5x. It shows Darrick as Child and Small child, a saved outfit with a jacket worn on a child, 8 random child looks and the shoe.
+- `children_sheet.png`: every child size and build in four views, with five outfits, at 4x.
+- `shoes.png`: the child shoe in four views at 8x, beside an adult's original shoe.
 
-## What changed
+## Round 2: what changed
 
 | | What you'll see |
 |---|---|
-| Size control | One row: Regular, Short, Teen, Child, Small child. Teen is the short, thin adult body. Big and Pregnant are greyed on child sizes. |
-| New body switch | Choosing a child size turns the new body on. On a child size the button is greyed, with a note saying children are made on the new body only. |
-| Jackets | Hidden on Child and Small child. The jacket row in Create is greyed with a short note. A jacket already worn comes back when you choose an adult or teen size. Teen keeps jackets. |
-| Shoes | Child and Small child wear a simple generated shoe sized to their foot, in the chosen shoe colour (or the shoe drawing's own colours if it is untinted). Adults and Teen keep the original shoe drawings. |
-| Clothes | Children wear generated clothes only: tops, sleeves, trousers, shorts, skirts, dresses. Cast drawings (tops, trousers) and other adult-only drawings are not worn on a child. |
-| Random look | On a child size it stays a child, picks regular or thin, and never shows a jacket. |
-| Fixed during review | The back of a child's head was missing (only the hair showed, with a gap above the shirt). Fixed at the cause, for every child. |
+| Random child looks | On Child and Small child, a random look never picks a beard, moustache, grey or white hair, or lipstick. You can still pick them by hand. Teen and adults are unchanged, and adult random looks come out exactly the same as before. |
+| Sleeves when the jacket is hidden | On a child, the sleeves now take the top's colour. Darrick as a child wears a plain white shirt, where before he had black sleeves. Going back to an adult or Teen size gives back exactly what was stored, so Darrick gets his black jacket sleeves again. This applies to every character. |
+| Child shoe outline | The shoe still has its plain look. Its outline is now as dark as the outline on the original shoe drawings. I measured the drawings by program: their outline is the colour's own darkest step, the same step the tool uses for every outline. The child shoe now uses that step. In red, the child, small child and adult shoes all have exactly the same outline colour. |
+| Saved outfits on a child (bug) | Wearing a saved outfit that has a jacket now hides the jacket and gives the sleeves the top's colour. The rule now runs every time the character is drawn, so no route can skip it. |
+| Create: Big and Pregnant (bug) | On a child size these two tiles are greyed out and do nothing, like the toolbar buttons. |
+| Presets on a child | A preset keeps its own hair and face when made a child (Darrick keeps his grey hair and lip colour), because those were picked by hand, not by a random look. |
+| Unchanged | Thin + Short still lights the Teen button. Collars, turtlenecks and hoods stay off children. |
+
+## Stage 5c as a whole (from round 1)
+
+| | What you'll see |
+|---|---|
+| Size control | One row: Regular, Short, Teen, Child, Small child. Teen is the short, thin adult body. |
+| New body switch | Choosing a child size turns the new body on. On a child size the button is greyed, with a note. |
+| Jackets | Hidden on Child and Small child, and the jacket row in Create is greyed. A worn jacket comes back on an adult or Teen size. |
+| Shoes | Children wear a simple generated shoe in the chosen shoe colour. Adults and Teen keep the original shoe drawings. |
+| Clothes | Children wear generated clothes only. |
 
 ## What I checked, and how
 
 | Check | Result |
 |---|---|
-| Body generator: adult entries against the last release | all 8 adult entries identical byte for byte |
-| Generator checks (children, ankles, shift by 3 rows, shoulder gaps) | all pass (16 child bodies; 48 ankles; 16,776 pieces; 1,152 dressed figures, 0 gaps) |
-| Every cast preset and 80 random adult looks, against the last release | 724 of 724 pictures identical (7 presets x today's/new body x regular/short x standing/posed x 4 views; 80 looks x 4 views on the new body, 20 of them posed, plus 2 views each on today's body). Auto-blink off, caches cleared before every picture. |
-| Cast presets load | all 7 load |
-| Size, switch and jacket rules in the interface | 23 of 23 checks pass |
-| Syntax check of the build | clean |
-| Full test set | ALL PASSED: 30 of 30 browser sections, 0 FAIL, no crash, flags identical to the reference; code round-trip 37 true; version check 0 false; fit checks all passed (300 random characters, every garment on every body); template draft check no errors |
-| Children by eye | 14 outfits x 6 sizes/builds x 4 views (336 pictures) and 6 outfits x 5 sizes x 4 poses x 2 views (240 pictures), looked at enlarged |
+| Body generator against the last release | All 8 adult entries are identical byte for byte. |
+| Every cast preset and 80 random adult looks, against the last release | 724 of 724 pictures identical. That is 7 presets × today's/new body × regular/short × standing/posed × 4 views, plus 80 looks × 4 views (20 of them posed) and 2 views each on today's body. Auto-blink was off and caches were cleared before every picture. |
+| Cast presets load | All 7 load. |
+| Interface rules (size, switch, jacket, random looks, sleeves, outfits, Create tiles) | 37 of 37 checks pass. Highlights: 300 random child looks with no beard, grey hair or lipstick, while adults still get them; a hand-picked beard on a child stays; Darrick restores exactly through Regular and through Teen; an outfit worn on a child hides the jacket; Big and Pregnant are refused on a child. |
+| Shoe outline measurement | 14 shoe drawings × 6 colours. In 77 of 84 cases the outline is the colour's own darkest step, 48 to 59% darker. The exceptions are Heels, whose edge is mostly skin, and one Slipons case. |
+| Syntax check of the build | Clean. |
+| Full test set (on the same build as the pictures and checks) | ALL PASSED: 30 of 30 browser sections, 0 FAIL, no crash, flags identical to the reference; code round-trip 37 true; version check 0 false; fit checks all passed; template draft check no errors. Build checksum 8cc93f19, the same before and after the run. |
 
 ## Still not right (nothing new on adults)
 
-- **No shirt collar or turtleneck band on children.** The collar drawings are as wide as an adult's shoulders, so a child goes without until one is drawn for children (a shirt shows its V and buttons; a mock neck is plain).
-- **The generated child shoe is plain.** No trim, laces or sole colour: one colour with its shade and outline. From behind it looks the same as from the front.
-- **Long hair and the hijab are wider than a child's shoulders** (already accepted for now).
-- **On the Short and Teen body, the same as on the last release:** from behind, a two-row band of hair colour shows under the nape on some hairstyles. Not caused by this stage; left alone so adults stay identical. Worth a fix of its own.
-- The "Shed" preset named in the notes doesn't exist in the tool (seven presets, the same on the last release).
+- **No shirt collar, turtleneck or hood on children** (as before). The collar drawings are as wide as an adult's shoulders.
+- **The child shoe is plain:** one colour with its shade and outline, and no trim, laces or sole colour. From behind it looks the same as from the front.
+- **Long hair and the hijab are wider than a child's shoulders** (accepted for now).
+- **On the Short and Teen body:** from behind, a two-row band of hair colour shows under the nape on some hairstyles. This is the same on the last release, so this stage didn't cause it. I left it alone so adults stay identical. It's worth a fix of its own.
+- The "Shed" preset named in the notes doesn't exist in the tool. There are seven presets, the same as on the last release.
 
 ## Your decisions
 
-1. **The child shoe's look** (see `shoes.png`).
-   - A. Keep it as is (recommended for now: it follows the art rules and the chosen colour).
-   - B. Add a lighter sole row, like the adult sneakers.
-   - C. Draw a child shoe by hand and wear it as an original.
-2. **Collars and turtlenecks on children.**
-   - A. Leave them off until there's a child-sized drawing (recommended).
-   - B. Make a generated child collar.
-3. **Release 5c?** After you've seen the pictures: A. release as is (recommended); B. hold for changes.
+1. **Release 5c?** After you've seen the pictures:
+   - A. Release as is (recommended).
+   - B. Hold for changes.
+2. **The Short/Teen nape band** (it has been there since before this stage):
+   - A. Fix it as its own small job after 5c (recommended).
+   - B. Leave it.

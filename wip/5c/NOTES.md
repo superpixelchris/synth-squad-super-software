@@ -22,3 +22,11 @@ Next: diff against main, rebuild (`bash cleanup/rebuild.sh`), rerun the identity
 - [02:45] Kid audit found the back of the head missing on children (viewCollarBack cut the nape at the ADULT collar row, because the head had been moved 25 rows down in heightFit while the drawn body stays on regular rows). Fix at the source: on a drawn size heightFit keeps the head on regular rows; rig2Items moves the head group by V.head (hKidHead); viewFrontHeadMask reads the capture in the same rows.
 - [03:00] Identity br2 vs main: 724/724. UI checks (wip/5c/audit/ui_t.js): 23/23. Pictures in wip/5c/out. Full test set running.
 - [03:40] Full test set on build md5 11f29448 (same build as identity br2 and the pictures): ALL PASSED. report.md written. Branch pushed. Not released.
+
+## Round 2 (3 Dec): review + Chris's decisions, same branch
+- Chris: random child looks never pick beard/moustache, grey hair (hair tones 6,7) or lipstick (hand-picking allowed; adult random sequence unchanged: the kid rules only zero weights / clear picks after the adult rolls, consuming the same randoms).
+- Chris: a hidden jacket's sleeves take the top's colour on a child; kidOff stores the sleeve slots whole and puts them back exactly (key order too) on adult/Teen sizes. General rule in sizeFit.
+- Chris: child shoe keeps its plain look, outline as dark as the adult drawings'. Measured (wip/5c/audit/shoe_line.js, 14 drawings x 6 colours): outline == shadesOf(colour).dark in 77/84 cases (exceptions: Heels, whose edge is mostly skin; one Slipons case); drop 48-59% in brightness. rig2Tone takes an explicit line tone; the made shoe passes shadesOf(colour).dark. Child, small and adult shoe edge all #780833 in red.
+- Bugs fixed: sizeFit now runs in renderAll (every route: wearOutfit, presets, setSize, afterPick, random), wearOutfit calls it too; Create Big/Pregnant tiles disabled on child sizes and setBody refuses builds the size doesn't have.
+- [~05:00] br3 (md5 8cc93f19): identity vs main 724/724; UI checks 37/37 (wip/5c/audit/ui_t.js); round2.png (before = br2, after = br3); new children_sheet.png, shoes.png. Gate passes. Committed 04f1a4b. Full test set running on br3.
+- Full test set on br3 (md5 8cc93f19, unchanged after the run): ALL PASSED. report.md updated. Pushed. Not released.
