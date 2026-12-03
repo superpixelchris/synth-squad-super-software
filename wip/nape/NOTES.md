@@ -23,4 +23,4 @@ Regular and drawn sizes: sink 0 -> identical by construction.
 - Found, not fixed (pre-existing, regular height too): beard outline grows hair under the nape from behind (Charles, rnd_26).
 
 ## Status log
-- nape.png composed (wip/nape/out). Full test set running on b6 (md5 22a8dc8a). report.md: the agent's file tool refused to write it; report text given in the hand-back.
+- nape.png composed (wip/nape/out). Full test set on b6 (md5 22a8dc8a0c451a19e2007fe4809c834d, unchanged after the run): ALL PASSED. report.md: the agent's file tool refused to write it; report text given in the hand-back.
