@@ -3289,7 +3289,8 @@ function viewCollarBack(out) {                                      // the neck 
   const Pg = viewPalette(viewPix(gar).d), w = nx1 - nx0 + 3, c = makeCanvas(w, 2), g = c.getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
   g.fillStyle = rgb(Pg.dark); g.fillRect(1, 0, w - 2, 1); g.fillRect(0, 1, w, 1); g.fillStyle = rgb(Pg.mid); g.fillRect(1, 1, w - 2, 1);
   const rise = { ...gar, img: c, x: nx0 - 1, y: yc - 2, flip: false, clip: null, sway: undefined, as: { ...(gar.as || {}), va: undefined } };
-  const roundTop = out.filter(it => it.nbRound).reduce((t, it) => Math.min(t, yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1)), yc - 2);
+  const kidWear = rig2On() && !TPL_RAW && !!rig2View('back').drawn;   // (a child's body wears no drawing made for an adult (rig2Items): what goes round the neck is left off it, so it raises no cut)
+  const roundTop = out.filter(it => it.nbRound && !kidWear).reduce((t, it) => Math.min(t, yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1)), yc - 2);
   // the nape goes under it: the head's skin stops at the collar, or at what's wound round the neck (its hair stays over the back)
   // (a head that sits lower between the shoulders than at regular height, as on the short body, keeps the same rows of its nape as there, and the rows it sank go
   // under the collar: cut that much lower, never below the collar itself. Cut at the rise line, the nape was taken away above the collar, and the back of the head
@@ -3303,7 +3304,8 @@ function viewCollarBack(out) {                                      // the neck 
     for (let y = Math.max(0, cutTop - it.y); y < P.h; y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; if (d[o + 3] > 200 && (SK ? SK[y * P.w + x] === 1 : sk.has(d[o] + ',' + d[o + 1] + ',' + d[o + 2]))) { d[o + 3] = 0; m[y * P.w + x] = 1; n++; ch = true; } }
     if (!ch) return it; const o0 = it.napeCut; let top = cutTop; if (o0 && o0.x === it.x && o0.y === it.y && o0.w === P.w && o0.h === P.h) { top = Math.min(top, o0.top); for (let i = 0; i < m.length; i++) if (o0.m[i]) { m[i] = 1; n++; } }   // (cut again, a second pass over a piece already cut: what was taken before stays taken)
     const img = viewCanvas(d, P.w, P.h); if (SK) img.skin = SK;   // (the cut piece keeps its skin mask, for a second pass)
-    return { ...it, img, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, sig: top + ':' + n } }; });
+    let hs = 2166136261; for (let i = 0; i < m.length; i++) if (m[i]) hs = Math.imul(hs ^ i, 16777619) >>> 0;   // (the cut's own pixels, hashed: it is part of the head match's memo key)
+    return { ...it, img, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, sig: top + ':' + n + ':' + hs.toString(36) } }; });
   // and the hair lying behind the head goes under the collar with it: what the nape hid stays hidden (it would show through, in the hair's own colours, where the nape was)
   { const NC = (out.find(it => it.hb && it.napeCut) || {}).napeCut;
     if (NC) out = out.map(it => { if (it.slot.id !== 'hairback' || !it.img || it.lost || it.ed) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d); let ch = false;
@@ -4022,8 +4024,9 @@ function viewBackHeadMatch(out) {
       const Out = new Uint8Array(W * yLim), st = [], inF = (X, Y) => { const xm = F.axis - X; return xm >= 0 && xm < W && F.M[Y * W + xm] === 1; }, seed = (X, Y) => { if (X < 0 || Y < 0 || X >= W || Y >= yLim || Out[Y * W + X] || inF(X, Y)) return; Out[Y * W + X] = 1; st.push(Y * W + X); };
       for (let X = 0; X < W; X++) seed(X, 0); for (let Y = 0; Y < yLim; Y++) { seed(0, Y); seed(W - 1, Y); }
       while (st.length) { const q = st.pop(), X = q % W, Y = (q / W) | 0; seed(X + 1, Y); seed(X - 1, Y); seed(X, Y + 1); seed(X, Y - 1); }
-      const NC = hb.napeCut, cut = (X, Y) => !!NC && ((X >= NC.x && Y >= NC.y && X < NC.x + NC.w && Y < NC.y + NC.h && NC.m[(Y - NC.y) * NC.w + X - NC.x] === 1) || (Y >= NC.top && !hairF(X, Y)));   // (the nape the collar took, see viewCollarBack; and below the collar line, whatever the front has there but hair: the jaw and chin, not seen from behind)
-      const hairF = (X, Y) => { const xm = F.axis - X; return xm >= 0 && xm < W && F.MH[Y * W + xm] === 1; };
+      const NC = hb.napeCut, inNC = (X, Y) => !!NC && X >= NC.x && Y >= NC.y && X < NC.x + NC.w && Y < NC.y + NC.h && NC.m[(Y - NC.y) * NC.w + X - NC.x] === 1;   // (the nape the collar took, see viewCollarBack)
+      const hairF = (X, Y) => { const xm = F.axis - X; return xm >= 0 && xm < W && F.MH[Y * W + xm] === 1; };   // (the front has hair there)
+      const cut = (X, Y) => !!NC && (inNC(X, Y) || (Y >= NC.top && !hairF(X, Y)));   // (the nape the collar took; and below the collar line, whatever the front has there but hair: the jaw and chin, not seen from behind)
       const want = (X, Y) => X >= 0 && X < W && Y >= 0 && Y < yLim && !Out[Y * W + X];
       // the back's own mask: the head piece and the hair lying behind it
       const B = new Uint8Array(W * H), mark = it => { const Q = viewPix(it); for (let y = 0; y < Q.h; y++) { const Y = it.y + y; if (Y < 0 || Y >= yLim) continue; for (let x = 0; x < Q.w; x++) { const X = it.x + x; if (X >= 0 && X < W && Q.d[(y * Q.w + x) * 4 + 3] > 127) B[Y * W + X] = 1; } } }; mark(hb); hbk.forEach(i => mark(out[i]));
@@ -4046,25 +4049,29 @@ function viewBackHeadMatch(out) {
         for (let k = 1; k <= 8; k++) { const c = at(X, Y + k); if (c >= 0 && isHair(c)) return c; } return -1; };
       const keyAt = o => (src[o] << 16) | (src[o + 1] << 8) | src[o + 2]; let hDom = 0, hDk = -1; { const cnt = new Map(), lum = k => 0.3 * (k >> 16) + 0.59 * ((k >> 8) & 255) + 0.11 * (k & 255); for (let o = 0; o < src.length; o += 4) if (src[o + 3] > 127 && isHair(o)) cnt.set(keyAt(o), (cnt.get(keyAt(o)) || 0) + 1);
         let mx = 0; for (const [k, c] of cnt) { if (c > mx) { mx = c; hDom = k; } } for (const [k, c] of cnt) if (c > 3 && (hDk < 0 || lum(k) < lum(hDk))) hDk = k; if (hDk === hDom) hDk = -1; }   // (the hair's main colour, and its darkest: its edge line, where it has one)
-      let n = 0; for (let Y = Math.max(0, y0); Y < Math.min(yLim, y1); Y++) { let l = -1, r = -1; for (let X = 0; X < W; X++) if (at(X, Y) >= 0) { if (l < 0) l = X; r = X; }
+      const pass = LR => { let n = 0; for (let Y = Math.max(0, y0); Y < Math.min(yLim, y1); Y++) { let l = -1, r = -1; for (let X = 0; X < W; X++) if (at(X, Y) >= 0) { if (l < 0) l = X; r = X; }
         for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4, wn = want(X, Y), has = B[Y * W + X] === 1;
           if (has && !wn) { if (src[q + 3] > 0 && !keepLong(X, Y)) { d[q + 3] = 0; n++; } }
-          else if (!has && wn && cut(X, Y)) { }                            // (the nape under the collar stays empty: nothing grows there)
+          else if (!has && wn && cut(X, Y) && !(LR && LR[Y])) { }          // (the nape under the collar stays empty: nothing grows there)
           else if (!has && wn && hairCols) { let o = -1;                    // hair grows where the front has it: its colour from the hair above or beside (never the skin of the nape or its outline)
-            o = hairFrom(X, Y);
-            if (o >= 0) { const c = keyAt(o) === hDk ? hDom : keyAt(o); d[q] = c >> 16; d[q + 1] = (c >> 8) & 255; d[q + 2] = c & 255; d[q + 3] = 255; n++; } }
+            o = hairFrom(X, Y);   // (the nape the collar took, on a row long hair runs through, takes the hair's colours as they are, its line too: the hair lying over the nape, as the rule for it below)
+            if (o >= 0) { const c = keyAt(o) === hDk && !(LR && LR[Y] && inNC(X, Y)) ? hDom : keyAt(o); d[q] = c >> 16; d[q + 1] = (c >> 8) & 255; d[q + 2] = c & 255; d[q + 3] = 255; n++; } }
           else if (!has && wn) { let o = -1; if (l >= 0) { const e = X < l ? l : X > r ? r : -1; if (e >= 0) { const k = Math.abs(X - e); o = at(e + (X < l ? 1 : -1) * Math.min(k - 1, 3), Y); if (o < 0) o = at(e, Y); } }
             if (o < 0) for (let k = 1; k <= 6 && o < 0; k++) o = Math.max(at(X, Y + k), at(X, Y - k), at(X - k, Y), at(X + k, Y));
             if (o >= 0) { d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; d[q + 3] = 255; n++; } } }
         if (l >= 0 && hDk >= 0) for (const sd of [-1, 1]) { const e0 = sd < 0 ? l : r, o0 = at(e0, Y); if (o0 < 0 || keyAt(o0) !== hDk) continue; let e1 = e0; while (e1 + sd >= x0 && e1 + sd < x1 && d[((Y - y0) * w + e1 + sd - x0) * 4 + 3] > 127) e1 += sd;   // a side grown out takes its edge line with it
           if (e1 !== e0) { const qa = ((Y - y0) * w + e1 - x0) * 4, qb = ((Y - y0) * w + e0 - x0) * 4; d[qa] = hDk >> 16; d[qa + 1] = (hDk >> 8) & 255; d[qa + 2] = hDk & 255; d[qb] = hDom >> 16; d[qb + 1] = (hDom >> 8) & 255; d[qb + 2] = hDom & 255; } }
         // a side trimmed back keeps its edge (the head's outline)
-        if (l >= 0) for (const sd of [-1, 1]) { const e0 = sd < 0 ? l : r; let e = e0; while (e !== e0 - sd * 8 && d[((Y - y0) * w + e - x0) * 4 + 3] === 0) e -= sd; if (e !== e0 && e >= x0 && e < x1 && d[((Y - y0) * w + e - x0) * 4 + 3] > 0) { const q = ((Y - y0) * w + e - x0) * 4, o = at(e0, Y); d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; } } }
-      // below the collar line, a row that long hair (hair that hangs on down the back) runs through, wider than a strand, is hair across the front's outline, down to the collar:
-      // the nape and the gap beside the neck alike (the rule above, for the jaw and chin, is for the hair that ends above them)
-      if (hairCols && NC) for (let Y = Math.max(NC.top, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1, lg = false;
-        for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if ((d[q + 3] > 127 && !skinPx(d, q)) || hbk.some(i => opq(out[i], X, Y))) { if (a < 0) a = X; b = X; if (longCol[X]) lg = true; } }
-        if (lg && b - a > 6) for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (d[q + 3] <= 127 && want(X, Y)) { const o = hairFrom(X, Y); if (o >= 0) { const c = keyAt(o) === hDk ? hDom : keyAt(o); d[q] = c >> 16; d[q + 1] = (c >> 8) & 255; d[q + 2] = c & 255; d[q + 3] = 255; n++; } } } }
+        if (l >= 0) for (const sd of [-1, 1]) { const e0 = sd < 0 ? l : r; let e = e0; while (e !== e0 - sd * 8 && d[((Y - y0) * w + e - x0) * 4 + 3] === 0) e -= sd; if (e !== e0 && e >= x0 && e < x1 && d[((Y - y0) * w + e - x0) * 4 + 3] > 0) { const q = ((Y - y0) * w + e - x0) * 4, o = at(e0, Y); d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; } } } return n; };
+      // below the collar line, a row that long hair (hair that hangs on down the back) runs through, wider than a strand, grows as any other row does, across the front's outline
+      // down to the collar: the nape and the gap beside the neck alike (the rule for the jaw and chin is for the hair that ends above them). The rows are found from a first
+      // pass; the second grows them with the same colours and edges as the rest, and leaves the hair lying behind the head (its own pixels) where it lies.
+      let n = pass(null);
+      if (hairCols && NC) { const LR = new Uint8Array(H); let any = false;
+        for (let Y = Math.max(NC.top, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1, lg = false;
+          for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if ((d[q + 3] > 127 && !skinPx(d, q)) || hbk.some(i => opq(out[i], X, Y))) { if (a < 0) a = X; b = X; if (longCol[X]) lg = true; } }
+          if (lg && b - a > 6) { LR[Y] = 1; any = true; } }
+        if (any) { d.set(src); n = pass(LR); } }
       // long hair hanging down both sides covers the nape between: no window of skin under it
       if (hairCols) for (let Y = Math.max(nk.y - 6, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1; for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (longCol[X] && d[q + 3] > 127 && !skinPx(d, q)) { if (a < 0) a = X; b = X; } }
         if (a >= 0 && b - a > 6) for (let X = a + 1; X < b; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (d[q + 3] > 127 && skinPx(d, q)) { const o = hairFrom(X, Y); if (o >= 0) { d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; n++; } } } }
