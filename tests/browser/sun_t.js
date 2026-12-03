@@ -1,0 +1,16 @@
+const SP = require('path').resolve(__dirname, '.');
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('CE', m.text().slice(0, 300)); });
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1500);
+ const shot = async (n) => { await p.waitForTimeout(2000); const [L, T, W, H] = await p.evaluate(() => { const c = $('awStage').getBoundingClientRect(); return [c.left, c.top, c.width, c.height]; }); await p.screenshot({ path: n, clip: { x: L, y: T, width: W, height: H } }); };
+ console.log(await p.evaluate(async () => { setMode('animate'); await new Promise(r => setTimeout(r, 600)); await bldNewEmptySet(); await new Promise(r => setTimeout(r, 500));
+   const B = bld(), wk = setUsePaint(paintKeyDefault('wall')), fk = setUsePaint(paintKeyDefault('floor'));
+   for (let x = -6; x < 6; x++) for (let z = -6; z < 4; z++) B.floors[`${x},${z}`] = fk; for (const k of bldWallsAlong([-6, -6], [6, -6])) B.walls[k] = { h: 6, p: [wk, wk] }; for (const k of bldWallsAlong([-6, -6], [-6, 4])) B.walls[k] = { h: 6, p: [wk, wk] };
+   const c = cast.find(e => e.name === 'Frank'); await anAddActor('Frank', snapshotPuppet(c.puppet), true); const P = setPrim(); const q = setToScene([0, setFloorY(), -1], P); SC.scene.actors[0].x = q.x; SC.scene.actors[0].y = q.y;
+   const L2 = setLightsEdit(); L2.length = 0; L2.push({ id: 'a', type: 'AmbientLight', color: [1, 1, 1], intensity: 0.35 }); L2.push({ id: 's', type: 'DirectionalLight', position: [8, 12, 6], target: [0, 0, 0], color: [1, 0.96, 0.88], intensity: 0.9, castShadow: true });
+   const L = await propLib(); const ch = L.props.find(q => /home_sofa_armchair/.test(q.name)); await setPlaceProp(ch, null, [-3, setFloorY(), -3]);
+   anCommit(); setMode('scene'); await new Promise(r => setTimeout(r, 900)); Object.assign(setEcam(), { pos: [2, 9, 13], yaw: 0.05, pitch: -0.55, fov: 45 }); SET.wallMode = 'up'; SC.forceDraw = true; anDrawStage(); return setLights().map(l => l.type); }));
+ await shot('sun1.png');
+ await p.evaluate(() => { Object.assign(setEcam(), { pos: [-1, 3, 4], yaw: 0.3, pitch: -0.3, fov: 45 }); SC.forceDraw = true; anDrawStage(); }); await shot('sun2.png');
+ await b.close(); })();

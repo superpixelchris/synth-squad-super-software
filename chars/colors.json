@@ -1,0 +1,205 @@
+{
+ "timi": {
+  "hair": {
+   "color": "#81462c",
+   "shadeMid": "#6f3b25",
+   "shadeDark": "#572c19"
+  },
+  "hijab": {
+   "color": "#394260",
+   "shadeMid": "#2e2724",
+   "shadeDark": "#1d1916"
+  },
+  "glasses": {
+   "color": "#2e2724",
+   "shadeMid": "#27211d",
+   "shadeDark": "#1d1916"
+  },
+  "brow0": {
+   "color": "#3b1e11",
+   "shadeMid": "#3b1e11",
+   "shadeDark": "#3b1e11"
+  },
+  "brow1": {
+   "color": "#3b1e11",
+   "shadeMid": "#3b1e11",
+   "shadeDark": "#3b1e11"
+  },
+  "brow2": {
+   "color": "#3b1e11",
+   "shadeMid": "#3b1e11",
+   "shadeDark": "#3b1e11"
+  },
+  "brow3": {
+   "color": "#3b1e11",
+   "shadeMid": "#3b1e11",
+   "shadeDark": "#3b1e11"
+  },
+  "waistcoat": {
+   "color": "#e53844",
+   "shadeMid": "#b22433",
+   "shadeDark": "#482719"
+  },
+  "shirt": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "usleeve": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "lsleeve": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "hips": {
+   "color": "#4a86b4",
+   "shadeMid": "#335d7d",
+   "shadeDark": "#27211d"
+  },
+  "shoe": {
+   "color": "#faf9f4",
+   "shadeMid": "#dee1e8",
+   "shadeDark": "#8b9bb4"
+  }
+ },
+ "lauren": {
+  "hair": {
+   "color": "#f6757a",
+   "shadeMid": "#e53844",
+   "shadeDark": "#da2f3d"
+  },
+  "hairback": {
+   "color": "#f6757a",
+   "shadeMid": "#e53844",
+   "shadeDark": "#da2f3d"
+  },
+  "brow0": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow1": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow2": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow3": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "pinafore": {
+   "color": "#4a86b4",
+   "shadeMid": "#4177a0",
+   "shadeDark": "#335d7d"
+  },
+  "overalls": {
+   "color": "#e53844",
+   "shadeMid": "#b22433",
+   "shadeDark": "#a42137"
+  },
+  "usleeve": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "lsleeve": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "shorts": {
+   "color": "#4a86b4",
+   "shadeMid": "#4177a0",
+   "shadeDark": "#335d7d"
+  },
+  "shoe": {
+   "color": "#3b1e11",
+   "shadeMid": "#1d1916",
+   "shadeDark": "#2e1105"
+  }
+ },
+ "darrick": {
+  "hair": {
+   "color": "#c0cbdc",
+   "shadeMid": "#9aa8bc",
+   "shadeDark": "#8b9bb4",
+   "shadeHi": "#dee1e8"
+  },
+  "brow0": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow1": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow2": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "brow3": {
+   "color": "#572c19",
+   "shadeMid": "#572c19",
+   "shadeDark": "#572c19"
+  },
+  "jacket": {
+   "color": "#2e2724",
+   "shadeMid": "#27211d",
+   "shadeDark": "#1d1916",
+   "shadeHi": "#413935"
+  },
+  "shirt": {
+   "color": "#ffffff",
+   "shadeMid": "#f6f7f9",
+   "shadeDark": "#c0cbdc"
+  },
+  "tie": {
+   "color": "#a22633",
+   "shadeMid": "#a22633",
+   "shadeDark": "#821b26"
+  },
+  "usleeve": {
+   "color": "#2e2724",
+   "shadeMid": "#27211d",
+   "shadeDark": "#1d1916"
+  },
+  "lsleeve": {
+   "color": "#2e2724",
+   "shadeMid": "#27211d",
+   "shadeDark": "#1d1916"
+  },
+  "hips": {
+   "color": "#2e2724",
+   "shadeMid": "#27211d",
+   "shadeDark": "#1d1916"
+  },
+  "shoe": {
+   "color": "#27211d",
+   "shadeMid": "#1d1916",
+   "shadeDark": "#110f0e"
+  },
+  "cape": {
+   "color": "#e53844",
+   "shadeMid": "#a22633",
+   "shadeDark": "#821b26"
+  },
+  "mantle": {
+   "color": "#c0cbdc",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#8b9bb4"
+  }
+ }
+}

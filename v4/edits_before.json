@@ -1,0 +1,3510 @@
+{
+ "top": {
+  "2": {
+   "file": "edits/top_2.png",
+   "e": [
+    -13,
+    0
+   ],
+   "n": "Tee"
+  },
+  "3": {
+   "file": "edits/top_3.png",
+   "e": [
+    -13,
+    0
+   ],
+   "n": "Plain"
+  },
+  "4": {
+   "file": "pixel_keep/top_4.png",
+   "e": [
+    -13,
+    -1
+   ],
+   "n": "Shirt"
+  },
+  "5": {
+   "file": "edits/top_5.png",
+   "e": [
+    -14,
+    -3
+   ],
+   "n": "Mockneck"
+  },
+  "6": {
+   "file": "edits/top_6.png",
+   "e": [
+    -11,
+    -2
+   ],
+   "n": "Pullover"
+  },
+  "7": {
+   "deleted": true
+  },
+  "10": {
+   "deleted": true
+  },
+  "11": {
+   "file": "edits/top_11.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Hoodie"
+  },
+  "12": {
+   "deleted": true
+  },
+  "8": {
+   "deleted": true
+  },
+  "9": {
+   "file": "pixel_keep/top_9.png",
+   "e": [
+    -14,
+    0
+   ],
+   "n": "Knit"
+  },
+  "15": {
+   "file": "edits/top_15.png",
+   "e": [
+    -12,
+    9
+   ],
+   "n": "Short sleeve"
+  },
+  "16": {
+   "file": "pixel_keep/top_16.png",
+   "e": [
+    -15,
+    -1
+   ],
+   "n": "Suit tee"
+  },
+  "17": {
+   "file": "edits/top_17_noskin_fin.png",
+   "e": [
+    -14,
+    -1
+   ],
+   "n": "Undershirt"
+  },
+  "18": {
+   "file": "edits/top_18_noskin.png",
+   "e": [
+    -15,
+    -1
+   ],
+   "n": "Braces shirt"
+  },
+  "19": {
+   "file": "edits/top_19_noskin.png",
+   "e": [
+    -15,
+    -1
+   ],
+   "n": "Casual shirt"
+  },
+  "20": {
+   "file": "edits/top_20.png",
+   "e": [
+    -9,
+    12
+   ],
+   "n": "Shed shirt"
+  },
+  "21": {
+   "file": "edits/top_21.png",
+   "e": [
+    -10,
+    -1
+   ],
+   "n": "Pinafore & tee"
+  },
+  "22": {
+   "file": "edits/top_22.png",
+   "e": [
+    -6,
+    -2
+   ],
+   "n": "Darrick shirt"
+  }
+ },
+ "collar": {
+  "0": {
+   "file": "edits/collar_0.png",
+   "e": [
+    -9,
+    -1
+   ],
+   "n": "Collarbone"
+  }
+ },
+ "lsleeve": {
+  "0": {
+   "file": "edits/lsleeve_0.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Plain"
+  },
+  "5": {
+   "file": "pixel_keep/lsleeve_5.png",
+   "e": [
+    -2,
+    6
+   ],
+   "n": "Rolled"
+  },
+  "6": {
+   "file": "edits/lsleeve_6.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Coat"
+  },
+  "7": {
+   "file": "edits/lsleeve_7.png",
+   "e": [
+    -1,
+    3
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "pixel_keep/lsleeve_8.png",
+   "e": [
+    -1,
+    3
+   ],
+   "n": "Frank cuff"
+  },
+  "9": {
+   "file": "edits/lsleeve_9.png",
+   "e": [
+    -3,
+    3
+   ],
+   "n": "Frank rolled"
+  },
+  "10": {
+   "file": "edits/lsleeve_10.png",
+   "e": [
+    -2,
+    8
+   ],
+   "n": "Shed rolled"
+  },
+  "11": {
+   "file": "edits/lsleeve_11.png",
+   "e": [
+    -2,
+    -3
+   ],
+   "n": "Lauren rolled"
+  },
+  "12": {
+   "file": "edits/lsleeve_12.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "larm": {
+  "1": {
+   "file": "edits/larm_1.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Medium"
+  }
+ },
+ "nose": {
+  "0": {
+   "file": "edits/nose_0.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Button"
+  },
+  "1": {
+   "file": "edits/nose_1.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Straight"
+  },
+  "2": {
+   "file": "edits/nose_2.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Round"
+  },
+  "3": {
+   "file": "edits/nose_3.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "Narrow"
+  },
+  "4": {
+   "file": "edits/nose_4.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Bulbous"
+  },
+  "5": {
+   "file": "edits/nose_5.png",
+   "e": [
+    5,
+    6
+   ],
+   "n": "Upturned"
+  },
+  "6": {
+   "file": "edits/nose_6.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Wide"
+  },
+  "7": {
+   "file": "edits/nose_7.png",
+   "e": [
+    4,
+    5
+   ],
+   "n": "Angled"
+  },
+  "8": {
+   "file": "edits/nose_8.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Broad"
+  },
+  "9": {
+   "file": "edits/nose_9.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Roman"
+  },
+  "10": {
+   "file": "edits/nose_10.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Hooked"
+  },
+  "11": {
+   "file": "edits/nose_11.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Long"
+  },
+  "12": {
+   "file": "edits/nose_12.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Craggy"
+  },
+  "13": {
+   "file": "edits/nose_13.png",
+   "e": [
+    8,
+    3
+   ],
+   "n": "Frank"
+  },
+  "14": {
+   "file": "edits/nose_14.png",
+   "e": [
+    7,
+    1
+   ],
+   "n": "Timi"
+  },
+  "15": {
+   "file": "edits/nose_15.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Lauren"
+  },
+  "16": {
+   "file": "edits/nose_16.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "Darrick"
+  }
+ },
+ "calves": {
+  "0": {
+   "file": "edits/calves_0.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Classic"
+  },
+  "1": {
+   "file": "edits/calves_1.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Belted"
+  },
+  "2": {
+   "file": "edits/calves_2.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Ripped"
+  },
+  "3": {
+   "file": "edits/calves_3.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Slim"
+  },
+  "4": {
+   "file": "edits/calves_4.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Plaid"
+  },
+  "5": {
+   "file": "edits/calves_5.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Regular"
+  },
+  "6": {
+   "file": "edits/calves_6.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Joggers"
+  },
+  "7": {
+   "file": "edits/calves_7.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Cargo"
+  },
+  "9": {
+   "file": "edits/calves_9.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Suit"
+  },
+  "10": {
+   "file": "edits/calves_10.png",
+   "e": [
+    -7,
+    2
+   ],
+   "n": "Pinstripe"
+  },
+  "11": {
+   "file": "edits/calves_11_reg.png",
+   "e": [
+    -10,
+    1
+   ],
+   "n": "Frank suit"
+  },
+  "12": {
+   "file": "edits/calves_12_reg.png",
+   "e": [
+    -10,
+    1
+   ],
+   "n": "Chinos"
+  },
+  "13": {
+   "file": "edits/calves_13.png",
+   "e": [
+    -8,
+    4
+   ],
+   "n": "Timi jeans"
+  },
+  "14": {
+   "file": "edits/calves_14_reg.png",
+   "e": [
+    -7,
+    1
+   ],
+   "n": "Darrick suit"
+  },
+  "15": {
+   "file": "edits/calves_15.png",
+   "e": [
+    -6,
+    0
+   ],
+   "n": "Lauren legs"
+  }
+ },
+ "thighs": {
+  "0": {
+   "file": "edits/thighs_0.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Classic"
+  },
+  "1": {
+   "file": "edits/thighs_1.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Belted"
+  },
+  "3": {
+   "file": "edits/thighs_3.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Slim"
+  },
+  "4": {
+   "file": "edits/thighs_4.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Plaid"
+  },
+  "6": {
+   "file": "edits/thighs_6.png",
+   "e": [
+    -10,
+    0
+   ],
+   "n": "Joggers"
+  },
+  "8": {
+   "file": "edits/thighs_8.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Wide"
+  },
+  "9": {
+   "file": "edits/thighs_9.png",
+   "e": [
+    -12,
+    0
+   ],
+   "n": "Suit"
+  },
+  "10": {
+   "file": "edits/thighs_10.png",
+   "e": [
+    -8,
+    7
+   ],
+   "n": "Pinstripe"
+  },
+  "11": {
+   "file": "edits/thighs_11.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "12": {
+   "file": "edits/thighs_12.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Chinos"
+  },
+  "13": {
+   "file": "edits/thighs_13.png",
+   "e": [
+    -9,
+    8
+   ],
+   "n": "Timi jeans"
+  },
+  "14": {
+   "file": "edits/thighs_14.png",
+   "e": [
+    -8,
+    1
+   ],
+   "n": "Darrick suit"
+  },
+  "15": {
+   "file": "edits/thighs_15.png",
+   "e": [
+    -8,
+    1
+   ],
+   "n": "Lauren legs"
+  }
+ },
+ "hair": {
+  "35": {
+   "file": "edits/hair_35.png",
+   "e": [
+    16,
+    5
+   ],
+   "n": "Feathered"
+  },
+  "36": {
+   "file": "edits/hair_36.png",
+   "e": [
+    10,
+    14
+   ],
+   "n": "Tufts"
+  },
+  "38": {
+   "file": "edits/hair_38.png",
+   "e": [
+    16,
+    6
+   ],
+   "n": "Ginger spikes"
+  },
+  "39": {
+   "file": "edits/hair_39.png",
+   "e": [
+    16,
+    8
+   ],
+   "n": "Slicked back"
+  },
+  "40": {
+   "file": "edits/hair_40.png",
+   "e": [
+    13,
+    9
+   ],
+   "n": "Timi crop"
+  },
+  "41": {
+   "file": "edits/hair_41.png",
+   "e": [
+    12,
+    8
+   ],
+   "n": "Lauren long"
+  },
+  "42": {
+   "file": "edits/hair_42.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "Darrick swept"
+  }
+ },
+ "beard": {
+  "10": {
+   "file": "edits/beard_10.png",
+   "e": [
+    18,
+    24
+   ],
+   "n": "Shadow"
+  },
+  "11": {
+   "file": "edits/beard_11.png",
+   "e": [
+    21,
+    27
+   ],
+   "n": "Grizzled"
+  },
+  "12": {
+   "file": "edits/beard_12.png",
+   "e": [
+    18,
+    26
+   ],
+   "n": "Frank"
+  }
+ },
+ "glasses": {
+  "7": {
+   "file": "edits/glasses_7.png",
+   "e": [
+    -13,
+    12
+   ],
+   "n": "3D"
+  },
+  "5": {
+   "file": "edits/glasses_5.png",
+   "e": [
+    -11,
+    13
+   ],
+   "n": "Wayfarers"
+  },
+  "8": {
+   "file": "edits/glasses_8.png",
+   "e": [
+    -10,
+    11
+   ],
+   "n": "Timi round"
+  }
+ },
+ "neckwear": {
+  "9": {
+   "file": "edits/neckwear_9.png",
+   "e": [
+    2,
+    18
+   ],
+   "n": "Clipped"
+  },
+  "10": {
+   "file": "edits/neckwear_10.png",
+   "e": [
+    -10,
+    -3
+   ],
+   "n": "Muffler"
+  },
+  "11": {
+   "file": "edits/neckwear_11.png",
+   "e": [
+    0,
+    20
+   ],
+   "n": "Long tie"
+  },
+  "12": {
+   "file": "edits/neckwear_12.png",
+   "e": [
+    -7,
+    18
+   ],
+   "n": "Lanyard"
+  },
+  "13": {
+   "file": "edits/neckwear_13.png",
+   "e": [
+    1,
+    8
+   ],
+   "n": "Darrick tie"
+  }
+ },
+ "hips": {
+  "9": {
+   "file": "edits/hips_9.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Suit"
+  },
+  "4": {
+   "file": "edits/hips_4.png",
+   "e": [
+    -11,
+    0
+   ],
+   "n": "Plaid"
+  },
+  "10": {
+   "file": "edits/hips_10.png",
+   "e": [
+    -9,
+    7
+   ],
+   "n": "Pinstripe"
+  },
+  "11": {
+   "file": "edits/hips_11.png",
+   "e": [
+    -12,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "12": {
+   "file": "edits/hips_12.png",
+   "e": [
+    -12,
+    0
+   ],
+   "n": "Chinos"
+  },
+  "13": {
+   "file": "edits/hips_13.png",
+   "e": [
+    -9,
+    8
+   ],
+   "n": "Timi jeans"
+  },
+  "14": {
+   "file": "edits/hips_14_reg.png",
+   "e": [
+    -8,
+    1
+   ],
+   "n": "Darrick suit"
+  },
+  "15": {
+   "file": "edits/hips_15.png",
+   "e": [
+    -10,
+    1
+   ],
+   "n": "Lauren shorts"
+  }
+ },
+ "shoe": {
+  "9": {
+   "file": "edits/shoe_9.png",
+   "e": [
+    2,
+    -15
+   ],
+   "n": "Tall"
+  },
+  "10": {
+   "file": "edits/shoe_10.png",
+   "e": [
+    2,
+    -4
+   ],
+   "n": "Flats"
+  },
+  "0": {
+   "file": "edits/shoe_0.png",
+   "e": [
+    2,
+    -8
+   ],
+   "n": "Brogues"
+  },
+  "1": {
+   "file": "edits/shoe_1.png",
+   "e": [
+    2,
+    -8
+   ],
+   "n": "Loafers"
+  },
+  "2": {
+   "file": "edits/shoe_2.png",
+   "e": [
+    0,
+    -6
+   ],
+   "n": "Oxfords"
+  },
+  "3": {
+   "file": "edits/shoe_3.png",
+   "e": [
+    2,
+    -8
+   ],
+   "n": "Sneakers"
+  },
+  "5": {
+   "file": "edits/shoe_5.png",
+   "e": [
+    1,
+    -12
+   ],
+   "n": "Hightops"
+  },
+  "8": {
+   "file": "edits/shoe_8.png",
+   "e": [
+    2,
+    -14
+   ],
+   "n": "Boots"
+  },
+  "11": {
+   "file": "edits/shoe_11.png",
+   "e": [
+    4,
+    -7
+   ],
+   "n": "Frank brogues"
+  },
+  "12": {
+   "file": "edits/shoe_12.png",
+   "e": [
+    5,
+    -6
+   ],
+   "n": "Timi sneakers"
+  },
+  "13": {
+   "file": "edits/shoe_13.png",
+   "e": [
+    5,
+    -5
+   ],
+   "n": "Lauren flats"
+  },
+  "14": {
+   "file": "edits/shoe_14.png",
+   "e": [
+    4,
+    -9
+   ],
+   "n": "Darrick heels"
+  }
+ },
+ "usleeve": {
+  "2": {
+   "file": "pixel_keep/usleeve_2.png",
+   "e": [
+    0,
+    -1
+   ],
+   "n": "Suit"
+  },
+  "3": {
+   "file": "edits/usleeve_3.png",
+   "e": [
+    1,
+    0
+   ],
+   "n": "Coat"
+  },
+  "1": {
+   "file": "edits/usleeve_1.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Fitted"
+  },
+  "4": {
+   "file": "edits/usleeve_4.png",
+   "e": [
+    -1,
+    12
+   ],
+   "n": "Rolled short"
+  },
+  "5": {
+   "file": "edits/usleeve_5.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "6": {
+   "file": "pixel_keep/usleeve_6.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Shed tee"
+  },
+  "7": {
+   "file": "pixel_keep/usleeve_7.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Frank shirt"
+  },
+  "8": {
+   "file": "edits/usleeve_8.png",
+   "e": [
+    -1,
+    13
+   ],
+   "n": "Shed shirt"
+  },
+  "9": {
+   "file": "edits/usleeve_9.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Lauren tee"
+  },
+  "10": {
+   "file": "edits/usleeve_10.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "hairback": {
+  "0": {
+   "file": "edits/hairback_0.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Mullet"
+  },
+  "1": {
+   "file": "edits/hairback_1.png",
+   "e": [
+    -1,
+    1
+   ],
+   "n": "Lauren long"
+  }
+ },
+ "earring": {
+  "0": {
+   "file": "edits/earring_0.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Letter"
+  }
+ },
+ "jacket": {
+  "0": {
+   "file": "edits/jacket_0.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Suit"
+  },
+  "1": {
+   "file": "edits/jacket_1.png",
+   "e": [
+    -3,
+    -1
+   ],
+   "n": "Longcoat"
+  },
+  "2": {
+   "file": "edits/jacket_2.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Denim"
+  },
+  "3": {
+   "file": "edits/jacket_3.png",
+   "e": [
+    2,
+    1
+   ],
+   "n": "Waistcoat"
+  },
+  "4": {
+   "file": "edits/jacket_4.png",
+   "e": [
+    1,
+    0
+   ],
+   "n": "Vest"
+  },
+  "5": {
+   "file": "edits/jacket_5.png",
+   "e": [
+    2,
+    0
+   ],
+   "n": "Zipup"
+  },
+  "6": {
+   "file": "edits/jacket_0.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Rolled"
+  },
+  "7": {
+   "file": "edits/jacket_7.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "edits/jacket_8.png",
+   "e": [
+    0,
+    1
+   ],
+   "n": "Shed waistcoat"
+  },
+  "9": {
+   "file": "edits/jacket_9.png",
+   "e": [
+    4,
+    11
+   ],
+   "n": "Timi waistcoat"
+  },
+  "10": {
+   "file": "edits/jacket_10.png",
+   "e": [
+    4,
+    0
+   ],
+   "n": "Shed overalls"
+  },
+  "11": {
+   "file": "edits/jacket_11.png",
+   "e": [
+    -5,
+    -3
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "lids": {
+  "0": {
+   "file": "edits/lids_0.png",
+   "e": [
+    2,
+    0
+   ],
+   "n": "Open"
+  }
+ },
+ "top_thin": {
+  "0": {
+   "file": "bodies/seam/top_thin_0.png",
+   "e": [
+    -13,
+    -1
+   ],
+   "n": "Pocket"
+  },
+  "1": {
+   "file": "bodies/seam/top_thin_1.png",
+   "e": [
+    -13,
+    -1
+   ],
+   "n": "Scoop"
+  },
+  "2": {
+   "file": "bodies/seam/top_thin_2.png",
+   "e": [
+    -12,
+    0
+   ],
+   "n": "Tee"
+  },
+  "3": {
+   "file": "bodies/seam/top_thin_3.png",
+   "e": [
+    -12,
+    0
+   ],
+   "n": "Plain"
+  },
+  "4": {
+   "file": "bodies/seam/top_thin_4.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Shirt"
+  },
+  "5": {
+   "file": "bodies/seam/top_thin_5.png",
+   "e": [
+    -13,
+    -3
+   ],
+   "n": "Mockneck"
+  },
+  "6": {
+   "file": "bodies/seam/top_thin_6.png",
+   "e": [
+    -11,
+    -2
+   ],
+   "n": "Pullover"
+  },
+  "7": {
+   "deleted": true
+  },
+  "8": {
+   "deleted": true
+  },
+  "9": {
+   "file": "pixel_keep/top_thin_9.png",
+   "e": [
+    -13,
+    0
+   ],
+   "n": "Knit"
+  },
+  "10": {
+   "deleted": true
+  },
+  "11": {
+   "file": "bodies/seam/top_thin_11.png",
+   "e": [
+    -11,
+    -1
+   ],
+   "n": "Hoodie"
+  },
+  "12": {
+   "deleted": true
+  },
+  "13": {
+   "file": "bodies/seam/top_thin_13.png",
+   "e": [
+    -10,
+    -1
+   ],
+   "n": "Athletic"
+  },
+  "14": {
+   "file": "bodies/seam/top_thin_14.png",
+   "e": [
+    -9,
+    -1
+   ],
+   "n": "Camisole"
+  },
+  "15": {
+   "file": "bodies/seam/top_thin_15.png",
+   "e": [
+    -11,
+    9
+   ],
+   "n": "Short sleeve"
+  },
+  "16": {
+   "file": "bodies/seam/top_thin_16.png",
+   "e": [
+    -14,
+    -1
+   ],
+   "n": "Suit tee"
+  },
+  "17": {
+   "file": "bodies/seam/top_thin_17.png",
+   "e": [
+    -13,
+    0
+   ],
+   "n": "Undershirt"
+  },
+  "18": {
+   "file": "bodies/seam/top_thin_18.png",
+   "e": [
+    -14,
+    -1
+   ],
+   "n": "Braces shirt"
+  },
+  "19": {
+   "file": "bodies/seam/top_thin_19.png",
+   "e": [
+    -14,
+    -2
+   ],
+   "n": "Casual shirt"
+  },
+  "20": {
+   "file": "bodies/seam/top_thin_20.png",
+   "e": [
+    -8,
+    12
+   ],
+   "n": "Shed shirt"
+  },
+  "21": {
+   "file": "bodies/seam/top_thin_21.png",
+   "e": [
+    -9,
+    -1
+   ],
+   "n": "Pinafore & tee"
+  }
+ },
+ "top_big": {
+  "0": {
+   "file": "bodies/seam/top_big_0.png",
+   "e": [
+    -16,
+    -1
+   ],
+   "n": "Pocket"
+  },
+  "1": {
+   "file": "bodies/seam/top_big_1.png",
+   "e": [
+    -15,
+    -1
+   ],
+   "n": "Scoop"
+  },
+  "2": {
+   "file": "bodies/seam/top_big_2.png",
+   "e": [
+    -16,
+    0
+   ],
+   "n": "Tee"
+  },
+  "3": {
+   "file": "bodies/seam/top_big_3.png",
+   "e": [
+    -16,
+    0
+   ],
+   "n": "Plain"
+  },
+  "4": {
+   "file": "bodies/seam/top_big_4.png",
+   "e": [
+    -16,
+    -1
+   ],
+   "n": "Shirt"
+  },
+  "5": {
+   "file": "bodies/seam/top_big_5.png",
+   "e": [
+    -17,
+    -3
+   ],
+   "n": "Mockneck"
+  },
+  "6": {
+   "file": "bodies/seam/top_big_6.png",
+   "e": [
+    -14,
+    -2
+   ],
+   "n": "Pullover"
+  },
+  "7": {
+   "deleted": true
+  },
+  "8": {
+   "deleted": true
+  },
+  "9": {
+   "file": "pixel_keep/top_big_9.png",
+   "e": [
+    -15,
+    0
+   ],
+   "n": "Knit"
+  },
+  "10": {
+   "deleted": true
+  },
+  "11": {
+   "file": "pixel_keep/top_big_11.png",
+   "e": [
+    -14,
+    -1
+   ],
+   "n": "Hoodie"
+  },
+  "12": {
+   "deleted": true
+  },
+  "13": {
+   "file": "bodies/seam/top_big_13.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Athletic"
+  },
+  "14": {
+   "file": "bodies/seam/top_big_14.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Camisole"
+  },
+  "15": {
+   "file": "bodies/seam/top_big_15.png",
+   "e": [
+    -15,
+    9
+   ],
+   "n": "Short sleeve"
+  },
+  "16": {
+   "file": "bodies/seam/top_big_16.png",
+   "e": [
+    -17,
+    -1
+   ],
+   "n": "Suit tee"
+  },
+  "17": {
+   "file": "bodies/seam/top_big_17.png",
+   "e": [
+    -17,
+    0
+   ],
+   "n": "Undershirt"
+  },
+  "18": {
+   "file": "bodies/seam/top_big_18.png",
+   "e": [
+    -17,
+    -1
+   ],
+   "n": "Braces shirt"
+  },
+  "19": {
+   "file": "bodies/seam/top_big_19.png",
+   "e": [
+    -17,
+    -1
+   ],
+   "n": "Casual shirt"
+  },
+  "20": {
+   "file": "bodies/seam/top_big_20.png",
+   "e": [
+    -11,
+    12
+   ],
+   "n": "Shed shirt"
+  },
+  "21": {
+   "file": "bodies/seam/top_big_21.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Pinafore & tee"
+  }
+ },
+ "top_preg": {
+  "0": {
+   "file": "bodies/seam/top_preg_0.png",
+   "e": [
+    -16,
+    -1
+   ],
+   "n": "Pocket"
+  },
+  "1": {
+   "file": "bodies/seam/top_preg_1.png",
+   "e": [
+    -16,
+    -1
+   ],
+   "n": "Scoop"
+  },
+  "2": {
+   "file": "bodies/seam/top_preg_2.png",
+   "e": [
+    -16,
+    0
+   ],
+   "n": "Tee"
+  },
+  "3": {
+   "file": "bodies/seam/top_preg_3.png",
+   "e": [
+    -16,
+    0
+   ],
+   "n": "Plain"
+  },
+  "4": {
+   "file": "bodies/seam/top_preg_4.png",
+   "e": [
+    -16,
+    -1
+   ],
+   "n": "Shirt"
+  },
+  "5": {
+   "file": "bodies/seam/top_preg_5.png",
+   "e": [
+    -17,
+    -3
+   ],
+   "n": "Mockneck"
+  },
+  "6": {
+   "file": "bodies/seam/top_preg_6.png",
+   "e": [
+    -15,
+    -2
+   ],
+   "n": "Pullover"
+  },
+  "7": {
+   "deleted": true
+  },
+  "8": {
+   "deleted": true
+  },
+  "9": {
+   "file": "bodies/seam/top_preg_9.png",
+   "e": [
+    -16,
+    0
+   ],
+   "n": "Knit"
+  },
+  "10": {
+   "deleted": true
+  },
+  "11": {
+   "file": "bodies/seam/top_preg_11.png",
+   "e": [
+    -15,
+    -1
+   ],
+   "n": "Hoodie"
+  },
+  "12": {
+   "deleted": true
+  },
+  "13": {
+   "file": "bodies/seam/top_preg_13.png",
+   "e": [
+    -13,
+    -1
+   ],
+   "n": "Athletic"
+  },
+  "14": {
+   "file": "bodies/seam/top_preg_14.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Camisole"
+  },
+  "15": {
+   "file": "bodies/seam/top_preg_15.png",
+   "e": [
+    -15,
+    9
+   ],
+   "n": "Short sleeve"
+  },
+  "16": {
+   "file": "bodies/seam/top_preg_16.png",
+   "e": [
+    -18,
+    -1
+   ],
+   "n": "Suit tee"
+  },
+  "17": {
+   "file": "bodies/seam/top_preg_17.png",
+   "e": [
+    -17,
+    0
+   ],
+   "n": "Undershirt"
+  },
+  "18": {
+   "file": "bodies/seam/top_preg_18.png",
+   "e": [
+    -18,
+    -1
+   ],
+   "n": "Braces shirt"
+  },
+  "19": {
+   "file": "bodies/seam/top_preg_19.png",
+   "e": [
+    -18,
+    -1
+   ],
+   "n": "Casual shirt"
+  },
+  "20": {
+   "file": "bodies/seam/top_preg_20.png",
+   "e": [
+    -12,
+    12
+   ],
+   "n": "Shed shirt"
+  },
+  "21": {
+   "file": "bodies/seam/top_preg_21.png",
+   "e": [
+    -12,
+    -1
+   ],
+   "n": "Pinafore & tee"
+  }
+ },
+ "jacket_thin": {
+  "0": {
+   "file": "bodies/seam/jacket_thin_0.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Suit"
+  },
+  "2": {
+   "file": "bodies/seam/jacket_thin_2.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Denim"
+  },
+  "3": {
+   "file": "bodies/seam/jacket_thin_3.png",
+   "e": [
+    3,
+    1
+   ],
+   "n": "Waistcoat"
+  },
+  "4": {
+   "file": "bodies/seam/jacket_thin_4.png",
+   "e": [
+    2,
+    0
+   ],
+   "n": "Vest"
+  },
+  "5": {
+   "file": "bodies/seam/jacket_thin_5.png",
+   "e": [
+    3,
+    0
+   ],
+   "n": "Zipup"
+  },
+  "1": {
+   "file": "bodies/seam/jacket_thin_1.png",
+   "e": [
+    -2,
+    -1
+   ],
+   "n": "Longcoat"
+  },
+  "6": {
+   "file": "pixel_keep/jacket_thin_6.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Rolled"
+  },
+  "7": {
+   "file": "bodies/seam/jacket_thin_7.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "bodies/seam/jacket_thin_8.png",
+   "e": [
+    1,
+    1
+   ],
+   "n": "Shed waistcoat"
+  },
+  "9": {
+   "file": "bodies/seam/jacket_thin_9.png",
+   "e": [
+    5,
+    11
+   ],
+   "n": "Timi waistcoat"
+  },
+  "10": {
+   "file": "bodies/seam/jacket_thin_10.png",
+   "e": [
+    5,
+    0
+   ],
+   "n": "Shed overalls"
+  },
+  "11": {
+   "file": "bodies/seam/jacket_thin_11.png",
+   "e": [
+    -4,
+    -3
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "jacket_big": {
+  "0": {
+   "file": "bodies/seam/jacket_big_0.png",
+   "e": [
+    -4,
+    -1
+   ],
+   "n": "Suit"
+  },
+  "2": {
+   "file": "bodies/seam/jacket_big_2.png",
+   "e": [
+    -3,
+    0
+   ],
+   "n": "Denim"
+  },
+  "3": {
+   "file": "bodies/seam/jacket_big_3.png",
+   "e": [
+    0,
+    1
+   ],
+   "n": "Waistcoat"
+  },
+  "4": {
+   "file": "bodies/seam/jacket_big_4.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Vest"
+  },
+  "5": {
+   "file": "bodies/seam/jacket_big_5.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Zipup"
+  },
+  "1": {
+   "file": "bodies/seam/jacket_big_1.png",
+   "e": [
+    -5,
+    -1
+   ],
+   "n": "Longcoat"
+  },
+  "6": {
+   "file": "bodies/seam/jacket_big_6.png",
+   "e": [
+    -4,
+    0
+   ],
+   "n": "Rolled"
+  },
+  "7": {
+   "file": "bodies/seam/jacket_big_7.png",
+   "e": [
+    -3,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "bodies/seam/jacket_big_8.png",
+   "e": [
+    -2,
+    1
+   ],
+   "n": "Shed waistcoat"
+  },
+  "9": {
+   "file": "bodies/seam/jacket_big_9.png",
+   "e": [
+    0,
+    9
+   ],
+   "n": "Timi waistcoat"
+  },
+  "10": {
+   "file": "bodies/seam/jacket_big_10.png",
+   "e": [
+    2,
+    0
+   ],
+   "n": "Shed overalls"
+  },
+  "11": {
+   "file": "bodies/seam/jacket_big_11.png",
+   "e": [
+    -6,
+    -3
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "jacket_preg": {
+  "0": {
+   "file": "bodies/seam/jacket_preg_0.png",
+   "e": [
+    -4,
+    0
+   ],
+   "n": "Suit"
+  },
+  "2": {
+   "file": "bodies/seam/jacket_preg_2.png",
+   "e": [
+    -4,
+    0
+   ],
+   "n": "Denim"
+  },
+  "3": {
+   "file": "bodies/seam/jacket_preg_3.png",
+   "e": [
+    -1,
+    1
+   ],
+   "n": "Waistcoat"
+  },
+  "4": {
+   "file": "bodies/seam/jacket_preg_4.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Vest"
+  },
+  "5": {
+   "file": "bodies/seam/jacket_preg_5.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Zipup"
+  },
+  "1": {
+   "file": "bodies/seam/jacket_preg_1.png",
+   "e": [
+    -6,
+    -1
+   ],
+   "n": "Longcoat"
+  },
+  "6": {
+   "file": "bodies/seam/jacket_preg_6.png",
+   "e": [
+    -4,
+    0
+   ],
+   "n": "Rolled"
+  },
+  "7": {
+   "file": "bodies/seam/jacket_preg_7.png",
+   "e": [
+    -4,
+    0
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "bodies/seam/jacket_preg_8.png",
+   "e": [
+    -2,
+    1
+   ],
+   "n": "Shed waistcoat"
+  },
+  "9": {
+   "file": "bodies/seam/jacket_preg_9.png",
+   "e": [
+    1,
+    11
+   ],
+   "n": "Timi waistcoat"
+  },
+  "10": {
+   "file": "bodies/seam/jacket_preg_10.png",
+   "e": [
+    1,
+    0
+   ],
+   "n": "Shed overalls"
+  },
+  "11": {
+   "file": "bodies/seam/jacket_preg_11.png",
+   "e": [
+    -6,
+    -3
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "usleeve_big": {
+  "0": {
+   "file": "pixel_keep/usleeve_big_0.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Full"
+  },
+  "1": {
+   "file": "pixel_keep/usleeve_big_1.png",
+   "e": [
+    -2,
+    1
+   ],
+   "n": "Fitted"
+  },
+  "2": {
+   "file": "edits/usleeve_big_2.png",
+   "e": [
+    0,
+    -1
+   ],
+   "n": "Suit"
+  },
+  "3": {
+   "file": "bodies/usleeve_big_3.png",
+   "e": [
+    1,
+    0
+   ],
+   "n": "Coat"
+  },
+  "4": {
+   "file": "bodies/charbig/usleeve_big_4.png",
+   "e": [
+    -1,
+    12
+   ],
+   "n": "Rolled short"
+  },
+  "5": {
+   "file": "pixel_keep/usleeve_big_5.png",
+   "e": [
+    -1,
+    1
+   ],
+   "n": "Frank suit"
+  },
+  "6": {
+   "file": "bodies/charbig/usleeve_big_6.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Shed tee"
+  },
+  "7": {
+   "file": "bodies/charbig/usleeve_big_7.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Frank shirt"
+  },
+  "8": {
+   "file": "bodies/charbig/usleeve_big_8.png",
+   "e": [
+    -1,
+    13
+   ],
+   "n": "Shed shirt"
+  },
+  "9": {
+   "file": "bodies/charbig/usleeve_big_9.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Lauren tee"
+  },
+  "10": {
+   "file": "bodies/charbig/usleeve_big_10.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "lsleeve_big": {
+  "0": {
+   "file": "edits/lsleeve_big_0.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Plain"
+  },
+  "1": {
+   "file": "edits/lsleeve_big_1.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Cuffed"
+  },
+  "2": {
+   "file": "edits/lsleeve_big_2.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Ribbed"
+  },
+  "3": {
+   "file": "edits/lsleeve_big_3.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Striped"
+  },
+  "4": {
+   "file": "edits/lsleeve_big_4.png",
+   "e": [
+    0,
+    0
+   ],
+   "n": "Baggy"
+  },
+  "5": {
+   "file": "edits/lsleeve_big_5.png",
+   "e": [
+    -2,
+    6
+   ],
+   "n": "Rolled"
+  },
+  "6": {
+   "file": "bodies/lsleeve_big_6.png",
+   "e": [
+    -1,
+    0
+   ],
+   "n": "Coat"
+  },
+  "7": {
+   "file": "bodies/charbig/lsleeve_big_7.png",
+   "e": [
+    -1,
+    3
+   ],
+   "n": "Frank suit"
+  },
+  "8": {
+   "file": "bodies/charbig/lsleeve_big_8.png",
+   "e": [
+    -1,
+    3
+   ],
+   "n": "Frank cuff"
+  },
+  "9": {
+   "file": "bodies/charbig/lsleeve_big_9.png",
+   "e": [
+    -3,
+    3
+   ],
+   "n": "Frank rolled"
+  },
+  "10": {
+   "file": "bodies/charbig/lsleeve_big_10.png",
+   "e": [
+    -2,
+    8
+   ],
+   "n": "Shed rolled"
+  },
+  "11": {
+   "file": "bodies/charbig/lsleeve_big_11.png",
+   "e": [
+    -2,
+    -3
+   ],
+   "n": "Lauren rolled"
+  },
+  "12": {
+   "file": "bodies/charbig/lsleeve_big_12.png",
+   "e": [
+    -1,
+    -1
+   ],
+   "n": "Darrick suit"
+  }
+ },
+ "hat": {
+  "10": {
+   "file": "edits/hat_10.png",
+   "e": [
+    -14,
+    9
+   ],
+   "n": "Docker"
+  },
+  "11": {
+   "file": "edits/hat_11.png",
+   "e": [
+    -18,
+    7
+   ],
+   "n": "Hijab"
+  }
+ },
+ "head": {
+  "9": {
+   "file": "edits/head_9.png",
+   "e": [
+    3,
+    0
+   ],
+   "n": "Aged"
+  },
+  "10": {
+   "file": "edits/head_10.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Frank"
+  },
+  "11": {
+   "file": "edits/head_11.png",
+   "e": [
+    4,
+    4
+   ],
+   "n": "Frank lined"
+  },
+  "12": {
+   "file": "edits/head_12.png",
+   "e": [
+    5,
+    0
+   ],
+   "n": "Timi"
+  },
+  "13": {
+   "file": "edits/head_13.png",
+   "e": [
+    5,
+    2
+   ],
+   "n": "Lauren"
+  },
+  "14": {
+   "file": "edits/head_14.png",
+   "e": [
+    5,
+    2
+   ],
+   "n": "Darrick"
+  }
+ },
+ "feature": {
+  "9": {
+   "file": "edits/feature_9.png",
+   "e": [
+    0,
+    12
+   ],
+   "n": "Crowsfeet"
+  },
+  "10": {
+   "file": "edits/feature_10.png",
+   "e": [
+    0,
+    10
+   ],
+   "n": "Frank lines"
+  },
+  "11": {
+   "file": "edits/feature_11.png",
+   "e": [
+    0,
+    13
+   ],
+   "n": "Freckles dark"
+  }
+ },
+ "brows": {
+  "8": {
+   "file": "edits/brows_8.png",
+   "e": [
+    22,
+    16
+   ],
+   "n": "Old angry"
+  },
+  "9": {
+   "file": "edits/brows_9.png",
+   "e": [
+    22,
+    15
+   ],
+   "n": "Old worried"
+  },
+  "10": {
+   "file": "edits/brows_10.png",
+   "e": [
+    21,
+    16
+   ],
+   "n": "Old neutral"
+  },
+  "11": {
+   "file": "edits/brows_11.png",
+   "e": [
+    22,
+    16
+   ],
+   "n": "Old skeptical"
+  },
+  "12": {
+   "file": "edits/brows_12.png",
+   "e": [
+    23,
+    19
+   ],
+   "n": "Frank angry"
+  },
+  "13": {
+   "file": "edits/brows_13.png",
+   "e": [
+    23,
+    18
+   ],
+   "n": "Frank worried"
+  },
+  "14": {
+   "file": "edits/brows_14.png",
+   "e": [
+    22,
+    19
+   ],
+   "n": "Frank neutral"
+  },
+  "15": {
+   "file": "edits/brows_15.png",
+   "e": [
+    22,
+    19
+   ],
+   "n": "Frank skeptical"
+  },
+  "16": {
+   "file": "edits/brows_16.png",
+   "e": [
+    21,
+    16
+   ],
+   "n": "Timi angry"
+  },
+  "17": {
+   "file": "edits/brows_17.png",
+   "e": [
+    21,
+    15
+   ],
+   "n": "Timi worried"
+  },
+  "18": {
+   "file": "edits/brows_18.png",
+   "e": [
+    21,
+    15
+   ],
+   "n": "Timi neutral"
+  },
+  "19": {
+   "file": "edits/brows_19.png",
+   "e": [
+    21,
+    15
+   ],
+   "n": "Timi skeptical"
+  },
+  "20": {
+   "file": "edits/brows_20.png",
+   "e": [
+    23,
+    19
+   ],
+   "n": "Lauren angry"
+  },
+  "21": {
+   "file": "edits/brows_21.png",
+   "e": [
+    23,
+    18
+   ],
+   "n": "Lauren worried"
+  },
+  "22": {
+   "file": "edits/brows_22.png",
+   "e": [
+    22,
+    19
+   ],
+   "n": "Lauren neutral"
+  },
+  "23": {
+   "file": "edits/brows_23.png",
+   "e": [
+    22,
+    19
+   ],
+   "n": "Lauren skeptical"
+  },
+  "24": {
+   "file": "edits/brows_24.png",
+   "e": [
+    23,
+    18
+   ],
+   "n": "Darrick angry"
+  },
+  "25": {
+   "file": "edits/brows_25.png",
+   "e": [
+    23,
+    17
+   ],
+   "n": "Darrick worried"
+  },
+  "26": {
+   "file": "edits/brows_26.png",
+   "e": [
+    22,
+    18
+   ],
+   "n": "Darrick neutral"
+  },
+  "27": {
+   "file": "edits/brows_27.png",
+   "e": [
+    22,
+    18
+   ],
+   "n": "Darrick skeptical"
+  }
+ },
+ "prop": {
+  "0": {
+   "file": "edits/prop_0.png",
+   "e": [
+    9,
+    8
+   ],
+   "n": "Mug"
+  },
+  "1": {
+   "file": "edits/prop_1.png",
+   "e": [
+    9,
+    7
+   ],
+   "n": "Coffee"
+  },
+  "2": {
+   "file": "edits/prop_2.png",
+   "e": [
+    10,
+    7
+   ],
+   "n": "Phone"
+  },
+  "3": {
+   "file": "edits/prop_3.png",
+   "e": [
+    8,
+    6
+   ],
+   "n": "Book"
+  },
+  "4": {
+   "file": "edits/prop_4.png",
+   "e": [
+    5,
+    11
+   ],
+   "n": "Briefcase"
+  },
+  "5": {
+   "file": "edits/prop_5.png",
+   "e": [
+    7,
+    11
+   ],
+   "n": "Shopping bag"
+  },
+  "6": {
+   "file": "edits/prop_6.png",
+   "e": [
+    10,
+    12
+   ],
+   "n": "Keys"
+  }
+ },
+ "mouth_lneutral": {
+  "1": {
+   "file": "edits/mouth_lneutral_1.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "mouth_lneutral 2"
+  },
+  "2": {
+   "file": "edits/mouth_lneutral_2.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "mouth_lneutral 3"
+  },
+  "3": {
+   "file": "edits/mouth_lneutral_3.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "mouth_lneutral 4"
+  },
+  "4": {
+   "file": "edits/mouth_lneutral_4.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "mouth_lneutral 5"
+  },
+  "5": {
+   "file": "edits/mouth_lneutral_5.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "mouth_lneutral 6"
+  },
+  "7": {
+   "file": "edits/mouth_lneutral_7.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "mouth_lneutral 8"
+  },
+  "10": {
+   "file": "edits/mouth_lneutral_10.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "mouth_lneutral 11"
+  }
+ },
+ "mouthOneL": {
+  "1": {
+   "file": "edits/mouthOneL_1.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Sly"
+  },
+  "2": {
+   "file": "edits/mouthOneL_2.png",
+   "e": [
+    5,
+    6
+   ],
+   "n": "Crooked"
+  },
+  "3": {
+   "file": "edits/mouthOneL_3.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Pout"
+  },
+  "4": {
+   "file": "edits/mouthOneL_4.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Lick"
+  },
+  "6": {
+   "file": "edits/mouthOneL_6.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "Grin"
+  },
+  "7": {
+   "file": "edits/mouthOneL_7.png",
+   "e": [
+    4,
+    4
+   ],
+   "n": "Laugh"
+  },
+  "9": {
+   "file": "edits/mouthOneL_9.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "Sneer"
+  },
+  "10": {
+   "file": "edits/mouthOneL_10.png",
+   "e": [
+    6,
+    6
+   ],
+   "n": "Smirk"
+  },
+  "11": {
+   "file": "edits/mouthOneL_11.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Grimace"
+  },
+  "12": {
+   "file": "edits/mouthOneL_12.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "Gasp"
+  },
+  "13": {
+   "file": "edits/mouthOneL_13.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "Yell"
+  },
+  "14": {
+   "file": "edits/mouthOneL_14.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "Tongue"
+  }
+ },
+ "mouth_fneutral": {
+  "0": {
+   "file": "edits/mouth_fneutral_0.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_fneutral_1.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_fneutral_2.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_fneutral_3.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_fneutral_4.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_fneutral_5.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_fneutral_6.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_fneutral_7.png",
+   "e": [
+    9,
+    5
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_fneutral_8.png",
+   "e": [
+    9,
+    5
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_fneutral_9.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_fneutral_10.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_fneutral_11.png",
+   "e": [
+    11,
+    5
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouth_fhappy": {
+  "0": {
+   "file": "edits/mouth_fhappy_0.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_fhappy_1.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_fhappy_2.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_fhappy_3.png",
+   "e": [
+    4,
+    5
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_fhappy_4.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_fhappy_5.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_fhappy_6.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_fhappy_7.png",
+   "e": [
+    8,
+    5
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_fhappy_8.png",
+   "e": [
+    8,
+    5
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_fhappy_9.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_fhappy_10.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_fhappy_11.png",
+   "e": [
+    11,
+    5
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouth_fsad": {
+  "0": {
+   "file": "edits/mouth_fsad_0.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_fsad_1.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_fsad_2.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_fsad_3.png",
+   "e": [
+    4,
+    5
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_fsad_4.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_fsad_5.png",
+   "e": [
+    5,
+    5
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_fsad_6.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_fsad_7.png",
+   "e": [
+    8,
+    5
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_fsad_8.png",
+   "e": [
+    8,
+    5
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_fsad_9.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_fsad_10.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_fsad_11.png",
+   "e": [
+    11,
+    5
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouthOneF": {
+  "0": {
+   "file": "edits/mouthOneF_0.png",
+   "e": [
+    10,
+    6
+   ],
+   "n": "Ponder"
+  },
+  "1": {
+   "file": "edits/mouthOneF_1.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "Weird smile"
+  },
+  "2": {
+   "file": "edits/mouthOneF_2.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Erhhmini"
+  },
+  "3": {
+   "file": "edits/mouthOneF_3.png",
+   "e": [
+    11,
+    5
+   ],
+   "n": "W-Oo2"
+  },
+  "4": {
+   "file": "edits/mouthOneF_4.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Disgusting"
+  },
+  "5": {
+   "file": "edits/mouthOneF_5.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Sadyell"
+  },
+  "6": {
+   "file": "edits/mouthOneF_6.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Happyshock"
+  },
+  "7": {
+   "file": "edits/mouthOneF_7.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Exstatic Shock"
+  },
+  "8": {
+   "file": "edits/mouthOneF_8.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Erhh"
+  },
+  "9": {
+   "file": "edits/mouthOneF_9.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Disgust"
+  },
+  "10": {
+   "file": "edits/mouthOneF_10.png",
+   "e": [
+    7,
+    5
+   ],
+   "n": "Gormless"
+  },
+  "11": {
+   "file": "edits/mouthOneF_11.png",
+   "e": [
+    6,
+    5
+   ],
+   "n": "Painyell"
+  },
+  "12": {
+   "file": "edits/mouthOneF_12.png",
+   "e": [
+    9,
+    5
+   ],
+   "n": "Pikashock"
+  },
+  "13": {
+   "file": "edits/mouthOneF_13.png",
+   "e": [
+    8,
+    5
+   ],
+   "n": "Scream"
+  },
+  "14": {
+   "file": "edits/mouthOneF_14.png",
+   "e": [
+    9,
+    6
+   ],
+   "n": "Gawpmini"
+  }
+ },
+ "whites": {
+  "1": {
+   "file": "edits/whites_1.png",
+   "e": [
+    2,
+    4
+   ],
+   "n": "Round"
+  }
+ },
+ "pupils": {
+  "1": {
+   "file": "edits/pupils_1.png",
+   "e": [
+    4,
+    5
+   ],
+   "n": "Round"
+  }
+ },
+ "lidsF": {
+  "0": {
+   "file": "edits/lidsF_0.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Open"
+  },
+  "1": {
+   "file": "edits/lidsF_1.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Sleepy"
+  },
+  "2": {
+   "file": "edits/lidsF_2.png",
+   "e": [
+    3,
+    3
+   ],
+   "n": "Squint"
+  },
+  "3": {
+   "file": "edits/lidsF_3.png",
+   "e": [
+    3,
+    2
+   ],
+   "n": "Drowsy"
+  },
+  "4": {
+   "file": "edits/lidsF_4.png",
+   "e": [
+    3,
+    8
+   ],
+   "n": "Wince"
+  },
+  "5": {
+   "file": "edits/lidsF_5.png",
+   "e": [
+    3,
+    3
+   ],
+   "n": "Narrow"
+  },
+  "6": {
+   "file": "edits/lidsF_6.png",
+   "e": [
+    3,
+    2
+   ],
+   "n": "Wide"
+  },
+  "7": {
+   "file": "edits/lidsF_7.png",
+   "e": [
+    3,
+    2
+   ],
+   "n": "Closed"
+  },
+  "8": {
+   "file": "edits/lidsF_8.png",
+   "e": [
+    4,
+    2
+   ],
+   "n": "Wide+"
+  }
+ },
+ "mouth_mneutral": {
+  "0": {
+   "file": "edits/mouth_mneutral_0.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_mneutral_1.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_mneutral_2.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_mneutral_3.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_mneutral_4.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_mneutral_5.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_mneutral_6.png",
+   "e": [
+    7,
+    4
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_mneutral_7.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_mneutral_8.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_mneutral_9.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_mneutral_10.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_mneutral_11.png",
+   "e": [
+    8,
+    3
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouth_mhappy": {
+  "0": {
+   "file": "edits/mouth_mhappy_0.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_mhappy_1.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_mhappy_2.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_mhappy_3.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_mhappy_4.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_mhappy_5.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_mhappy_6.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_mhappy_7.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_mhappy_8.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_mhappy_9.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_mhappy_10.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_mhappy_11.png",
+   "e": [
+    8,
+    3
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouth_msad": {
+  "0": {
+   "file": "edits/mouth_msad_0.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "Neutral"
+  },
+  "1": {
+   "file": "edits/mouth_msad_1.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Ah"
+  },
+  "2": {
+   "file": "edits/mouth_msad_2.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "S"
+  },
+  "3": {
+   "file": "edits/mouth_msad_3.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Ee"
+  },
+  "4": {
+   "file": "edits/mouth_msad_4.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "F"
+  },
+  "5": {
+   "file": "edits/mouth_msad_5.png",
+   "e": [
+    5,
+    4
+   ],
+   "n": "L"
+  },
+  "6": {
+   "file": "edits/mouth_msad_6.png",
+   "e": [
+    6,
+    4
+   ],
+   "n": "M"
+  },
+  "7": {
+   "file": "edits/mouth_msad_7.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Oh"
+  },
+  "8": {
+   "file": "edits/mouth_msad_8.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "R"
+  },
+  "9": {
+   "file": "edits/mouth_msad_9.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "S"
+  },
+  "10": {
+   "file": "edits/mouth_msad_10.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Uh"
+  },
+  "11": {
+   "file": "edits/mouth_msad_11.png",
+   "e": [
+    8,
+    3
+   ],
+   "n": "W-Oo"
+  }
+ },
+ "mouthOneM": {
+  "0": {
+   "file": "edits/mouthOneM_0.png",
+   "e": [
+    8,
+    4
+   ],
+   "n": "Ponder"
+  },
+  "1": {
+   "file": "edits/mouthOneM_1.png",
+   "e": [
+    3,
+    1
+   ],
+   "n": "Weird smile"
+  },
+  "2": {
+   "file": "edits/mouthOneM_2.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Erhhmini"
+  },
+  "3": {
+   "file": "edits/mouthOneM_3.png",
+   "e": [
+    10,
+    3
+   ],
+   "n": "W-Oo2"
+  },
+  "4": {
+   "file": "edits/mouthOneM_4.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Disgusting"
+  },
+  "5": {
+   "file": "edits/mouthOneM_5.png",
+   "e": [
+    5,
+    2
+   ],
+   "n": "Sadyell"
+  },
+  "6": {
+   "file": "edits/mouthOneM_6.png",
+   "e": [
+    5,
+    2
+   ],
+   "n": "Happyshock"
+  },
+  "7": {
+   "file": "edits/mouthOneM_7.png",
+   "e": [
+    4,
+    2
+   ],
+   "n": "Exstatic Shock"
+  },
+  "8": {
+   "file": "edits/mouthOneM_8.png",
+   "e": [
+    4,
+    3
+   ],
+   "n": "Erhh"
+  },
+  "9": {
+   "file": "edits/mouthOneM_9.png",
+   "e": [
+    5,
+    3
+   ],
+   "n": "Disgust"
+  },
+  "10": {
+   "file": "edits/mouthOneM_10.png",
+   "e": [
+    5,
+    2
+   ],
+   "n": "Gormless"
+  },
+  "11": {
+   "file": "edits/mouthOneM_11.png",
+   "e": [
+    4,
+    2
+   ],
+   "n": "Painyell"
+  },
+  "12": {
+   "file": "edits/mouthOneM_12.png",
+   "e": [
+    7,
+    3
+   ],
+   "n": "Pikashock"
+  },
+  "13": {
+   "file": "edits/mouthOneM_13.png",
+   "e": [
+    6,
+    3
+   ],
+   "n": "Scream"
+  },
+  "14": {
+   "file": "edits/mouthOneM_14.png",
+   "e": [
+    7,
+    4
+   ],
+   "n": "Gawpmini"
+  }
+ },
+ "cape": {
+  "0": {
+   "file": "edits/cape_0.png",
+   "e": [
+    18,
+    43
+   ],
+   "n": "Red cape"
+  }
+ },
+ "mantle": {
+  "0": {
+   "file": "edits/mantle_0.png",
+   "e": [
+    25,
+    38
+   ],
+   "n": "Fur shoulders"
+  }
+ }
+}

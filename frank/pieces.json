@@ -1,0 +1,785 @@
+{
+ "hair": {
+  "cat": "hair",
+  "n": "Ginger spikes",
+  "file": "frank/hair.png",
+  "x": 31,
+  "y": 10,
+  "w": 22,
+  "h": 19
+ },
+ "head": {
+  "cat": "head",
+  "n": "Frank",
+  "file": "frank/head.png",
+  "x": 30,
+  "y": 16,
+  "w": 23,
+  "h": 25
+ },
+ "head2": {
+  "cat": "head",
+  "n": "Frank lined",
+  "file": "frank/head2.png",
+  "x": 30,
+  "y": 17,
+  "w": 23,
+  "h": 24
+ },
+ "beard": {
+  "cat": "beard",
+  "n": "Frank",
+  "file": "frank/beard.png",
+  "x": 33,
+  "y": 31,
+  "w": 19,
+  "h": 10
+ },
+ "nose": {
+  "cat": "nose",
+  "n": "Frank",
+  "file": "frank/nose.png",
+  "x": 43,
+  "y": 25,
+  "w": 4,
+  "h": 7
+ },
+ "marks": {
+  "cat": "feature",
+  "n": "Frank lines",
+  "file": "frank/marks.png",
+  "x": 36,
+  "y": 26,
+  "w": 15,
+  "h": 5
+ },
+ "brow0": {
+  "cat": "brows",
+  "n": "Frank angry",
+  "file": "frank/brow0.png",
+  "x": 38,
+  "y": 24,
+  "w": 13,
+  "h": 2,
+  "col": 0
+ },
+ "brow1": {
+  "cat": "brows",
+  "n": "Frank worried",
+  "file": "frank/brow1.png",
+  "x": 38,
+  "y": 23,
+  "w": 13,
+  "h": 2,
+  "col": 1
+ },
+ "brow2": {
+  "cat": "brows",
+  "n": "Frank neutral",
+  "file": "frank/brow2.png",
+  "x": 37,
+  "y": 24,
+  "w": 14,
+  "h": 1,
+  "col": 2
+ },
+ "brow3": {
+  "cat": "brows",
+  "n": "Frank skeptical",
+  "file": "frank/brow3.png",
+  "x": 37,
+  "y": 24,
+  "w": 14,
+  "h": 2,
+  "col": 3
+ },
+ "mouth_fneutral_0": {
+  "cat": "mouth_fneutral",
+  "n": "Neutral",
+  "file": "frank/mouth_fneutral_0.png",
+  "x": 41,
+  "y": 33,
+  "w": 5,
+  "h": 1,
+  "row": 0
+ },
+ "mouth_fneutral_1": {
+  "cat": "mouth_fneutral",
+  "n": "Ah",
+  "file": "frank/mouth_fneutral_1.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 4,
+  "row": 1
+ },
+ "mouth_fneutral_2": {
+  "cat": "mouth_fneutral",
+  "n": "S",
+  "file": "frank/mouth_fneutral_2.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 2,
+  "row": 2
+ },
+ "mouth_fneutral_3": {
+  "cat": "mouth_fneutral",
+  "n": "Ee",
+  "file": "frank/mouth_fneutral_3.png",
+  "x": 39,
+  "y": 33,
+  "w": 10,
+  "h": 3,
+  "row": 3
+ },
+ "mouth_fneutral_4": {
+  "cat": "mouth_fneutral",
+  "n": "F",
+  "file": "frank/mouth_fneutral_4.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 2,
+  "row": 4
+ },
+ "mouth_fneutral_5": {
+  "cat": "mouth_fneutral",
+  "n": "L",
+  "file": "frank/mouth_fneutral_5.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 3,
+  "row": 5
+ },
+ "mouth_fneutral_6": {
+  "cat": "mouth_fneutral",
+  "n": "M",
+  "file": "frank/mouth_fneutral_6.png",
+  "x": 41,
+  "y": 33,
+  "w": 6,
+  "h": 1,
+  "row": 6
+ },
+ "mouth_fneutral_7": {
+  "cat": "mouth_fneutral",
+  "n": "Oh",
+  "file": "frank/mouth_fneutral_7.png",
+  "x": 43,
+  "y": 33,
+  "w": 3,
+  "h": 5,
+  "row": 7
+ },
+ "mouth_fneutral_8": {
+  "cat": "mouth_fneutral",
+  "n": "R",
+  "file": "frank/mouth_fneutral_8.png",
+  "x": 43,
+  "y": 33,
+  "w": 2,
+  "h": 3,
+  "row": 8
+ },
+ "mouth_fneutral_9": {
+  "cat": "mouth_fneutral",
+  "n": "S",
+  "file": "frank/mouth_fneutral_9.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 2,
+  "row": 9
+ },
+ "mouth_fneutral_10": {
+  "cat": "mouth_fneutral",
+  "n": "Uh",
+  "file": "frank/mouth_fneutral_10.png",
+  "x": 41,
+  "y": 33,
+  "w": 6,
+  "h": 4,
+  "row": 10
+ },
+ "mouth_fneutral_11": {
+  "cat": "mouth_fneutral",
+  "n": "W-Oo",
+  "file": "frank/mouth_fneutral_11.png",
+  "x": 45,
+  "y": 33,
+  "w": 1,
+  "h": 2,
+  "row": 11
+ },
+ "mouth_fhappy_0": {
+  "cat": "mouth_fhappy",
+  "n": "Neutral",
+  "file": "frank/mouth_fhappy_0.png",
+  "x": 40,
+  "y": 32,
+  "w": 8,
+  "h": 2,
+  "row": 0
+ },
+ "mouth_fhappy_1": {
+  "cat": "mouth_fhappy",
+  "n": "Ah",
+  "file": "frank/mouth_fhappy_1.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 4,
+  "row": 1
+ },
+ "mouth_fhappy_2": {
+  "cat": "mouth_fhappy",
+  "n": "S",
+  "file": "frank/mouth_fhappy_2.png",
+  "x": 39,
+  "y": 33,
+  "w": 9,
+  "h": 2,
+  "row": 2
+ },
+ "mouth_fhappy_3": {
+  "cat": "mouth_fhappy",
+  "n": "Ee",
+  "file": "frank/mouth_fhappy_3.png",
+  "x": 38,
+  "y": 33,
+  "w": 11,
+  "h": 3,
+  "row": 3
+ },
+ "mouth_fhappy_4": {
+  "cat": "mouth_fhappy",
+  "n": "F",
+  "file": "frank/mouth_fhappy_4.png",
+  "x": 39,
+  "y": 32,
+  "w": 9,
+  "h": 3,
+  "row": 4
+ },
+ "mouth_fhappy_5": {
+  "cat": "mouth_fhappy",
+  "n": "L",
+  "file": "frank/mouth_fhappy_5.png",
+  "x": 39,
+  "y": 33,
+  "w": 9,
+  "h": 3,
+  "row": 5
+ },
+ "mouth_fhappy_6": {
+  "cat": "mouth_fhappy",
+  "n": "M",
+  "file": "frank/mouth_fhappy_6.png",
+  "x": 40,
+  "y": 32,
+  "w": 8,
+  "h": 2,
+  "row": 6
+ },
+ "mouth_fhappy_7": {
+  "cat": "mouth_fhappy",
+  "n": "Oh",
+  "file": "frank/mouth_fhappy_7.png",
+  "x": 42,
+  "y": 33,
+  "w": 4,
+  "h": 5,
+  "row": 7
+ },
+ "mouth_fhappy_8": {
+  "cat": "mouth_fhappy",
+  "n": "R",
+  "file": "frank/mouth_fhappy_8.png",
+  "x": 42,
+  "y": 33,
+  "w": 3,
+  "h": 3,
+  "row": 8
+ },
+ "mouth_fhappy_9": {
+  "cat": "mouth_fhappy",
+  "n": "S",
+  "file": "frank/mouth_fhappy_9.png",
+  "x": 39,
+  "y": 33,
+  "w": 9,
+  "h": 2,
+  "row": 9
+ },
+ "mouth_fhappy_10": {
+  "cat": "mouth_fhappy",
+  "n": "Uh",
+  "file": "frank/mouth_fhappy_10.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 4,
+  "row": 10
+ },
+ "mouth_fhappy_11": {
+  "cat": "mouth_fhappy",
+  "n": "W-Oo",
+  "file": "frank/mouth_fhappy_11.png",
+  "x": 45,
+  "y": 33,
+  "w": 1,
+  "h": 2,
+  "row": 11
+ },
+ "mouth_fsad_0": {
+  "cat": "mouth_fsad",
+  "n": "Neutral",
+  "file": "frank/mouth_fsad_0.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 2,
+  "row": 0
+ },
+ "mouth_fsad_1": {
+  "cat": "mouth_fsad",
+  "n": "Ah",
+  "file": "frank/mouth_fsad_1.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 4,
+  "row": 1
+ },
+ "mouth_fsad_2": {
+  "cat": "mouth_fsad",
+  "n": "S",
+  "file": "frank/mouth_fsad_2.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 2,
+  "row": 2
+ },
+ "mouth_fsad_3": {
+  "cat": "mouth_fsad",
+  "n": "Ee",
+  "file": "frank/mouth_fsad_3.png",
+  "x": 38,
+  "y": 33,
+  "w": 12,
+  "h": 3,
+  "row": 3
+ },
+ "mouth_fsad_4": {
+  "cat": "mouth_fsad",
+  "n": "F",
+  "file": "frank/mouth_fsad_4.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 2,
+  "row": 4
+ },
+ "mouth_fsad_5": {
+  "cat": "mouth_fsad",
+  "n": "L",
+  "file": "frank/mouth_fsad_5.png",
+  "x": 39,
+  "y": 33,
+  "w": 9,
+  "h": 3,
+  "row": 5
+ },
+ "mouth_fsad_6": {
+  "cat": "mouth_fsad",
+  "n": "M",
+  "file": "frank/mouth_fsad_6.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 2,
+  "row": 6
+ },
+ "mouth_fsad_7": {
+  "cat": "mouth_fsad",
+  "n": "Oh",
+  "file": "frank/mouth_fsad_7.png",
+  "x": 42,
+  "y": 33,
+  "w": 5,
+  "h": 5,
+  "row": 7
+ },
+ "mouth_fsad_8": {
+  "cat": "mouth_fsad",
+  "n": "R",
+  "file": "frank/mouth_fsad_8.png",
+  "x": 42,
+  "y": 33,
+  "w": 3,
+  "h": 3,
+  "row": 8
+ },
+ "mouth_fsad_9": {
+  "cat": "mouth_fsad",
+  "n": "S",
+  "file": "frank/mouth_fsad_9.png",
+  "x": 40,
+  "y": 33,
+  "w": 7,
+  "h": 2,
+  "row": 9
+ },
+ "mouth_fsad_10": {
+  "cat": "mouth_fsad",
+  "n": "Uh",
+  "file": "frank/mouth_fsad_10.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 4,
+  "row": 10
+ },
+ "mouth_fsad_11": {
+  "cat": "mouth_fsad",
+  "n": "W-Oo",
+  "file": "frank/mouth_fsad_11.png",
+  "x": 45,
+  "y": 33,
+  "w": 1,
+  "h": 2,
+  "row": 11
+ },
+ "one_0": {
+  "cat": "mouthOneF",
+  "n": "Ponder",
+  "file": "frank/one_0.png",
+  "x": 44,
+  "y": 34,
+  "w": 2,
+  "h": 1,
+  "row": 0
+ },
+ "one_1": {
+  "cat": "mouthOneF",
+  "n": "Weird smile",
+  "file": "frank/one_1.png",
+  "x": 39,
+  "y": 32,
+  "w": 6,
+  "h": 4,
+  "row": 1
+ },
+ "one_2": {
+  "cat": "mouthOneF",
+  "n": "Erhhmini",
+  "file": "frank/one_2.png",
+  "x": 41,
+  "y": 33,
+  "w": 6,
+  "h": 2,
+  "row": 2
+ },
+ "one_3": {
+  "cat": "mouthOneF",
+  "n": "W-Oo2",
+  "file": "frank/one_3.png",
+  "x": 45,
+  "y": 33,
+  "w": 2,
+  "h": 3,
+  "row": 3
+ },
+ "one_4": {
+  "cat": "mouthOneF",
+  "n": "Disgusting",
+  "file": "frank/one_4.png",
+  "x": 40,
+  "y": 33,
+  "w": 9,
+  "h": 3,
+  "row": 4
+ },
+ "one_5": {
+  "cat": "mouthOneF",
+  "n": "Sadyell",
+  "file": "frank/one_5.png",
+  "x": 41,
+  "y": 33,
+  "w": 7,
+  "h": 5,
+  "row": 5
+ },
+ "one_6": {
+  "cat": "mouthOneF",
+  "n": "Happyshock",
+  "file": "frank/one_6.png",
+  "x": 41,
+  "y": 33,
+  "w": 7,
+  "h": 5,
+  "row": 6
+ },
+ "one_7": {
+  "cat": "mouthOneF",
+  "n": "Exstatic Shock",
+  "file": "frank/one_7.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "row": 7
+ },
+ "one_8": {
+  "cat": "mouthOneF",
+  "n": "Erhh",
+  "file": "frank/one_8.png",
+  "x": 40,
+  "y": 33,
+  "w": 9,
+  "h": 4,
+  "row": 8
+ },
+ "one_9": {
+  "cat": "mouthOneF",
+  "n": "Disgust",
+  "file": "frank/one_9.png",
+  "x": 41,
+  "y": 33,
+  "w": 5,
+  "h": 2,
+  "row": 9
+ },
+ "one_10": {
+  "cat": "mouthOneF",
+  "n": "Gormless",
+  "file": "frank/one_10.png",
+  "x": 41,
+  "y": 33,
+  "w": 5,
+  "h": 5,
+  "row": 10
+ },
+ "one_11": {
+  "cat": "mouthOneF",
+  "n": "Painyell",
+  "file": "frank/one_11.png",
+  "x": 40,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "row": 11
+ },
+ "one_12": {
+  "cat": "mouthOneF",
+  "n": "Pikashock",
+  "file": "frank/one_12.png",
+  "x": 43,
+  "y": 33,
+  "w": 3,
+  "h": 3,
+  "row": 12
+ },
+ "one_13": {
+  "cat": "mouthOneF",
+  "n": "Scream",
+  "file": "frank/one_13.png",
+  "x": 42,
+  "y": 33,
+  "w": 5,
+  "h": 5,
+  "row": 13
+ },
+ "one_14": {
+  "cat": "mouthOneF",
+  "n": "Gawpmini",
+  "file": "frank/one_14.png",
+  "x": 43,
+  "y": 34,
+  "w": 3,
+  "h": 3,
+  "row": 14
+ },
+ "shirt": {
+  "cat": "top",
+  "n": "Short sleeve",
+  "file": "frank/shirt.png",
+  "x": 29,
+  "y": 53,
+  "w": 25,
+  "h": 33,
+  "short": true
+ },
+ "usleeve": {
+  "cat": "usleeve",
+  "n": "Rolled short",
+  "file": "frank/usleeve.png",
+  "x": 21,
+  "y": 55,
+  "w": 11,
+  "h": 22,
+  "short": true,
+  "side": "L"
+ },
+ "tie": {
+  "cat": "neckwear",
+  "n": "Long tie",
+  "file": "frank/tie.png",
+  "x": 40,
+  "y": 57,
+  "w": 7,
+  "h": 36,
+  "short": true
+ },
+ "hips": {
+  "cat": "hips",
+  "n": "Pinstripe",
+  "file": "frank/hips.png",
+  "x": 31,
+  "y": 80,
+  "w": 21,
+  "h": 11,
+  "short": true
+ },
+ "thighs": {
+  "cat": "thighs",
+  "n": "Pinstripe",
+  "file": "frank/thighs.png",
+  "x": 32,
+  "y": 88,
+  "w": 19,
+  "h": 17,
+  "short": true
+ },
+ "calves": {
+  "cat": "calves",
+  "n": "Pinstripe",
+  "file": "frank/calves.png",
+  "x": 32,
+  "y": 98,
+  "w": 19,
+  "h": 17,
+  "short": true
+ },
+ "shoe": {
+  "cat": "shoe",
+  "n": "Frank brogues",
+  "file": "frank/shoe.png",
+  "x": 32,
+  "y": 111,
+  "w": 18,
+  "h": 7,
+  "short": true
+ },
+ "whites": {
+  "cat": "whites",
+  "n": "Round",
+  "file": "frank/whites.png",
+  "x": 37,
+  "y": 25,
+  "w": 14,
+  "h": 5
+ },
+ "pupils": {
+  "cat": "pupils",
+  "n": "Round",
+  "file": "frank/pupils.png",
+  "x": 40,
+  "y": 26,
+  "w": 9,
+  "h": 3
+ },
+ "lid0": {
+  "cat": "lidsF",
+  "n": "Open",
+  "file": "frank/lid0.png",
+  "x": 37,
+  "y": 24,
+  "w": 14,
+  "h": 2,
+  "row": 0
+ },
+ "lid1": {
+  "cat": "lidsF",
+  "n": "Sleepy",
+  "file": "frank/lid1.png",
+  "x": 37,
+  "y": 24,
+  "w": 14,
+  "h": 3,
+  "row": 1
+ },
+ "lid2": {
+  "cat": "lidsF",
+  "n": "Squint",
+  "file": "frank/lid2.png",
+  "x": 36,
+  "y": 24,
+  "w": 15,
+  "h": 8,
+  "row": 2
+ },
+ "lid3": {
+  "cat": "lidsF",
+  "n": "Drowsy",
+  "file": "frank/lid3.png",
+  "x": 36,
+  "y": 23,
+  "w": 15,
+  "h": 8,
+  "row": 3
+ },
+ "lid4": {
+  "cat": "lidsF",
+  "n": "Wince",
+  "file": "frank/lid4.png",
+  "x": 36,
+  "y": 29,
+  "w": 15,
+  "h": 2,
+  "row": 4
+ },
+ "lid5": {
+  "cat": "lidsF",
+  "n": "Narrow",
+  "file": "frank/lid5.png",
+  "x": 36,
+  "y": 24,
+  "w": 15,
+  "h": 7,
+  "row": 5
+ },
+ "lid6": {
+  "cat": "lidsF",
+  "n": "Wide",
+  "file": "frank/lid6.png",
+  "x": 36,
+  "y": 23,
+  "w": 15,
+  "h": 2,
+  "row": 6
+ },
+ "lid7": {
+  "cat": "lidsF",
+  "n": "Closed",
+  "file": "frank/lid7.png",
+  "x": 36,
+  "y": 23,
+  "w": 15,
+  "h": 8,
+  "row": 7
+ },
+ "lid8": {
+  "cat": "lidsF",
+  "n": "Wide+",
+  "file": "frank/lid8.png",
+  "x": 37,
+  "y": 23,
+  "w": 14,
+  "h": 8,
+  "row": 8
+ }
+}

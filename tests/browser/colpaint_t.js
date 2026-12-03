@@ -1,0 +1,13 @@
+const SP = require('path').resolve(__dirname, '.');
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ p.on('pageerror', e => console.log('ERR', e.message));
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(2000);
+ await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(800);
+ const t = fs.readFileSync(SP + '/native/sets/The Roxeno _ Inside NewV2.set', 'utf8');
+ await p.evaluate(async t => { await setLoadFile(new File([t], 'x.set')); await new Promise(r => setTimeout(r, 1000)); }, t);
+ const pt = await p.evaluate(() => { const it = setProps().find(i => /column/.test((propById(i.prop) || {}).name)); window.__col = it; const d = propById(it.prop); Object.assign(setEcam(), { pos: [it.pos[0], it.pos[1] + 3, it.pos[2] + 6], yaw: 0, pitch: -0.2, fov: 45 }); SET.tool = 'paint'; SC.forceDraw = true; anDrawStage();
+   const q = setToScene([it.pos[0] + (d.min[0] + d.max[0]) / 2, it.pos[1] + 2, it.pos[2] + d.max[2]], setEcam()), V = anView(), c = $('awStage').getBoundingClientRect(), S = V.zoom * c.width / AN_FRAME[0]; return [c.left + (q.x - V.cam[0]) * S, c.top + (q.y - V.cam[1]) * S, !!it.base]; });
+ await p.waitForTimeout(1500); await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(800);
+ console.log('has base', pt[2], 'painted', await p.evaluate(() => !!window.__col.paint || setProps().some(i => i.paint)));
+ await b.close(); })();

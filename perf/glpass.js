@@ -1,0 +1,15 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const ctx = await b.newContext({ viewport: { width: 1500, height: 950 } }); const p = await ctx.newPage();
+ await p.goto('file://' + require('path').resolve(process.argv[2])); await p.waitForTimeout(4000);
+ await p.click('#modeSeg button[data-m="animate"]'); await p.waitForTimeout(2500);
+ const pk = fs.readFileSync('/tmp/claude-0/sp/ts/TESTset1.sspack').toString('base64'), sc = fs.readFileSync('/tmp/claude-0/sp/gl/u/Scene_1.scene', 'utf8');
+ await p.evaluate(async ([pk, sc]) => { window.confirm = () => true; const bin = Uint8Array.from(atob(pk), c => c.charCodeAt(0)); await packImport(new File([bin], 'TESTset1.sspack'), true); await new Promise(r => setTimeout(r, 1500)); await anOpenFile(new File([sc], 'Scene_1.scene')); await new Promise(r => setTimeout(r, 6000)); }, [pk, sc]);
+ console.log(await p.evaluate(() => { const R = SET.R, gl = R.gl, res = {}; const wrap = (name) => { const f = R[name]; if (!f) return; R[name] = function (...a) { gl.finish(); const t = performance.now(); const r = f.apply(this, a); gl.finish(); res[name] = (res[name] || 0) + performance.now() - t; return r; }; };
+   ['renderShadows', 'renderSun', 'mirrorPass', 'dofTarget', 'drawCards', 'dofBlur', 'glassPass'].forEach(wrap);
+   const keys = Object.getOwnPropertyNames(Object.getPrototypeOf(R)); res.methods = keys.join(',');
+   const r0 = R.render; let tot = 0; R.render = function (...a) { gl.finish(); const t = performance.now(); const x = r0.apply(this, a); gl.finish(); tot += performance.now() - t; return x; };
+   const di = CanvasRenderingContext2D.prototype.drawImage; let dt = 0, dn = 0; CanvasRenderingContext2D.prototype.drawImage = function (img, ...a) { if (img === R.cv) { gl.finish(); const t = performance.now(); const x = di.call(this, img, ...a); this.getImageData(0, 0, 1, 1); dt += performance.now() - t; dn++; return x; } return di.call(this, img, ...a); };
+   const t0 = performance.now(); for (let i = 0; i < 6; i++) { SC.t = 1 + i / 24; SC.forceDraw = true; anDrawStage(); } res.stage = +((performance.now() - t0) / 6).toFixed(1); res.glCopy = +(dt / 6).toFixed(1); res.glCopies = dn / 6;
+   res.ctxAttr = JSON.stringify(gl.getContextAttributes());
+   for (const k in res) if (typeof res[k] === 'number') res[k] = +(res[k] / 6).toFixed(1); res.renderTotal = +(tot / 6).toFixed(1); res.W = R.cv.width; res.H = R.cv.height; res.dpr = devicePixelRatio; return JSON.stringify(res); }));
+ await b.close(); })();

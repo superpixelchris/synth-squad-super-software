@@ -1,0 +1,333 @@
+{
+ "info": {
+  "jq": {
+   "root": [
+    40,
+    77.5
+   ],
+   "torso": [
+    40,
+    72
+   ],
+   "head": [
+    41,
+    36
+   ],
+   "armR_u": [
+    54.5,
+    47
+   ],
+   "armR_f": [
+    54.5,
+    62
+   ],
+   "armR_h": [
+    54.5,
+    76
+   ],
+   "armL_u": [
+    25.5,
+    47
+   ],
+   "armL_f": [
+    25.5,
+    62
+   ],
+   "armL_h": [
+    25.5,
+    76
+   ],
+   "legR_t": [
+    44.5,
+    82
+   ],
+   "legR_c": [
+    44.5,
+    97
+   ],
+   "legR_f": [
+    45.5,
+    111
+   ],
+   "legL_t": [
+    32.5,
+    82
+   ],
+   "legL_c": [
+    32.5,
+    97
+   ],
+   "legL_f": [
+    34.5,
+    111
+   ],
+   "legR_toe": [
+    53,
+    117
+   ],
+   "legL_toe": [
+    41,
+    117
+   ]
+  },
+  "oq": "calvesR thighsR calvesL thighsL torso hips uarmR larmR handR neck collar uarmL larmL handL earR head earL whites pupils lids nose mouth brows",
+  "q": [
+   "torso 24,42 31x34",
+   "uarmR 51,45 9x20",
+   "larmR 51,61 9x17",
+   "handR 51,75 9x11",
+   "neck 36,35 10x11",
+   "uarmL 20,45 9x20",
+   "larmL 20,61 9x17",
+   "handL 20,75 9x11"
+  ],
+  "jf": {
+   "root": [
+    40,
+    77.5
+   ],
+   "torso": [
+    40,
+    72
+   ],
+   "head": [
+    41,
+    36
+   ],
+   "armR_u": [
+    54.5,
+    47
+   ],
+   "armR_f": [
+    54.5,
+    62
+   ],
+   "armR_h": [
+    54.5,
+    76
+   ],
+   "armL_u": [
+    25.5,
+    47
+   ],
+   "armL_f": [
+    25.5,
+    62
+   ],
+   "armL_h": [
+    25.5,
+    76
+   ],
+   "legR_t": [
+    44.5,
+    82
+   ],
+   "legR_c": [
+    44.5,
+    97
+   ],
+   "legR_f": [
+    45.5,
+    111
+   ],
+   "legL_t": [
+    32.5,
+    82
+   ],
+   "legL_c": [
+    32.5,
+    97
+   ],
+   "legL_f": [
+    34.5,
+    111
+   ],
+   "legR_toe": [
+    53,
+    117
+   ],
+   "legL_toe": [
+    41,
+    117
+   ]
+  },
+  "of": "calvesR thighsR calvesL thighsL torso hips neck collar uarmR larmR handR uarmL larmL handL head earL whites pupils lids nose mouth brows",
+  "f": [
+   "torso 24,42 32x34",
+   "neck 36,35 8x11",
+   "uarmR 51,45 9x20",
+   "larmR 51,61 9x17",
+   "handR 50,75 10x11",
+   "uarmL 20,45 9x20",
+   "larmL 20,61 9x17",
+   "handL 20,75 10x11"
+  ],
+  "jqb": {
+   "root": [
+    40,
+    77.5
+   ],
+   "torso": [
+    40,
+    72
+   ],
+   "head": [
+    41,
+    36
+   ],
+   "armR_u": [
+    54.5,
+    47
+   ],
+   "armR_f": [
+    54.5,
+    62
+   ],
+   "armR_h": [
+    54.5,
+    76
+   ],
+   "armL_u": [
+    25.5,
+    47
+   ],
+   "armL_f": [
+    25.5,
+    62
+   ],
+   "armL_h": [
+    25.5,
+    76
+   ],
+   "legR_t": [
+    44.5,
+    82
+   ],
+   "legR_c": [
+    44.5,
+    97
+   ],
+   "legR_f": [
+    45.5,
+    111
+   ],
+   "legL_t": [
+    32.5,
+    82
+   ],
+   "legL_c": [
+    32.5,
+    97
+   ],
+   "legL_f": [
+    34.5,
+    111
+   ],
+   "legR_toe": [
+    53,
+    117
+   ],
+   "legL_toe": [
+    41,
+    117
+   ]
+  },
+  "oqb": "calvesL thighsL calvesR thighsR torso hips uarmR larmR handR neck collar uarmL larmL handL head",
+  "qb": [
+   "torso 24,42 32x34",
+   "uarmR 51,45 9x20",
+   "larmR 51,61 9x17",
+   "handR 49,75 10x11",
+   "neck 36,35 7x11",
+   "uarmL 20,45 9x20",
+   "larmL 20,61 9x17",
+   "handL 21,75 10x11"
+  ],
+  "jb": {
+   "root": [
+    40,
+    77.5
+   ],
+   "torso": [
+    40,
+    72
+   ],
+   "head": [
+    41,
+    36
+   ],
+   "armR_u": [
+    54.5,
+    47
+   ],
+   "armR_f": [
+    54.5,
+    62
+   ],
+   "armR_h": [
+    54.5,
+    76
+   ],
+   "armL_u": [
+    25.5,
+    47
+   ],
+   "armL_f": [
+    25.5,
+    62
+   ],
+   "armL_h": [
+    25.5,
+    76
+   ],
+   "legR_t": [
+    44.5,
+    82
+   ],
+   "legR_c": [
+    44.5,
+    97
+   ],
+   "legR_f": [
+    45.5,
+    111
+   ],
+   "legL_t": [
+    32.5,
+    82
+   ],
+   "legL_c": [
+    32.5,
+    97
+   ],
+   "legL_f": [
+    34.5,
+    111
+   ],
+   "legR_toe": [
+    53,
+    117
+   ],
+   "legL_toe": [
+    41,
+    117
+   ]
+  },
+  "ob": "calvesL thighsL calvesR thighsR uarmR larmR uarmL larmL torso hips neck collar handR handL head",
+  "b": [
+   "uarmR 51,45 9x20",
+   "larmR 51,61 9x17",
+   "uarmL 20,45 9x20",
+   "larmL 20,61 9x17",
+   "torso 24,42 32x34",
+   "neck 36,35 8x11",
+   "handR 50,75 10x11",
+   "handL 20,75 10x11"
+  ]
+ },
+ "cols": {
+  "239,158,123": 119,
+  "255,191,165": 975,
+  "252,178,146": 52
+ }
+}

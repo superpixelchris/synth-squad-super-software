@@ -1,0 +1,11 @@
+const SP = require('path').resolve(__dirname, '.');
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ p.on('pageerror', e => console.log('ERR', e.message, (e.stack||'').split('\n').slice(1,4).join(' | ')));
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1500);
+ await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(800);
+ console.log(await p.evaluate(async () => { await bldNewEmptySet(); await propLib(); const B = bld(); const wk = setUsePaint(paintKeyDefault('wall')), fk = setUsePaint(paintKeyDefault('floor'));
+   for (const k of [...bldWallsAlong([0, 0], [5, 0]), ...bldWallsAlong([0, 0], [0, 4])]) B.walls[k] = { h: 7, p: [wk, wk] }; B.floors['1,1'] = fk; anCommit(); await buildSync(true);
+   const r = setRecord(SC.scene.set), js = JSON.stringify(r); SC.scene.set = null; anCommit(); await setUseRecord(JSON.parse(js)); await buildSync(true);
+   return [Object.keys(bld().walls).length, Object.keys(bld().floors).length, Object.keys(SC.scene.set.paintDefs || {}).length, (SET.buildTris || []).length, Math.round(js.length / 1024) + 'KB']; }));
+ await p.waitForTimeout(2500); console.log('later', await p.evaluate(() => (SET.buildTris || []).length)); await b.close(); })();

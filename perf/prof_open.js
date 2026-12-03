@@ -1,0 +1,8 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const ctx = await b.newContext({ viewport: { width: 1500, height: 950 } }); const p = await ctx.newPage();
+ await p.goto('file://' + require('path').resolve(process.argv[2])); await p.waitForTimeout(4000);
+ const cdp = await ctx.newCDPSession(p); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 300 });
+ await cdp.send('Profiler.start'); let t = Date.now(); await p.click('#modeSeg button[data-m="animate"]'); await p.evaluate(() => new Promise(r => setTimeout(r, 50))); const tMode = Date.now() - t;
+ const pk = fs.readFileSync('/tmp/claude-0/sp/ts/TESTset1.sspack').toString('base64'), sc = fs.readFileSync('/tmp/claude-0/sp/gl/u/Scene_1.scene', 'utf8');
+ const r = await p.evaluate(async ([pk, sc]) => { window.confirm = () => true; const bin = Uint8Array.from(atob(pk), c => c.charCodeAt(0)); let t = performance.now(); await packImport(new File([bin], 'TESTset1.sspack'), true); const tPack = performance.now() - t; await new Promise(r => setTimeout(r, 1500)); t = performance.now(); await anOpenFile(new File([sc], 'Scene_1.scene')); const tOpen = performance.now() - t; return { tPack: Math.round(tPack), tOpen: Math.round(tOpen) }; }, [pk, sc]);
+ const { profile } = await cdp.send('Profiler.stop'); fs.writeFileSync('/tmp/claude-0/sp/perf/open.cpuprofile', JSON.stringify(profile)); console.log(JSON.stringify({ tMode, ...r })); await b.close(); })();

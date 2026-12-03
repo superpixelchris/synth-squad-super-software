@@ -1,0 +1,1015 @@
+{
+ "timi_head": {
+  "cat": "head",
+  "n": "Timi",
+  "file": "chars/timi_head.png",
+  "x": 31,
+  "y": 13,
+  "w": 21,
+  "h": 27
+ },
+ "timi_hair": {
+  "cat": "hair",
+  "n": "Timi crop",
+  "file": "chars/timi_hair.png",
+  "x": 28,
+  "y": 13,
+  "w": 22,
+  "h": 21
+ },
+ "timi_freckles": {
+  "cat": "feature",
+  "n": "Freckles dark",
+  "file": "chars/timi_freckles.png",
+  "x": 36,
+  "y": 29,
+  "w": 12,
+  "h": 2
+ },
+ "timi_hijab": {
+  "cat": "hat",
+  "n": "Hijab",
+  "file": "chars/timi_hijab.png",
+  "x": 24,
+  "y": 8,
+  "w": 30,
+  "h": 38
+ },
+ "timi_glasses": {
+  "cat": "glasses",
+  "n": "Timi round",
+  "file": "chars/timi_glasses.png",
+  "x": 34,
+  "y": 22,
+  "w": 17,
+  "h": 6
+ },
+ "timi_brow0": {
+  "cat": "brows",
+  "n": "Timi angry",
+  "file": "chars/timi_brow0.png",
+  "x": 36,
+  "y": 21,
+  "w": 13,
+  "h": 3,
+  "col": 0
+ },
+ "timi_brow1": {
+  "cat": "brows",
+  "n": "Timi worried",
+  "file": "chars/timi_brow1.png",
+  "x": 36,
+  "y": 20,
+  "w": 13,
+  "h": 3,
+  "col": 1
+ },
+ "timi_brow2": {
+  "cat": "brows",
+  "n": "Timi neutral",
+  "file": "chars/timi_brow2.png",
+  "x": 36,
+  "y": 20,
+  "w": 13,
+  "h": 3,
+  "col": 2
+ },
+ "timi_brow3": {
+  "cat": "brows",
+  "n": "Timi skeptical",
+  "file": "chars/timi_brow3.png",
+  "x": 36,
+  "y": 20,
+  "w": 13,
+  "h": 4,
+  "col": 3
+ },
+ "timi_nose": {
+  "cat": "nose",
+  "n": "Timi",
+  "file": "chars/timi_nose.png",
+  "x": 42,
+  "y": 23,
+  "w": 4,
+  "h": 7
+ },
+ "timi_mouth_mneutral_0": {
+  "cat": "mouth_mneutral",
+  "n": "Neutral",
+  "file": "chars/timi_mouth_mneutral_0.png",
+  "x": 40,
+  "y": 32,
+  "w": 5,
+  "h": 1,
+  "row": 0
+ },
+ "timi_mouth_mneutral_1": {
+  "cat": "mouth_mneutral",
+  "n": "Ah",
+  "file": "chars/timi_mouth_mneutral_1.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 4,
+  "row": 1
+ },
+ "timi_mouth_mneutral_2": {
+  "cat": "mouth_mneutral",
+  "n": "S",
+  "file": "chars/timi_mouth_mneutral_2.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 2,
+  "row": 2
+ },
+ "timi_mouth_mneutral_3": {
+  "cat": "mouth_mneutral",
+  "n": "Ee",
+  "file": "chars/timi_mouth_mneutral_3.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 3,
+  "row": 3
+ },
+ "timi_mouth_mneutral_4": {
+  "cat": "mouth_mneutral",
+  "n": "F",
+  "file": "chars/timi_mouth_mneutral_4.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 2,
+  "row": 4
+ },
+ "timi_mouth_mneutral_5": {
+  "cat": "mouth_mneutral",
+  "n": "L",
+  "file": "chars/timi_mouth_mneutral_5.png",
+  "x": 39,
+  "y": 32,
+  "w": 6,
+  "h": 2,
+  "row": 5
+ },
+ "timi_mouth_mneutral_6": {
+  "cat": "mouth_mneutral",
+  "n": "M",
+  "file": "chars/timi_mouth_mneutral_6.png",
+  "x": 41,
+  "y": 32,
+  "w": 4,
+  "h": 1,
+  "row": 6
+ },
+ "timi_mouth_mneutral_7": {
+  "cat": "mouth_mneutral",
+  "n": "Oh",
+  "file": "chars/timi_mouth_mneutral_7.png",
+  "x": 41,
+  "y": 31,
+  "w": 3,
+  "h": 4,
+  "row": 7
+ },
+ "timi_mouth_mneutral_8": {
+  "cat": "mouth_mneutral",
+  "n": "R",
+  "file": "chars/timi_mouth_mneutral_8.png",
+  "x": 41,
+  "y": 31,
+  "w": 3,
+  "h": 3,
+  "row": 8
+ },
+ "timi_mouth_mneutral_9": {
+  "cat": "mouth_mneutral",
+  "n": "S",
+  "file": "chars/timi_mouth_mneutral_9.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 2,
+  "row": 9
+ },
+ "timi_mouth_mneutral_10": {
+  "cat": "mouth_mneutral",
+  "n": "Uh",
+  "file": "chars/timi_mouth_mneutral_10.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 3,
+  "row": 10
+ },
+ "timi_mouth_mneutral_11": {
+  "cat": "mouth_mneutral",
+  "n": "W-Oo",
+  "file": "chars/timi_mouth_mneutral_11.png",
+  "x": 42,
+  "y": 31,
+  "w": 2,
+  "h": 2,
+  "row": 11
+ },
+ "timi_mouth_mhappy_0": {
+  "cat": "mouth_mhappy",
+  "n": "Neutral",
+  "file": "chars/timi_mouth_mhappy_0.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 2,
+  "row": 0
+ },
+ "timi_mouth_mhappy_1": {
+  "cat": "mouth_mhappy",
+  "n": "Ah",
+  "file": "chars/timi_mouth_mhappy_1.png",
+  "x": 38,
+  "y": 31,
+  "w": 7,
+  "h": 4,
+  "row": 1
+ },
+ "timi_mouth_mhappy_2": {
+  "cat": "mouth_mhappy",
+  "n": "S",
+  "file": "chars/timi_mouth_mhappy_2.png",
+  "x": 38,
+  "y": 31,
+  "w": 7,
+  "h": 2,
+  "row": 2
+ },
+ "timi_mouth_mhappy_3": {
+  "cat": "mouth_mhappy",
+  "n": "Ee",
+  "file": "chars/timi_mouth_mhappy_3.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 3,
+  "row": 3
+ },
+ "timi_mouth_mhappy_4": {
+  "cat": "mouth_mhappy",
+  "n": "F",
+  "file": "chars/timi_mouth_mhappy_4.png",
+  "x": 38,
+  "y": 31,
+  "w": 7,
+  "h": 2,
+  "row": 4
+ },
+ "timi_mouth_mhappy_5": {
+  "cat": "mouth_mhappy",
+  "n": "L",
+  "file": "chars/timi_mouth_mhappy_5.png",
+  "x": 38,
+  "y": 31,
+  "w": 7,
+  "h": 3,
+  "row": 5
+ },
+ "timi_mouth_mhappy_6": {
+  "cat": "mouth_mhappy",
+  "n": "M",
+  "file": "chars/timi_mouth_mhappy_6.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 2,
+  "row": 6
+ },
+ "timi_mouth_mhappy_7": {
+  "cat": "mouth_mhappy",
+  "n": "Oh",
+  "file": "chars/timi_mouth_mhappy_7.png",
+  "x": 40,
+  "y": 31,
+  "w": 4,
+  "h": 4,
+  "row": 7
+ },
+ "timi_mouth_mhappy_8": {
+  "cat": "mouth_mhappy",
+  "n": "R",
+  "file": "chars/timi_mouth_mhappy_8.png",
+  "x": 40,
+  "y": 31,
+  "w": 4,
+  "h": 3,
+  "row": 8
+ },
+ "timi_mouth_mhappy_9": {
+  "cat": "mouth_mhappy",
+  "n": "S",
+  "file": "chars/timi_mouth_mhappy_9.png",
+  "x": 38,
+  "y": 31,
+  "w": 7,
+  "h": 2,
+  "row": 9
+ },
+ "timi_mouth_mhappy_10": {
+  "cat": "mouth_mhappy",
+  "n": "Uh",
+  "file": "chars/timi_mouth_mhappy_10.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 3,
+  "row": 10
+ },
+ "timi_mouth_mhappy_11": {
+  "cat": "mouth_mhappy",
+  "n": "W-Oo",
+  "file": "chars/timi_mouth_mhappy_11.png",
+  "x": 42,
+  "y": 31,
+  "w": 2,
+  "h": 2,
+  "row": 11
+ },
+ "timi_mouth_msad_0": {
+  "cat": "mouth_msad",
+  "n": "Neutral",
+  "file": "chars/timi_mouth_msad_0.png",
+  "x": 40,
+  "y": 32,
+  "w": 5,
+  "h": 2,
+  "row": 0
+ },
+ "timi_mouth_msad_1": {
+  "cat": "mouth_msad",
+  "n": "Ah",
+  "file": "chars/timi_mouth_msad_1.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 4,
+  "row": 1
+ },
+ "timi_mouth_msad_2": {
+  "cat": "mouth_msad",
+  "n": "S",
+  "file": "chars/timi_mouth_msad_2.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 2,
+  "row": 2
+ },
+ "timi_mouth_msad_3": {
+  "cat": "mouth_msad",
+  "n": "Ee",
+  "file": "chars/timi_mouth_msad_3.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 3,
+  "row": 3
+ },
+ "timi_mouth_msad_4": {
+  "cat": "mouth_msad",
+  "n": "F",
+  "file": "chars/timi_mouth_msad_4.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 2,
+  "row": 4
+ },
+ "timi_mouth_msad_5": {
+  "cat": "mouth_msad",
+  "n": "L",
+  "file": "chars/timi_mouth_msad_5.png",
+  "x": 39,
+  "y": 32,
+  "w": 6,
+  "h": 2,
+  "row": 5
+ },
+ "timi_mouth_msad_6": {
+  "cat": "mouth_msad",
+  "n": "M",
+  "file": "chars/timi_mouth_msad_6.png",
+  "x": 40,
+  "y": 32,
+  "w": 5,
+  "h": 2,
+  "row": 6
+ },
+ "timi_mouth_msad_7": {
+  "cat": "mouth_msad",
+  "n": "Oh",
+  "file": "chars/timi_mouth_msad_7.png",
+  "x": 40,
+  "y": 31,
+  "w": 4,
+  "h": 4,
+  "row": 7
+ },
+ "timi_mouth_msad_8": {
+  "cat": "mouth_msad",
+  "n": "R",
+  "file": "chars/timi_mouth_msad_8.png",
+  "x": 41,
+  "y": 31,
+  "w": 3,
+  "h": 3,
+  "row": 8
+ },
+ "timi_mouth_msad_9": {
+  "cat": "mouth_msad",
+  "n": "S",
+  "file": "chars/timi_mouth_msad_9.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 2,
+  "row": 9
+ },
+ "timi_mouth_msad_10": {
+  "cat": "mouth_msad",
+  "n": "Uh",
+  "file": "chars/timi_mouth_msad_10.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 3,
+  "row": 10
+ },
+ "timi_mouth_msad_11": {
+  "cat": "mouth_msad",
+  "n": "W-Oo",
+  "file": "chars/timi_mouth_msad_11.png",
+  "x": 42,
+  "y": 31,
+  "w": 2,
+  "h": 2,
+  "row": 11
+ },
+ "timi_one_0": {
+  "cat": "mouthOneM",
+  "n": "Ponder",
+  "file": "chars/timi_one_0.png",
+  "x": 42,
+  "y": 32,
+  "w": 2,
+  "h": 1,
+  "row": 0
+ },
+ "timi_one_1": {
+  "cat": "mouthOneM",
+  "n": "Weird smile",
+  "file": "chars/timi_one_1.png",
+  "x": 37,
+  "y": 29,
+  "w": 6,
+  "h": 4,
+  "row": 1
+ },
+ "timi_one_2": {
+  "cat": "mouthOneM",
+  "n": "Erhhmini",
+  "file": "chars/timi_one_2.png",
+  "x": 39,
+  "y": 31,
+  "w": 6,
+  "h": 2,
+  "row": 2
+ },
+ "timi_one_3": {
+  "cat": "mouthOneM",
+  "n": "W-Oo2",
+  "file": "chars/timi_one_3.png",
+  "x": 44,
+  "y": 31,
+  "w": 2,
+  "h": 3,
+  "row": 3
+ },
+ "timi_one_4": {
+  "cat": "mouthOneM",
+  "n": "Disgusting",
+  "file": "chars/timi_one_4.png",
+  "x": 38,
+  "y": 31,
+  "w": 9,
+  "h": 3,
+  "row": 4
+ },
+ "timi_one_5": {
+  "cat": "mouthOneM",
+  "n": "Sadyell",
+  "file": "chars/timi_one_5.png",
+  "x": 39,
+  "y": 30,
+  "w": 7,
+  "h": 5,
+  "row": 5
+ },
+ "timi_one_6": {
+  "cat": "mouthOneM",
+  "n": "Happyshock",
+  "file": "chars/timi_one_6.png",
+  "x": 39,
+  "y": 30,
+  "w": 7,
+  "h": 5,
+  "row": 6
+ },
+ "timi_one_7": {
+  "cat": "mouthOneM",
+  "n": "Exstatic Shock",
+  "file": "chars/timi_one_7.png",
+  "x": 38,
+  "y": 30,
+  "w": 8,
+  "h": 6,
+  "row": 7
+ },
+ "timi_one_8": {
+  "cat": "mouthOneM",
+  "n": "Erhh",
+  "file": "chars/timi_one_8.png",
+  "x": 38,
+  "y": 31,
+  "w": 9,
+  "h": 4,
+  "row": 8
+ },
+ "timi_one_9": {
+  "cat": "mouthOneM",
+  "n": "Disgust",
+  "file": "chars/timi_one_9.png",
+  "x": 39,
+  "y": 31,
+  "w": 5,
+  "h": 2,
+  "row": 9
+ },
+ "timi_one_10": {
+  "cat": "mouthOneM",
+  "n": "Gormless",
+  "file": "chars/timi_one_10.png",
+  "x": 39,
+  "y": 30,
+  "w": 5,
+  "h": 5,
+  "row": 10
+ },
+ "timi_one_11": {
+  "cat": "mouthOneM",
+  "n": "Painyell",
+  "file": "chars/timi_one_11.png",
+  "x": 38,
+  "y": 30,
+  "w": 8,
+  "h": 6,
+  "row": 11
+ },
+ "timi_one_12": {
+  "cat": "mouthOneM",
+  "n": "Pikashock",
+  "file": "chars/timi_one_12.png",
+  "x": 41,
+  "y": 31,
+  "w": 3,
+  "h": 3,
+  "row": 12
+ },
+ "timi_one_13": {
+  "cat": "mouthOneM",
+  "n": "Scream",
+  "file": "chars/timi_one_13.png",
+  "x": 40,
+  "y": 31,
+  "w": 5,
+  "h": 5,
+  "row": 13
+ },
+ "timi_one_14": {
+  "cat": "mouthOneM",
+  "n": "Gawpmini",
+  "file": "chars/timi_one_14.png",
+  "x": 41,
+  "y": 32,
+  "w": 3,
+  "h": 3,
+  "row": 14
+ },
+ "timi_waistcoat": {
+  "cat": "jacket",
+  "n": "Timi waistcoat",
+  "file": "chars/timi_waistcoat.png",
+  "x": 31,
+  "y": 54,
+  "w": 24,
+  "h": 35,
+  "short": true
+ },
+ "timi_shirt": {
+  "cat": "top",
+  "n": "Shed shirt",
+  "file": "chars/timi_shirt.png",
+  "x": 31,
+  "y": 54,
+  "w": 24,
+  "h": 35,
+  "short": true
+ },
+ "timi_lanyard": {
+  "cat": "neckwear",
+  "n": "Lanyard",
+  "file": "chars/timi_lanyard.png",
+  "x": 33,
+  "y": 55,
+  "w": 20,
+  "h": 32,
+  "short": true
+ },
+ "timi_usleeve": {
+  "cat": "usleeve",
+  "n": "Shed shirt",
+  "file": "chars/timi_usleeve.png",
+  "x": 22,
+  "y": 56,
+  "w": 10,
+  "h": 17,
+  "side": "L",
+  "short": true
+ },
+ "timi_lsleeve": {
+  "cat": "lsleeve",
+  "n": "Shed rolled",
+  "file": "chars/timi_lsleeve.png",
+  "x": 22,
+  "y": 66,
+  "w": 9,
+  "h": 15,
+  "side": "L",
+  "short": true
+ },
+ "timi_hips": {
+  "cat": "hips",
+  "n": "Timi jeans",
+  "file": "chars/timi_hips.png",
+  "x": 31,
+  "y": 81,
+  "w": 21,
+  "h": 11,
+  "short": true
+ },
+ "timi_thighs": {
+  "cat": "thighs",
+  "n": "Timi jeans",
+  "file": "chars/timi_thighs.png",
+  "x": 31,
+  "y": 89,
+  "w": 21,
+  "h": 16,
+  "short": true
+ },
+ "timi_calves": {
+  "cat": "calves",
+  "n": "Timi jeans",
+  "file": "chars/timi_calves.png",
+  "x": 31,
+  "y": 100,
+  "w": 21,
+  "h": 15,
+  "short": true
+ },
+ "timi_shoe": {
+  "cat": "shoe",
+  "n": "Timi sneakers",
+  "file": "chars/timi_shoe.png",
+  "x": 33,
+  "y": 112,
+  "w": 17,
+  "h": 6
+ },
+ "lauren_head": {
+  "cat": "head",
+  "n": "Lauren",
+  "file": "chars/lauren_head.png",
+  "x": 31,
+  "y": 15,
+  "w": 21,
+  "h": 27
+ },
+ "lauren_hair": {
+  "cat": "hair",
+  "n": "Lauren long",
+  "file": "chars/lauren_hair.png",
+  "x": 27,
+  "y": 12,
+  "w": 30,
+  "h": 34
+ },
+ "lauren_hairback": {
+  "cat": "hairback",
+  "n": "Lauren long",
+  "file": "chars/lauren_hairback.png",
+  "x": 27,
+  "y": 12,
+  "w": 30,
+  "h": 34
+ },
+ "lauren_brow0": {
+  "cat": "brows",
+  "n": "Lauren angry",
+  "file": "chars/lauren_brow0.png",
+  "x": 38,
+  "y": 24,
+  "w": 11,
+  "h": 2,
+  "col": 0
+ },
+ "lauren_brow1": {
+  "cat": "brows",
+  "n": "Lauren worried",
+  "file": "chars/lauren_brow1.png",
+  "x": 38,
+  "y": 23,
+  "w": 11,
+  "h": 2,
+  "col": 1
+ },
+ "lauren_brow2": {
+  "cat": "brows",
+  "n": "Lauren neutral",
+  "file": "chars/lauren_brow2.png",
+  "x": 37,
+  "y": 24,
+  "w": 12,
+  "h": 1,
+  "col": 2
+ },
+ "lauren_brow3": {
+  "cat": "brows",
+  "n": "Lauren skeptical",
+  "file": "chars/lauren_brow3.png",
+  "x": 37,
+  "y": 24,
+  "w": 13,
+  "h": 2,
+  "col": 3
+ },
+ "lauren_nose": {
+  "cat": "nose",
+  "n": "Lauren",
+  "file": "chars/lauren_nose.png",
+  "x": 42,
+  "y": 27,
+  "w": 4,
+  "h": 6
+ },
+ "lauren_pinafore": {
+  "cat": "top",
+  "n": "Pinafore & tee",
+  "file": "chars/lauren_pinafore.png",
+  "x": 30,
+  "y": 41,
+  "w": 24,
+  "h": 41
+ },
+ "lauren_overalls": {
+  "cat": "jacket",
+  "n": "Shed overalls",
+  "file": "chars/lauren_overalls.png",
+  "x": 30,
+  "y": 41,
+  "w": 24,
+  "h": 41
+ },
+ "lauren_usleeve": {
+  "cat": "usleeve",
+  "n": "Lauren tee",
+  "file": "chars/lauren_usleeve.png",
+  "x": 22,
+  "y": 42,
+  "w": 10,
+  "h": 20,
+  "side": "L"
+ },
+ "lauren_lsleeve": {
+  "cat": "lsleeve",
+  "n": "Lauren rolled",
+  "file": "chars/lauren_lsleeve.png",
+  "x": 22,
+  "y": 55,
+  "w": 9,
+  "h": 17,
+  "side": "L"
+ },
+ "lauren_shorts": {
+  "cat": "hips",
+  "n": "Lauren shorts",
+  "file": "chars/lauren_shorts.png",
+  "x": 30,
+  "y": 74,
+  "w": 21,
+  "h": 17
+ },
+ "lauren_thighs": {
+  "cat": "thighs",
+  "n": "Lauren legs",
+  "file": "chars/lauren_thighs.png",
+  "x": 32,
+  "y": 82,
+  "w": 19,
+  "h": 19
+ },
+ "lauren_calves": {
+  "cat": "calves",
+  "n": "Lauren legs",
+  "file": "chars/lauren_calves.png",
+  "x": 33,
+  "y": 96,
+  "w": 18,
+  "h": 17
+ },
+ "lauren_shoe": {
+  "cat": "shoe",
+  "n": "Lauren flats",
+  "file": "chars/lauren_shoe.png",
+  "x": 33,
+  "y": 113,
+  "w": 15,
+  "h": 5
+ },
+ "darrick_head": {
+  "cat": "head",
+  "n": "Darrick",
+  "file": "chars/darrick_head.png",
+  "x": 31,
+  "y": 15,
+  "w": 21,
+  "h": 27
+ },
+ "darrick_hair": {
+  "cat": "hair",
+  "n": "Darrick swept",
+  "file": "chars/darrick_hair.png",
+  "x": 22,
+  "y": 7,
+  "w": 40,
+  "h": 27
+ },
+ "darrick_brow0": {
+  "cat": "brows",
+  "n": "Darrick angry",
+  "file": "chars/darrick_brow0.png",
+  "x": 38,
+  "y": 23,
+  "w": 11,
+  "h": 2,
+  "col": 0
+ },
+ "darrick_brow1": {
+  "cat": "brows",
+  "n": "Darrick worried",
+  "file": "chars/darrick_brow1.png",
+  "x": 38,
+  "y": 22,
+  "w": 11,
+  "h": 2,
+  "col": 1
+ },
+ "darrick_brow2": {
+  "cat": "brows",
+  "n": "Darrick neutral",
+  "file": "chars/darrick_brow2.png",
+  "x": 37,
+  "y": 23,
+  "w": 12,
+  "h": 1,
+  "col": 2
+ },
+ "darrick_brow3": {
+  "cat": "brows",
+  "n": "Darrick skeptical",
+  "file": "chars/darrick_brow3.png",
+  "x": 37,
+  "y": 23,
+  "w": 13,
+  "h": 2,
+  "col": 3
+ },
+ "darrick_nose": {
+  "cat": "nose",
+  "n": "Darrick",
+  "file": "chars/darrick_nose.png",
+  "x": 42,
+  "y": 25,
+  "w": 4,
+  "h": 9
+ },
+ "darrick_jacket": {
+  "cat": "jacket",
+  "n": "Darrick suit",
+  "file": "chars/darrick_jacket.png",
+  "x": 21,
+  "y": 38,
+  "w": 42,
+  "h": 50
+ },
+ "darrick_shirt": {
+  "cat": "top",
+  "n": "Darrick shirt",
+  "file": "chars/darrick_shirt.png",
+  "x": 34,
+  "y": 40,
+  "w": 16,
+  "h": 21
+ },
+ "darrick_tie": {
+  "cat": "neckwear",
+  "n": "Darrick tie",
+  "file": "chars/darrick_tie.png",
+  "x": 41,
+  "y": 45,
+  "w": 3,
+  "h": 16
+ },
+ "darrick_usleeve": {
+  "cat": "usleeve",
+  "n": "Darrick suit",
+  "file": "chars/darrick_usleeve.png",
+  "x": 22,
+  "y": 42,
+  "w": 10,
+  "h": 20,
+  "side": "L"
+ },
+ "darrick_lsleeve": {
+  "cat": "lsleeve",
+  "n": "Darrick suit",
+  "file": "chars/darrick_lsleeve.png",
+  "x": 22,
+  "y": 57,
+  "w": 8,
+  "h": 21,
+  "side": "L"
+ },
+ "darrick_hips": {
+  "cat": "hips",
+  "n": "Darrick suit",
+  "file": "chars/darrick_hips.png",
+  "x": 32,
+  "y": 77,
+  "w": 20,
+  "h": 9
+ },
+ "darrick_thighs": {
+  "cat": "thighs",
+  "n": "Darrick suit",
+  "file": "chars/darrick_thighs.png",
+  "x": 32,
+  "y": 82,
+  "w": 20,
+  "h": 20
+ },
+ "darrick_calves": {
+  "cat": "calves",
+  "n": "Darrick suit",
+  "file": "chars/darrick_calves.png",
+  "x": 32,
+  "y": 97,
+  "w": 21,
+  "h": 12
+ },
+ "darrick_shoe": {
+  "cat": "shoe",
+  "n": "Darrick heels",
+  "file": "chars/darrick_shoe.png",
+  "x": 32,
+  "y": 109,
+  "w": 20,
+  "h": 9
+ },
+ "darrick_cape": {
+  "cat": "cape",
+  "n": "Red cape",
+  "file": "chars/darrick_cape.png",
+  "x": 18,
+  "y": 43,
+  "w": 47,
+  "h": 75
+ },
+ "darrick_mantle": {
+  "cat": "mantle",
+  "n": "Fur shoulders",
+  "file": "chars/darrick_mantle.png",
+  "x": 25,
+  "y": 38,
+  "w": 36,
+  "h": 13
+ }
+}

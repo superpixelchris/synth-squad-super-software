@@ -1,0 +1,477 @@
+{
+ "collar": {
+  "slot": "collar",
+  "i": 0,
+  "n": "Collarbone",
+  "u": [
+   1,
+   1
+  ],
+  "w": 19,
+  "h": 10,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 31,
+    "y": 40,
+    "flip": false,
+    "w": 19,
+    "h": 12
+   }
+  ]
+ },
+ "jacket": {
+  "slot": "jacket",
+  "i": 11,
+  "n": "Darrick suit",
+  "u": [
+   2,
+   1
+  ],
+  "w": 42,
+  "h": 50,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 21,
+    "y": 38,
+    "flip": false,
+    "w": 42,
+    "h": 50
+   }
+  ]
+ },
+ "top": {
+  "slot": "top",
+  "i": 22,
+  "n": "Darrick shirt",
+  "u": [
+   13,
+   2
+  ],
+  "w": 16,
+  "h": 21,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 27,
+    "y": 42,
+    "flip": false,
+    "w": 25,
+    "h": 34
+   }
+  ]
+ },
+ "usleeve": {
+  "slot": "usleeve",
+  "i": 2,
+  "n": "Suit",
+  "u": [
+   3,
+   1
+  ],
+  "w": 9,
+  "h": 24,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 49,
+    "y": 42,
+    "flip": false,
+    "w": 9,
+    "h": 24
+   },
+   {
+    "sd": "R",
+    "x": 49,
+    "y": 42,
+    "flip": false,
+    "w": 9,
+    "h": 24
+   },
+   {
+    "sd": "L",
+    "x": 22,
+    "y": 42,
+    "flip": false,
+    "w": 9,
+    "h": 24
+   },
+   {
+    "sd": "L",
+    "x": 22,
+    "y": 42,
+    "flip": false,
+    "w": 9,
+    "h": 24
+   }
+  ]
+ },
+ "lsleeve": {
+  "slot": "lsleeve",
+  "i": 5,
+  "n": "Rolled",
+  "u": [
+   2,
+   10
+  ],
+  "w": 10,
+  "h": 6,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 49,
+    "y": 63,
+    "flip": true,
+    "w": 10,
+    "h": 6
+   },
+   {
+    "sd": "L",
+    "x": 21,
+    "y": 63,
+    "flip": false,
+    "w": 10,
+    "h": 6
+   }
+  ]
+ },
+ "hips": {
+  "slot": "hips",
+  "i": 9,
+  "n": "Suit",
+  "u": [
+   3,
+   1
+  ],
+  "w": 22,
+  "h": 13,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 29,
+    "y": 73,
+    "flip": false,
+    "w": 22,
+    "h": 13
+   }
+  ]
+ },
+ "thighs": {
+  "slot": "thighs",
+  "i": 9,
+  "n": "Suit",
+  "u": [
+   1,
+   1
+  ],
+  "w": 24,
+  "h": 21,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 28,
+    "y": 81,
+    "flip": false,
+    "w": 24,
+    "h": 21
+   },
+   {
+    "sd": "L",
+    "x": 28,
+    "y": 81,
+    "flip": false,
+    "w": 24,
+    "h": 21
+   }
+  ]
+ },
+ "calves": {
+  "slot": "calves",
+  "i": 9,
+  "n": "Suit",
+  "u": [
+   5,
+   1
+  ],
+  "w": 19,
+  "h": 17,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 29,
+    "y": 96,
+    "flip": false,
+    "w": 19,
+    "h": 17
+   },
+   {
+    "sd": "L",
+    "x": 31,
+    "y": 96,
+    "flip": false,
+    "w": 19,
+    "h": 17
+   }
+  ]
+ },
+ "feature": {
+  "slot": "feature",
+  "i": 9,
+  "n": "Crowsfeet",
+  "u": [
+   3,
+   12
+  ],
+  "w": 13,
+  "h": 2,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 36,
+    "y": 28,
+    "flip": false,
+    "w": 13,
+    "h": 2
+   }
+  ]
+ },
+ "head": {
+  "slot": "head",
+  "i": 9,
+  "n": "Aged",
+  "u": [
+   2,
+   1
+  ],
+  "w": 23,
+  "h": 30,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 29,
+    "y": 13,
+    "flip": false,
+    "w": 23,
+    "h": 30
+   }
+  ]
+ },
+ "hair": {
+  "slot": "hair",
+  "i": 35,
+  "n": "Feathered",
+  "u": [
+   16,
+   6
+  ],
+  "w": 21,
+  "h": 18,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 31,
+    "y": 9,
+    "flip": false,
+    "w": 21,
+    "h": 18
+   }
+  ]
+ },
+ "hairback": {
+  "slot": "hairback",
+  "i": 0,
+  "n": "Mullet",
+  "u": [
+   2,
+   1
+  ],
+  "w": 26,
+  "h": 28,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 28,
+    "y": 11,
+    "flip": false,
+    "w": 26,
+    "h": 28
+   }
+  ]
+ },
+ "beard": {
+  "slot": "beard",
+  "i": 11,
+  "n": "Grizzled",
+  "u": [
+   7,
+   6
+  ],
+  "w": 13,
+  "h": 11,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 36,
+    "y": 32,
+    "flip": false,
+    "w": 13,
+    "h": 11
+   }
+  ]
+ },
+ "brows": {
+  "slot": "brows",
+  "i": 10,
+  "n": "Old neutral",
+  "u": [
+   2,
+   2
+  ],
+  "w": 14,
+  "h": 2,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 36,
+    "y": 21,
+    "flip": false,
+    "w": 14,
+    "h": 2
+   }
+  ]
+ },
+ "nose": {
+  "slot": "nose",
+  "i": 12,
+  "n": "Craggy",
+  "u": [
+   2,
+   3
+  ],
+  "w": 6,
+  "h": 7,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 40,
+    "y": 25,
+    "flip": false,
+    "w": 6,
+    "h": 7
+   }
+  ]
+ },
+ "skirt": {
+  "slot": "skirt",
+  "i": 1,
+  "n": "Midi",
+  "u": [
+   5,
+   4
+  ],
+  "w": 23,
+  "h": 28,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 29,
+    "y": 73,
+    "flip": false,
+    "w": 23,
+    "h": 28
+   }
+  ]
+ },
+ "shoe": {
+  "slot": "shoe",
+  "i": 10,
+  "n": "Flats",
+  "u": [
+   3,
+   12
+  ],
+  "w": 17,
+  "h": 4,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 41,
+    "y": 114,
+    "flip": true,
+    "w": 17,
+    "h": 4
+   },
+   {
+    "sd": "R",
+    "x": 41,
+    "y": 114,
+    "flip": true,
+    "w": 17,
+    "h": 4
+   },
+   {
+    "sd": "L",
+    "x": 30,
+    "y": 114,
+    "flip": true,
+    "w": 17,
+    "h": 4
+   },
+   {
+    "sd": "L",
+    "x": 30,
+    "y": 114,
+    "flip": true,
+    "w": 17,
+    "h": 4
+   }
+  ]
+ },
+ "neckwear": {
+  "slot": "neckwear",
+  "i": 12,
+  "n": "Lanyard",
+  "u": [
+   5,
+   22
+  ],
+  "w": 20,
+  "h": 32,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 33,
+    "y": 45,
+    "flip": false,
+    "w": 20,
+    "h": 35
+   }
+  ]
+ },
+ "mouth": {
+  "slot": "mouth",
+  "cat": "mouth_neutral",
+  "i": 0,
+  "n": "Rest (closed)",
+  "u": [
+   5,
+   6
+  ],
+  "w": 5,
+  "h": 1,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 40,
+    "y": 34,
+    "w": 5,
+    "h": 1
+   }
+  ]
+ },
+ "_head": [
+  26,
+  13
+ ]
+}

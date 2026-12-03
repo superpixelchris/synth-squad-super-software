@@ -1,0 +1,16 @@
+const SP = require('path').resolve(__dirname, '.');
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ p.on('pageerror', e => console.log('ERR', e.message));
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1500);
+ const txt = fs.readFileSync(SP + '/croc/roxeno.crocotile', 'utf8');
+ await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(1200);
+ await p.evaluate(async (t) => { window.confirm = () => true; await propAddFromFiles([new File([t], 'The Roxeno.crocotile')]); await setLoadFile(new File([t], 'The Roxeno.crocotile'));
+   const L = await propLib(); await setPlaceProp(L.props.find(p => p.name === 'bar_sofa_banquette')); }, txt);
+ await p.waitForTimeout(1500); await p.screenshot({ path: 'st_scene.png' });
+ await p.click('#modeSeg button[data-m=animate]'); await p.waitForTimeout(1500); await p.screenshot({ path: 'st_anim.png' });
+ console.log(await p.evaluate(() => [view.mode, view.animSub, SC.propEdit, document.querySelector('#modeSeg .on').dataset.m]));
+ await p.click('#modeSeg button[data-m=render]'); await p.waitForTimeout(1500); await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(1500);
+ console.log(await p.evaluate(() => [view.mode, view.animSub, SC.propEdit, document.querySelector('#modeSeg .on').dataset.m]));
+ await p.reload(); await p.waitForTimeout(3000); console.log('after reload', await p.evaluate(() => [view.mode, view.animSub, document.querySelector('#modeSeg .on').dataset.m]));
+ await p.screenshot({ path: 'st_reload.png' }); await b.close(); })();

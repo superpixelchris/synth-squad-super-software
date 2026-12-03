@@ -1,0 +1,197 @@
+{
+ "hair_front": {
+  "cat": "hair",
+  "file": "roddy/hair_front.png",
+  "psb": [
+   33,
+   6
+  ],
+  "fit": [
+   31,
+   9
+  ],
+  "w": 21,
+  "h": 18,
+  "note": ""
+ },
+ "hair_back": {
+  "cat": "hairback",
+  "file": "roddy/hair_back.png",
+  "psb": [
+   30,
+   8
+  ],
+  "fit": [
+   28,
+   11
+  ],
+  "w": 26,
+  "h": 28,
+  "note": ""
+ },
+ "stubble": {
+  "cat": "beard",
+  "file": "roddy/stubble.png",
+  "psb": [
+   35,
+   26
+  ],
+  "fit": [
+   33,
+   29
+  ],
+  "w": 18,
+  "h": 10,
+  "note": ""
+ },
+ "glasses3d": {
+  "cat": "glasses",
+  "file": "roddy/glasses3d.png",
+  "psb": [
+   33,
+   19
+  ],
+  "fit": [
+   31,
+   22
+  ],
+  "w": 21,
+  "h": 5,
+  "note": ""
+ },
+ "earring": {
+  "cat": "earring",
+  "file": "roddy/earring.png",
+  "psb": [
+   32,
+   24
+  ],
+  "fit": [
+   30,
+   27
+  ],
+  "w": 3,
+  "h": 4,
+  "note": ""
+ },
+ "jacket": {
+  "cat": "jacket",
+  "file": "roddy/jacket.png",
+  "psb": [
+   26,
+   35
+  ],
+  "fit": [
+   26,
+   41
+  ],
+  "w": 34,
+  "h": 41,
+  "note": ""
+ },
+ "glasses_clip": {
+  "cat": "neckwear",
+  "file": "roddy/glasses_clip.png",
+  "psb": [
+   42,
+   43
+  ],
+  "fit": [
+   42,
+   49
+  ],
+  "w": 5,
+  "h": 17,
+  "note": ""
+ },
+ "waist": {
+  "cat": "hips",
+  "file": "roddy/waist.png",
+  "psb": [
+   30,
+   68
+  ],
+  "fit": [
+   30,
+   74
+  ],
+  "w": 23,
+  "h": 13,
+  "note": "belt & buckle keep their colours"
+ },
+ "thighs": {
+  "cat": "thighs",
+  "file": "roddy/thighs.png",
+  "psb": [
+   30,
+   77
+  ],
+  "fit": [
+   30,
+   73
+  ],
+  "w": 24,
+  "h": 21,
+  "note": ""
+ },
+ "calves": {
+  "cat": "calves",
+  "file": "roddy/calves.png",
+  "psb": [
+   32,
+   99
+  ],
+  "fit": [
+   32,
+   95
+  ],
+  "w": 19,
+  "h": 17,
+  "note": ""
+ },
+ "boot": {
+  "cat": "shoe",
+  "file": "roddy/boot.png",
+  "psb": [
+   32,
+   106
+  ],
+  "fit": [
+   32,
+   102
+  ],
+  "w": 17,
+  "h": 17,
+  "note": "front boot; the back one is the same 10px right"
+ },
+ "sleeve_suit": {
+  "cat": "usleeve",
+  "file": "roddy/sleeve_suit.png",
+  "psb": [
+   1,
+   0
+  ],
+  "fit": [
+   1,
+   0
+  ],
+  "w": 9,
+  "h": 24,
+  "note": ""
+ },
+ "sleeve_rolled": {
+  "cat": "lsleeve",
+  "file": "roddy/sleeve_rolled.png",
+  "psb": [
+   0,
+   25
+  ],
+  "fit": [
+   0,
+   25
+  ],
+  "w": 10,
+  "h": 6,
+  "note": "the rolled cuff; forearm & hand come from the template"
+ }
+}

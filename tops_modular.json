@@ -1,0 +1,247 @@
+{
+ "cell": [
+  80,
+  128
+ ],
+ "cols": 10,
+ "torsos": {
+  "regular": 0,
+  "thin": 1,
+  "big": 2,
+  "pregnant": 3
+ },
+ "base": "Plain",
+ "pieces": [
+  {
+   "id": "crew",
+   "kind": "collar",
+   "name": "Crew neck",
+   "cell": 10,
+   "n": 42
+  },
+  {
+   "id": "polo",
+   "kind": "collar",
+   "name": "V-neck trim",
+   "cell": 11,
+   "n": 71
+  },
+  {
+   "id": "scoop",
+   "kind": "collar",
+   "name": "Scoop neck",
+   "cell": 12,
+   "n": 149
+  },
+  {
+   "id": "turtle",
+   "kind": "collar",
+   "name": "Turtle neck",
+   "cell": 13,
+   "n": 116
+  },
+  {
+   "id": "open",
+   "kind": "collar",
+   "name": "Open collar",
+   "cell": 14,
+   "n": 117
+  },
+  {
+   "id": "hood",
+   "kind": "collar",
+   "name": "Hood with strings",
+   "cell": 15,
+   "n": 132
+  },
+  {
+   "id": "knitv",
+   "kind": "collar",
+   "name": "Square neck",
+   "cell": 16,
+   "n": 125
+  },
+  {
+   "id": "placket",
+   "kind": "buttons",
+   "name": "Placket",
+   "cell": 17,
+   "n": 28
+  },
+  {
+   "id": "henley",
+   "kind": "buttons",
+   "name": "Henley",
+   "cell": 18,
+   "n": 9
+  },
+  {
+   "id": "plainplacket",
+   "kind": "buttons",
+   "name": "Plain placket",
+   "cell": 19,
+   "n": 20
+  },
+  {
+   "id": "chest",
+   "kind": "pocket",
+   "name": "Chest pocket",
+   "cell": 20,
+   "n": 20
+  },
+  {
+   "id": "patch",
+   "kind": "pocket",
+   "name": "Patch pocket",
+   "cell": 21,
+   "n": 24
+  },
+  {
+   "id": "workpocket",
+   "kind": "pocket",
+   "name": "Work pocket",
+   "cell": 22,
+   "n": 20
+  },
+  {
+   "id": "pouch",
+   "kind": "pocket",
+   "name": "Pouch",
+   "cell": 23,
+   "n": 30
+  },
+  {
+   "id": "fit",
+   "kind": "print",
+   "name": "FIT print",
+   "cell": 24,
+   "n": 19,
+   "slot": "detail"
+  },
+  {
+   "id": "cable",
+   "kind": "pattern",
+   "name": "Cable knit",
+   "cell": 25,
+   "n": 70,
+   "slot": "detail"
+  },
+  {
+   "id": "rib",
+   "kind": "hem",
+   "name": "Ribbed hem",
+   "cell": 26,
+   "n": 37,
+   "slot": "detail"
+  },
+  {
+   "id": "tankcut",
+   "kind": "shape",
+   "name": "Tank cut",
+   "cell": 27,
+   "n": 71
+  },
+  {
+   "id": "pinafore",
+   "kind": "layer",
+   "name": "Pinafore",
+   "cell": 28,
+   "n": 181
+  },
+  {
+   "id": "shirttie",
+   "kind": "layer",
+   "name": "Shirt & tie",
+   "cell": 29,
+   "n": 202
+  }
+ ],
+ "neckwear": [
+  {
+   "name": "Braces",
+   "cell": 30
+  }
+ ],
+ "presets": {
+  "Pocket": {
+   "collar": "polo",
+   "pocket": "chest"
+  },
+  "Scoop": {
+   "collar": "scoop"
+  },
+  "Tee": {
+   "collar": "crew"
+  },
+  "Plain": {},
+  "Shirt": {
+   "buttons": "plainplacket",
+   "collar": "polo"
+  },
+  "Mockneck": {
+   "collar": "turtle"
+  },
+  "Pullover": {
+   "collar": "turtle",
+   "detail": "rib"
+  },
+  "Knit": {
+   "collar": "knitv",
+   "detail": "cable"
+  },
+  "Hoodie": {
+   "collar": "hood",
+   "pocket": "pouch"
+  },
+  "Athletic": {
+   "collar": "scoop",
+   "shape": "tankcut",
+   "detail": "fit"
+  },
+  "Camisole": {
+   "shape": "tankcut"
+  },
+  "Short sleeve": {
+   "collar": "open",
+   "buttons": "placket",
+   "pocket": "patch"
+  },
+  "Suit tee": {
+   "collar": "knitv"
+  },
+  "Undershirt": {
+   "collar": "turtle"
+  },
+  "Braces shirt": {
+   "collar": "open",
+   "buttons": "placket"
+  },
+  "Casual shirt": {
+   "collar": "open",
+   "buttons": "placket"
+  },
+  "Shed shirt": {
+   "collar": "turtle",
+   "pocket": "workpocket"
+  },
+  "Pinafore & tee": {
+   "layer": "pinafore"
+  },
+  "Darrick shirt": {
+   "layer": "shirttie"
+  }
+ },
+ "aliases": {
+  "thinrib": "rib",
+  "wide": "knitv",
+  "work": "turtle",
+  "spread": "open",
+  "mock": "turtle",
+  "strappy": null,
+  "vestcut": null,
+  "small": null,
+  "shirt": "polo",
+  "tank": "scoop",
+  "round": "turtle"
+ }
+}

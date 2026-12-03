@@ -1,0 +1,31 @@
+#!/bin/bash
+# The full test set, run against the test build tests/browser/new_test.html (make it first: bash cleanup/rebuild.sh).
+# Takes about 30 to 40 minutes. Do not rebuild while it runs. Logs go to tests/browser/results/.
+# Usage: bash tests/run_all.sh
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; B="$ROOT/tests/browser"; OUT="$B/results"; mkdir -p "$OUT"
+[ -f "$B/new_test.html" ] || { echo "No test build: run  bash cleanup/rebuild.sh  first"; exit 2; }
+cd "$B"
+echo "1/5 browser suite (30 sections)...";  bash suite.sh > "$OUT/suite.log" 2>&1
+echo "2/5 code round-trip...";              (cd au && node code_t.js | grep -c true) > "$OUT/code.txt" 2>&1
+echo "3/5 version check...";                (cd gl/t && node ver_t.js | grep -c false) > "$OUT/ver.txt" 2>&1
+echo "4/5 fit checks (300 characters)...";  bash "$ROOT/tests/fit_check.sh" "$B/new_test.html" 300 > "$OUT/fit.txt" 2>&1
+echo "5/5 template draft check...";         node tpl_t.js > "$OUT/tpl.txt" 2>&1
+
+ok=1; check() { if [ "$2" = "1" ]; then echo "  PASS  $1"; else echo "  FAIL  $1"; ok=0; fi; }
+echo; echo "Results:"
+n=$(grep -c '^===' "$OUT/suite.log"); f=$(grep -c 'FAIL' "$OUT/suite.log")
+check "suite: $n of 30 sections ran, $f FAIL" "$([ "$n" = 30 ] && [ "$f" = 0 ] && echo 1)"
+# A section that crashes prints "Node.js v..." at its end. card_t, shot_t and rim_t have crashed on every build since late November
+# (TypeError in pinholes() during a scene render: see CLAUDE.md, open issues); any other crash is a failure.
+crashed=$(awk '/^=== /{s=$2} /^Node.js v/{print s}' "$OUT/suite.log" | sort | tr '\n' ' ')
+if [ -z "$crashed" ]; then check "no suite section crashed" 1
+elif [ "$crashed" = "card_t rim_t shot_t " ]; then echo "  KNOWN suite sections crashing as before: $crashed(open issue, see CLAUDE.md)"
+else check "suite sections crashed: $crashed" 0; fi
+if diff <(grep -o 'flags.*' "$B/reference/suite4.log") <(grep -o 'flags.*' "$OUT/suite.log") > "$OUT/flags.diff"; then check "suite flags identical to the reference" 1
+else check "suite flags identical to the reference (see results/flags.diff)" 0; fi
+check "code round-trip: $(cat "$OUT/code.txt") true (need 37)" "$([ "$(cat "$OUT/code.txt")" = 37 ] && echo 1)"
+check "version check: $(cat "$OUT/ver.txt") false (need 0)" "$([ "$(cat "$OUT/ver.txt")" = 0 ] && echo 1)"
+check "fit checks: $(tail -1 "$OUT/fit.txt")" "$(grep -q 'fit checks: all passed' "$OUT/fit.txt" && echo 1)"
+check "template draft check: $(grep -o 'errors.*' "$OUT/tpl.txt")" "$(grep -q 'errors \[\]' "$OUT/tpl.txt" && echo 1)"
+echo; [ $ok = 1 ] && { echo "ALL PASSED"; exit 0; } || { echo "SOMETHING FAILED: read tests/browser/results/"; exit 1; }

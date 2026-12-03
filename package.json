@@ -1,0 +1,12 @@
+{
+  "name": "synth-squad-super-software",
+  "private": true,
+  "description": "Synth Squad Super Software: test and render scripts (the tool itself is one HTML file built by release.py)",
+  "scripts": {
+    "test": "bash tests/run_all.sh",
+    "build": "bash cleanup/rebuild.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

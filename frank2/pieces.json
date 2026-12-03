@@ -1,0 +1,179 @@
+{
+ "hair_slick": {
+  "cat": "hair",
+  "n": "Slicked back",
+  "file": "frank2/hair_slick.png",
+  "x": 31,
+  "y": 12,
+  "w": 22,
+  "h": 24
+ },
+ "suit_jacket": {
+  "cat": "jacket",
+  "n": "Frank suit",
+  "file": "frank2/suit_jacket.png",
+  "x": 25,
+  "y": 41,
+  "w": 33,
+  "h": 38
+ },
+ "suit_tee": {
+  "cat": "top",
+  "n": "Suit tee",
+  "file": "frank2/suit_tee.png",
+  "x": 25,
+  "y": 41,
+  "w": 33,
+  "h": 38
+ },
+ "waistcoat": {
+  "cat": "jacket",
+  "n": "Shed waistcoat",
+  "file": "frank2/waistcoat.png",
+  "x": 26,
+  "y": 42,
+  "w": 30,
+  "h": 38
+ },
+ "undershirt": {
+  "cat": "top",
+  "n": "Undershirt",
+  "file": "frank2/undershirt.png",
+  "x": 26,
+  "y": 41,
+  "w": 30,
+  "h": 39
+ },
+ "braces": {
+  "cat": "top",
+  "n": "Braces shirt",
+  "file": "frank2/braces.png",
+  "x": 25,
+  "y": 41,
+  "w": 32,
+  "h": 33
+ },
+ "casual": {
+  "cat": "top",
+  "n": "Casual shirt",
+  "file": "frank2/casual.png",
+  "x": 25,
+  "y": 41,
+  "w": 32,
+  "h": 33
+ },
+ "hips_suit": {
+  "cat": "hips",
+  "n": "Frank suit",
+  "file": "frank2/hips_suit.png",
+  "x": 28,
+  "y": 73,
+  "w": 26,
+  "h": 13
+ },
+ "hips_chinos": {
+  "cat": "hips",
+  "n": "Chinos",
+  "file": "frank2/hips_chinos.png",
+  "x": 28,
+  "y": 73,
+  "w": 26,
+  "h": 13
+ },
+ "thighs_suit": {
+  "cat": "thighs",
+  "n": "Frank suit",
+  "file": "frank2/thighs_suit.png",
+  "x": 29,
+  "y": 81,
+  "w": 22,
+  "h": 17
+ },
+ "calves_suit": {
+  "cat": "calves",
+  "n": "Frank suit",
+  "file": "frank2/calves_suit.png",
+  "x": 29,
+  "y": 97,
+  "w": 22,
+  "h": 15
+ },
+ "thighs_shed": {
+  "cat": "thighs",
+  "n": "Chinos",
+  "file": "frank2/thighs_shed.png",
+  "x": 29,
+  "y": 81,
+  "w": 22,
+  "h": 17
+ },
+ "calves_shed": {
+  "cat": "calves",
+  "n": "Chinos",
+  "file": "frank2/calves_shed.png",
+  "x": 29,
+  "y": 97,
+  "w": 22,
+  "h": 15
+ },
+ "us_suit": {
+  "cat": "usleeve",
+  "n": "Frank suit",
+  "file": "frank2/us_suit.png",
+  "x": 22,
+  "y": 43,
+  "w": 9,
+  "h": 18,
+  "side": "L"
+ },
+ "ls_suit": {
+  "cat": "lsleeve",
+  "n": "Frank suit",
+  "file": "frank2/ls_suit.png",
+  "x": 22,
+  "y": 61,
+  "w": 8,
+  "h": 15,
+  "side": "L"
+ },
+ "us_shed": {
+  "cat": "usleeve",
+  "n": "Shed tee",
+  "file": "frank2/us_shed.png",
+  "x": 22,
+  "y": 43,
+  "w": 9,
+  "h": 10,
+  "side": "L"
+ },
+ "us_shirt": {
+  "cat": "usleeve",
+  "n": "Frank shirt",
+  "file": "frank2/us_shirt.png",
+  "x": 22,
+  "y": 43,
+  "w": 9,
+  "h": 18,
+  "side": "L"
+ },
+ "ls_cuff": {
+  "cat": "lsleeve",
+  "n": "Frank cuff",
+  "file": "frank2/ls_cuff.png",
+  "x": 22,
+  "y": 61,
+  "w": 8,
+  "h": 15,
+  "side": "L"
+ },
+ "ls_rolled": {
+  "cat": "lsleeve",
+  "n": "Frank rolled",
+  "file": "frank2/ls_rolled.png",
+  "x": 22,
+  "y": 61,
+  "w": 10,
+  "h": 6,
+  "side": "L"
+ }
+}

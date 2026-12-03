@@ -1,0 +1,21 @@
+const SP = require('path').resolve(__dirname, '.');
+// spotlight: added from the Lights list, lights the floor where it's aimed and casts a shadow; switched off it's dark again
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ const errs = []; p.on('pageerror', e => errs.push(e.message + ' ' + (e.stack||'').split('\n')[1]));
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1500);
+ await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(800);
+ await p.evaluate(async () => { await bldNewEmptySet(); await propLib(); const B = bld(), fk = setUsePaint(paintKeyDefault('floor')); for (let x = -8; x < 8; x++) for (let z = -8; z < 8; z++) B.floors[x + ',' + z] = fk;
+   SC.scene.set.lights = setLightsRaw().filter(l => l.type === 'AmbientLight').map(l => ({ ...l, intensity: 0.15 })); anCommit(); await buildSync(true);
+   const chair = (await propLib()).props.find(d => /chair/.test(d.name)); await setPlaceProp(chair, null, [0, setFloorY(), 0]); SET.propSel = null;
+   const c = setEcam(); Object.assign(c, { pos: [0, 9, 9], yaw: 0, pitch: -0.75 }); SET.objTab = 'set'; anRenderSide(); SC.forceDraw = true; anDrawStage(); });
+ await p.waitForTimeout(800);
+ const bright = async () => { await p.waitForTimeout(900); return p.evaluate(() => { SC.forceDraw = true; anDrawStage(); const cv = $('awStage'), g = cv.getContext('2d'), d = g.getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 60 && d[i] > d[i + 2] + 25) n++; return Math.round(n / (d.length / 4) * 1000); }); };
+ const dark = await bright();
+ const n0 = await p.evaluate(() => setLightsRaw().length); await p.click('#awSide button:has-text("＋ Spotlight")'); await p.waitForTimeout(800);
+ const added = await p.evaluate(() => { const L = setLightsRaw(), l = L[L.length - 1]; return [L.length, l.type, !!l.castShadow]; });
+ const lit = await bright(); await p.screenshot({ path: 'spot_on.png' });
+ await p.evaluate(async () => { const L = setLightsEdit(); L[L.length - 1].intensity = 0; anCommit(); await setLightsChanged?.(); SC.forceDraw = true; anDrawStage(); }).catch(async () => { await p.evaluate(() => { const L = setLightsEdit(); L.pop(); anCommit(); SC.forceDraw = true; anDrawStage(); }); });
+ const off = await bright();
+ console.log(JSON.stringify({ lights: [n0, added], brightness: { before: dark, spot: lit, off }, ok: added[1] === 'SpotLight' && lit > dark + 20 && off < lit - 20 }));
+ console.log('errors', errs.slice(0, 3)); await b.close(); })();

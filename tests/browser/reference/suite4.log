@@ -1,0 +1,130 @@
+=== scenetab_t
+[ 'animate', 'anim', undefined, 'animate' ]
+[ 'animate', 'scene', undefined, 'scene' ]
+after reload [ 'animate', 'scene', 'scene' ]
+=== sui_t
+after drop [ 16, 'audience chair' ]
+=== natsel_t
+[ 'The_Roxeno_column', '[-31.75,0,-17]' ]
+=== db_t
+[ 'lib', 446, 446, '618ms', [] ]
+[ 'added from known file', 0 ]
+lights 2
+index [["Roxeno red lamp",173,2,20719]]
+reloaded set [ 'Roxeno red lamp', 173, 0, '[1,0.3,0.3]' ]
+file [ 'Roxeno red lamp', 173 ]
+=== role_t
+  '485.438px',
+  '{"zoom":6,"cam":[0,0]}',
+  '[0,4.5,7]',
+  863,
+  485
+]
+=== pack_t
+  ]
+]
+[ 'Roddy bedroom V2', 15, 'set_1gxzs8afxn38k', 1 ]
+package 22656
+scene file 24580 Scene 1.scene
+[ 'Scene 1', 'Roddy bedroom V2', 1, [ 'Frank' ], 15 ]
+=== legacy_t
+[ true, '{"synthShell":1', 13, undefined ]
+=== bld_t
+[ 28, 48, 1016 ]
+wall hit [ 0.4, 0.2, '-4,-3,x', 1 ]
+[[[1,0,-1],90]]
+=== bld2_t
+[ 9, 1, 2, 332, '3KB' ]
+later 332
+=== bld3_t
+    '5,1,n',  '6,0,n'
+  ],
+  64,
+  [ { x0: -6, z0: 0, x1: -2, z1: 1, dir: '+x', h: 7, p: [Array] } ]
+]
+[ 7764, 384 ]
+=== paint_t
+[
+  'paint',
+  'pt_1w3tvgoycn1h8',
+  '["pt_1n8trzv1ap7ckn","pt_1n8trzv1ap7ckn"]'
+]
+[ 'pt_1n8trzv1ap7ckn', 'pt_1w3tvgoycn1h8' ]
+=== surf_t
+[ 1, 3128, 3250 ]
+undo 0
+=== cam_t
+  true,
+  undefined,
+  '{"zoom":6,"cam":[0,0]}',
+  '{"id":"__edit","name":"Editor view","pos":[4.9,21,-24],"yaw":1.5708,"pitch":-0.75,"fov":40}'
+]
+after {"id":"__edit","name":"Editor view","pos":[-16.07480486342039,19.79102483187124,-12.501488610810155],"yaw":-0.22919999999999996,"pitch":-0.9299999999999999,"fov":40} [ undefined, 0 ]
+=== wheel_t
+start [ [ 4.9, 21, -24 ], 26.9, 32 ]
+1 notch in [ [ 3.62, 19.81, -24 ], 25.2, 32 ]
+60 notches out [ [ 27.71, 43.96, -24 ], 59.2, 32 ]
+=== card_t
+    at anRenderAll (file:///tmp/claude-0/sp/new_test.html:16582:360)
+    at /tmp/claude-0/sp/card_t.js:6:10 {
+  log: []
+}
+
+Node.js v22.23.4
+=== shot_t
+    at anRenderAll (file:///tmp/claude-0/sp/new_test.html:16582:360)
+    at /tmp/claude-0/sp/shot_t.js:6:23 {
+  log: []
+}
+
+Node.js v22.23.4
+=== spot_t
+{"lights":[1,[2,"SpotLight",true]],"brightness":{"before":0,"spot":35,"off":0},"ok":true}
+errors []
+=== rim_t
+    at file:///tmp/claude-0/sp/new_test.html:11664:26
+    at /tmp/claude-0/sp/rim_t.js:5:10 {
+  log: []
+}
+
+Node.js v22.23.4
+=== pages_t
+[ 'File', 'Edit', 'Build', 'View', 'Help' ]
+=== dlg_t
+]
+{"audio":[["📝 Lauren: Did you lock the lab?",0.4,"2.25",0,true],["📝 Frank: I think so. Maybe.",3,"1.85",0,true],["📝 Lauren: Frank!",5.2,"0.70",0,true]],"mouths":[16,23],"spans":3,"cuts":3,"toast":["Dialogue scene ready: Frank and Lauren, 3 lines. Press Space to watch it."]}
+[["📝 Lauren: Did you lock the lab?",true,"Did you lock the lab","Lauren"],["📝 Lauren: Frank!",true,"Frank!","Lauren"],["frank_line",false,"I think so. Maybe.","Frank"]]
+{"T":["Lab set"],"name":"Animatic 2","actors":2,"audio":0,"cams":6}
+[["take","Lauren"]]
+errs []
+=== prop2_t
+=== conf_t
+object [ 'replace', 'FAKE123', undefined, true, 1 ]
+object2 [ 'skip', true ]
+art [ [ 'Frank', 'Frank (package)' ], 'Frank 2', 'Frank (package)', false ]
+=== sheet_t
+[ 2, [ 4096, 2432 ], '1l7f0wn1f4wdp3', '15rakaf465us7' ]
+[ 2, 'u', 'u1', '0,0,0,255', '187,80,29,255' ]
+=== sun_t
+[ 'AmbientLight', 'DirectionalLight' ]
+=== colpaint_t
+has base true painted true
+=== repro4_t
+[ null, null, true ]
+=== preset_t
+[ 'home_chair_painted (iv club int)', 2 ]
+{"name":"Preset 3","p":"#22aa44","s":null,"f":{"#2f3341":"#ff00ff"}}
+[ '{"p":"#22aa44","f":{"#2f3341":"#ff00ff"}}', 'Preset 3' ]
+=== fenceui_t
+colors: {"p":"#3366ff"} items coloured: 3
+type now: chainlink pieces: chainlink_left,chainlink_mid_alt,chainlink_right
+erase hover tris: 72
+after erase: 0 fences, 0 pieces
+after undo: 1 fences, 3 pieces, drawn batches 3
+errors []
+=== tpl_t
+{"restDiff":197,"poseDiff":548,"worn":["top:drawn","hips:drawn","shoe:drawn"],"parts":"calvesR thighsR calvesL thighsL hips usleeveR top usleeveL","reloadDiff":0}
+errors [] 
+=== mod_t
+{"details":[["crew",36,5],["polo",36,9],["scoop",42,45],["turtle",146,0],["open",60,0],["hood",90,0],["knitv",48,21],["placket",28,0],["henley",9,0],["plainplacket",20,0],["chest",20,0],["patch",24,0],["workpocket",20,0],["pouch",17,0],["fit",20,0],["cable",70,0],["rib",37,0],["tankcut",0,0],["pinafore",155,7],["shirttie",202,0]],"presets":{"Pocket":{"base":3,"collar":"polo","pocket":"chest"},"Scoop":{"base":3,"collar":"scoop"},"Tee":{"base":3,"collar":"crew"},"Plain":{"base":3},"Shirt":{"base":3,"buttons":"plainplacket","collar":"polo"},"Mockneck":{"base":3,"collar":"turtle"},"Pullover":{"base":3,"collar":"turtle","detail":"rib"},"Knit":{"base":3,"collar":"knitv","detail":"cable"},"Hoodie":{"base":3,"collar":"hood","pocket":"pouch"},"Athletic":{"base":3,"collar":"scoop","shape":"tankcut","detail":"fit"},"Camisole":{"base":3,"shape":"tankcut"},"Short sleeve":{"base":3,"collar":"open","buttons":"placket","pocket":"patch"},"Suit tee":{"base":3,"collar":"knitv"},"Undershirt":{"base":3,"collar":"turtle"},"Braces shirt":{"base":3,"collar":"open","buttons":"placket"},"Casual shirt":{"base":3,"collar":"open","buttons":"placket"},"Shed shirt":{"base":3,"collar":"turtle","pocket":"workpocket"},"Pinafore & tee":{"base":3,"layer":"pinafore"},"Darrick shirt":{"base":3,"layer":"shirttie"}},"exact":{"Pocket":237,"Scoop":245,"Tee":191,"Plain":200,"Shirt":532,"Mockneck":239,"Pullover":522,"Knit":351,"Hoodie":733,"Athletic":542,"Camisole":438,"Short sleeve":817,"Suit tee":513,"Undershirt":598,"Braces shirt":631,"Casual shirt":568,"Shed shirt":1069,"Pinafore & tee":554,"Darrick shirt":750},"names":["plain","Crew neck","V-neck trim","Scoop neck","Turtle neck","Open collar","Hood with strings","Square neck","Placket","Henley","Plain placket","Chest pocket","Patch pocket","Work pocket","Pouch","FIT print","Cable knit","Ribbed hem","Tank cut","Pinafore","Shirt & tie"],"ui":"Collar,Buttons,Pocket,Print & pattern,Shape,Worn over it tiles:26","afterClick":{"top":"Plain","mod":{"for":3,"base":3,"collar":null,"buttons":null,"pocket":"chest","detail":null,"shape":null,"layer":null}}}
+errors []

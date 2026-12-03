@@ -1,0 +1,962 @@
+{
+ "r_lines": {
+  "cat": "feature",
+  "n": "Roddy lines",
+  "file": "v4/out/r_lines.png",
+  "x": 35,
+  "y": 23,
+  "w": 16,
+  "h": 7,
+  "colors": null
+ },
+ "r_jacket": {
+  "cat": "jacket",
+  "n": "Roddy suit",
+  "file": "v4/out/r_jacket.png",
+  "x": 28,
+  "y": 42,
+  "w": 27,
+  "h": 42,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "r_tee": {
+  "cat": "top",
+  "n": "Roddy tee",
+  "file": "v4/out/r_tee.png",
+  "x": 28,
+  "y": 42,
+  "w": 27,
+  "h": 38,
+  "colors": {
+   "color": "#f6757a",
+   "shadeMid": "#f26970",
+   "shadeDark": "#e96575"
+  }
+ },
+ "r_white": {
+  "cat": "top",
+  "n": "Shed tee",
+  "file": "v4/out/r_white.png",
+  "x": 28,
+  "y": 42,
+  "w": 27,
+  "h": 38,
+  "colors": {
+   "color": "#ffffff",
+   "shadeMid": "#dee1e8",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "r_usleeve": {
+  "cat": "usleeve",
+  "n": "Roddy suit",
+  "file": "v4/out/r_usleeve.png",
+  "x": 25,
+  "y": 43,
+  "w": 10,
+  "h": 18,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "side": "L"
+ },
+ "r_lsleeve": {
+  "cat": "lsleeve",
+  "n": "Roddy suit",
+  "file": "v4/out/r_lsleeve.png",
+  "x": 25,
+  "y": 58,
+  "w": 8,
+  "h": 17,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  },
+  "side": "L"
+ },
+ "r_hips": {
+  "cat": "hips",
+  "n": "Roddy suit",
+  "file": "v4/out/r_hips.png",
+  "x": 31,
+  "y": 74,
+  "w": 21,
+  "h": 13,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "r_jhips": {
+  "cat": "hips",
+  "n": "Roddy jeans",
+  "file": "v4/out/r_jhips.png",
+  "x": 31,
+  "y": 74,
+  "w": 21,
+  "h": 13,
+  "colors": {
+   "color": "#4a86b4",
+   "shadeMid": "#4177a0",
+   "shadeDark": "#335d7d"
+  }
+ },
+ "r_thighs": {
+  "cat": "thighs",
+  "n": "Roddy suit",
+  "file": "v4/out/r_thighs.png",
+  "x": 31,
+  "y": 83,
+  "w": 20,
+  "h": 19,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "r_calves": {
+  "cat": "calves",
+  "n": "Roddy suit",
+  "file": "v4/out/r_calves.png",
+  "x": 31,
+  "y": 96,
+  "w": 20,
+  "h": 17,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "r_jthighs": {
+  "cat": "thighs",
+  "n": "Roddy jeans",
+  "file": "v4/out/r_jthighs.png",
+  "x": 31,
+  "y": 83,
+  "w": 20,
+  "h": 20,
+  "colors": {
+   "color": "#4a86b4",
+   "shadeMid": "#4177a0",
+   "shadeDark": "#335d7d"
+  }
+ },
+ "r_jcalves": {
+  "cat": "calves",
+  "n": "Roddy jeans",
+  "file": "v4/out/r_jcalves.png",
+  "x": 31,
+  "y": 96,
+  "w": 20,
+  "h": 18,
+  "colors": {
+   "color": "#4a86b4",
+   "shadeMid": "#4177a0",
+   "shadeDark": "#335d7d"
+  }
+ },
+ "c_jacket": {
+  "cat": "jacket",
+  "n": "Charles suit",
+  "file": "v4/out/c_jacket.png",
+  "x": 26,
+  "y": 41,
+  "w": 28,
+  "h": 47,
+  "colors": {
+   "color": "#faf9f4",
+   "shadeMid": "#c0cbdc",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "c_tee": {
+  "cat": "top",
+  "n": "Charles tee",
+  "file": "v4/out/c_tee.png",
+  "x": 26,
+  "y": 43,
+  "w": 27,
+  "h": 38,
+  "colors": {
+   "color": "#f6757a",
+   "shadeMid": "#f26970",
+   "shadeDark": "#e96575"
+  }
+ },
+ "c_white": {
+  "cat": "top",
+  "n": "Charles shirt",
+  "file": "v4/out/c_white.png",
+  "x": 26,
+  "y": 42,
+  "w": 28,
+  "h": 38,
+  "colors": {
+   "color": "#ffffff",
+   "shadeMid": "#dee1e8",
+   "shadeDark": "#9aa8bc"
+  }
+ },
+ "c_usleeve": {
+  "cat": "usleeve",
+  "n": "Charles shirt",
+  "file": "v4/out/c_usleeve.png",
+  "x": 20,
+  "y": 43,
+  "w": 10,
+  "h": 18,
+  "colors": null,
+  "side": "L"
+ },
+ "s_head": {
+  "cat": "head",
+  "n": "Sophia",
+  "file": "v4/out/s_head.png",
+  "x": 31,
+  "y": 14,
+  "w": 21,
+  "h": 27,
+  "colors": null
+ },
+ "s_nose": {
+  "cat": "nose",
+  "n": "Sophia",
+  "file": "v4/out/s_nose.png",
+  "x": 41,
+  "y": 27,
+  "w": 5,
+  "h": 5,
+  "colors": null
+ },
+ "s_hair": {
+  "cat": "hair",
+  "n": "Sophia long",
+  "file": "v4/out/s_hair.png",
+  "x": 27,
+  "y": 10,
+  "w": 28,
+  "h": 37,
+  "colors": {
+   "color": "#272d31",
+   "shadeMid": "#23282c",
+   "shadeDark": "#1a1f22"
+  }
+ },
+ "s_hairback": {
+  "cat": "hairback",
+  "n": "Sophia long",
+  "file": "v4/out/s_hairback.png",
+  "x": 31,
+  "y": 25,
+  "w": 24,
+  "h": 23,
+  "colors": null
+ },
+ "s_brow0": {
+  "cat": "brows",
+  "n": "Sophia angry",
+  "file": "v4/out/s_brow0.png",
+  "x": 38,
+  "y": 22,
+  "w": 11,
+  "h": 2,
+  "colors": null,
+  "col": 0
+ },
+ "s_brow1": {
+  "cat": "brows",
+  "n": "Sophia worried",
+  "file": "v4/out/s_brow1.png",
+  "x": 38,
+  "y": 21,
+  "w": 11,
+  "h": 2,
+  "colors": null,
+  "col": 1
+ },
+ "s_brow2": {
+  "cat": "brows",
+  "n": "Sophia neutral",
+  "file": "v4/out/s_brow2.png",
+  "x": 37,
+  "y": 22,
+  "w": 12,
+  "h": 1,
+  "colors": null,
+  "col": 2
+ },
+ "s_brow3": {
+  "cat": "brows",
+  "n": "Sophia skeptical",
+  "file": "v4/out/s_brow3.png",
+  "x": 37,
+  "y": 22,
+  "w": 13,
+  "h": 2,
+  "colors": null,
+  "col": 3
+ },
+ "s_dress": {
+  "cat": "top",
+  "n": "Busty sweetheart",
+  "file": "v4/out/s_dress.png",
+  "x": 31,
+  "y": 46,
+  "w": 24,
+  "h": 34,
+  "colors": {
+   "color": "#8b4fb5",
+   "shadeMid": "#6f3b97",
+   "shadeDark": "#4f2a70"
+  }
+ },
+ "s_torso": {
+  "cat": "torso",
+  "n": "Female torso",
+  "file": "v4/out/s_torso.png",
+  "x": 31,
+  "y": 41,
+  "w": 23,
+  "h": 35,
+  "colors": null
+ },
+ "s_skirt": {
+  "cat": "skirt",
+  "n": "Sophia dress",
+  "file": "v4/out/s_skirt.png",
+  "x": 31,
+  "y": 70,
+  "w": 23,
+  "h": 31,
+  "colors": {
+   "color": "#8b4fb5",
+   "shadeMid": "#6f3b97",
+   "shadeDark": "#4f2a70"
+  }
+ },
+ "s_shoe": {
+  "cat": "shoe",
+  "n": "Sophia heels",
+  "file": "v4/out/s_shoe.png",
+  "x": 34,
+  "y": 108,
+  "w": 15,
+  "h": 10,
+  "colors": {
+   "color": "#2a2a2a",
+   "shadeMid": "#1d1d1d",
+   "shadeDark": "#101010"
+  }
+ },
+ "s_mouth_sneutral_0": {
+  "cat": "mouth_sneutral",
+  "n": "Neutral",
+  "file": "v4/out/s_mouth_sneutral_0.png",
+  "x": 40,
+  "y": 34,
+  "w": 5,
+  "h": 3,
+  "colors": null,
+  "row": 0
+ },
+ "s_mouth_sneutral_1": {
+  "cat": "mouth_sneutral",
+  "n": "Ah",
+  "file": "v4/out/s_mouth_sneutral_1.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "colors": null,
+  "row": 1
+ },
+ "s_mouth_sneutral_2": {
+  "cat": "mouth_sneutral",
+  "n": "S",
+  "file": "v4/out/s_mouth_sneutral_2.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 4,
+  "colors": null,
+  "row": 2
+ },
+ "s_mouth_sneutral_3": {
+  "cat": "mouth_sneutral",
+  "n": "Ee",
+  "file": "v4/out/s_mouth_sneutral_3.png",
+  "x": 37,
+  "y": 33,
+  "w": 10,
+  "h": 5,
+  "colors": null,
+  "row": 3
+ },
+ "s_mouth_sneutral_4": {
+  "cat": "mouth_sneutral",
+  "n": "F",
+  "file": "v4/out/s_mouth_sneutral_4.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 3,
+  "colors": null,
+  "row": 4
+ },
+ "s_mouth_sneutral_5": {
+  "cat": "mouth_sneutral",
+  "n": "L",
+  "file": "v4/out/s_mouth_sneutral_5.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 5,
+  "colors": null,
+  "row": 5
+ },
+ "s_mouth_sneutral_6": {
+  "cat": "mouth_sneutral",
+  "n": "M",
+  "file": "v4/out/s_mouth_sneutral_6.png",
+  "x": 39,
+  "y": 34,
+  "w": 6,
+  "h": 3,
+  "colors": null,
+  "row": 6
+ },
+ "s_mouth_sneutral_7": {
+  "cat": "mouth_sneutral",
+  "n": "Oh",
+  "file": "v4/out/s_mouth_sneutral_7.png",
+  "x": 41,
+  "y": 33,
+  "w": 3,
+  "h": 7,
+  "colors": null,
+  "row": 7
+ },
+ "s_mouth_sneutral_8": {
+  "cat": "mouth_sneutral",
+  "n": "R",
+  "file": "v4/out/s_mouth_sneutral_8.png",
+  "x": 41,
+  "y": 33,
+  "w": 3,
+  "h": 5,
+  "colors": null,
+  "row": 8
+ },
+ "s_mouth_sneutral_9": {
+  "cat": "mouth_sneutral",
+  "n": "S",
+  "file": "v4/out/s_mouth_sneutral_9.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 4,
+  "colors": null,
+  "row": 9
+ },
+ "s_mouth_sneutral_10": {
+  "cat": "mouth_sneutral",
+  "n": "Uh",
+  "file": "v4/out/s_mouth_sneutral_10.png",
+  "x": 39,
+  "y": 33,
+  "w": 6,
+  "h": 6,
+  "colors": null,
+  "row": 10
+ },
+ "s_mouth_sneutral_11": {
+  "cat": "mouth_sneutral",
+  "n": "W-Oo",
+  "file": "v4/out/s_mouth_sneutral_11.png",
+  "x": 42,
+  "y": 33,
+  "w": 1,
+  "h": 4,
+  "colors": null,
+  "row": 11
+ },
+ "s_mouth_shappy_0": {
+  "cat": "mouth_shappy",
+  "n": "Neutral",
+  "file": "v4/out/s_mouth_shappy_0.png",
+  "x": 38,
+  "y": 34,
+  "w": 8,
+  "h": 3,
+  "colors": null,
+  "row": 0
+ },
+ "s_mouth_shappy_1": {
+  "cat": "mouth_shappy",
+  "n": "Ah",
+  "file": "v4/out/s_mouth_shappy_1.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "colors": null,
+  "row": 1
+ },
+ "s_mouth_shappy_2": {
+  "cat": "mouth_shappy",
+  "n": "S",
+  "file": "v4/out/s_mouth_shappy_2.png",
+  "x": 37,
+  "y": 33,
+  "w": 9,
+  "h": 4,
+  "colors": null,
+  "row": 2
+ },
+ "s_mouth_shappy_3": {
+  "cat": "mouth_shappy",
+  "n": "Ee",
+  "file": "v4/out/s_mouth_shappy_3.png",
+  "x": 36,
+  "y": 33,
+  "w": 11,
+  "h": 5,
+  "colors": null,
+  "row": 3
+ },
+ "s_mouth_shappy_4": {
+  "cat": "mouth_shappy",
+  "n": "F",
+  "file": "v4/out/s_mouth_shappy_4.png",
+  "x": 37,
+  "y": 33,
+  "w": 9,
+  "h": 3,
+  "colors": null,
+  "row": 4
+ },
+ "s_mouth_shappy_5": {
+  "cat": "mouth_shappy",
+  "n": "L",
+  "file": "v4/out/s_mouth_shappy_5.png",
+  "x": 37,
+  "y": 33,
+  "w": 9,
+  "h": 5,
+  "colors": null,
+  "row": 5
+ },
+ "s_mouth_shappy_6": {
+  "cat": "mouth_shappy",
+  "n": "M",
+  "file": "v4/out/s_mouth_shappy_6.png",
+  "x": 38,
+  "y": 34,
+  "w": 7,
+  "h": 3,
+  "colors": null,
+  "row": 6
+ },
+ "s_mouth_shappy_7": {
+  "cat": "mouth_shappy",
+  "n": "Oh",
+  "file": "v4/out/s_mouth_shappy_7.png",
+  "x": 40,
+  "y": 33,
+  "w": 4,
+  "h": 7,
+  "colors": null,
+  "row": 7
+ },
+ "s_mouth_shappy_8": {
+  "cat": "mouth_shappy",
+  "n": "R",
+  "file": "v4/out/s_mouth_shappy_8.png",
+  "x": 40,
+  "y": 33,
+  "w": 3,
+  "h": 5,
+  "colors": null,
+  "row": 8
+ },
+ "s_mouth_shappy_9": {
+  "cat": "mouth_shappy",
+  "n": "S",
+  "file": "v4/out/s_mouth_shappy_9.png",
+  "x": 37,
+  "y": 33,
+  "w": 9,
+  "h": 4,
+  "colors": null,
+  "row": 9
+ },
+ "s_mouth_shappy_10": {
+  "cat": "mouth_shappy",
+  "n": "Uh",
+  "file": "v4/out/s_mouth_shappy_10.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "colors": null,
+  "row": 10
+ },
+ "s_mouth_shappy_11": {
+  "cat": "mouth_shappy",
+  "n": "W-Oo",
+  "file": "v4/out/s_mouth_shappy_11.png",
+  "x": 42,
+  "y": 33,
+  "w": 1,
+  "h": 4,
+  "colors": null,
+  "row": 11
+ },
+ "s_mouth_ssad_0": {
+  "cat": "mouth_ssad",
+  "n": "Neutral",
+  "file": "v4/out/s_mouth_ssad_0.png",
+  "x": 38,
+  "y": 34,
+  "w": 7,
+  "h": 3,
+  "colors": null,
+  "row": 0
+ },
+ "s_mouth_ssad_1": {
+  "cat": "mouth_ssad",
+  "n": "Ah",
+  "file": "v4/out/s_mouth_ssad_1.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "colors": null,
+  "row": 1
+ },
+ "s_mouth_ssad_2": {
+  "cat": "mouth_ssad",
+  "n": "S",
+  "file": "v4/out/s_mouth_ssad_2.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 4,
+  "colors": null,
+  "row": 2
+ },
+ "s_mouth_ssad_3": {
+  "cat": "mouth_ssad",
+  "n": "Ee",
+  "file": "v4/out/s_mouth_ssad_3.png",
+  "x": 36,
+  "y": 33,
+  "w": 12,
+  "h": 5,
+  "colors": null,
+  "row": 3
+ },
+ "s_mouth_ssad_4": {
+  "cat": "mouth_ssad",
+  "n": "F",
+  "file": "v4/out/s_mouth_ssad_4.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 3,
+  "colors": null,
+  "row": 4
+ },
+ "s_mouth_ssad_5": {
+  "cat": "mouth_ssad",
+  "n": "L",
+  "file": "v4/out/s_mouth_ssad_5.png",
+  "x": 37,
+  "y": 33,
+  "w": 9,
+  "h": 5,
+  "colors": null,
+  "row": 5
+ },
+ "s_mouth_ssad_6": {
+  "cat": "mouth_ssad",
+  "n": "M",
+  "file": "v4/out/s_mouth_ssad_6.png",
+  "x": 38,
+  "y": 34,
+  "w": 7,
+  "h": 3,
+  "colors": null,
+  "row": 6
+ },
+ "s_mouth_ssad_7": {
+  "cat": "mouth_ssad",
+  "n": "Oh",
+  "file": "v4/out/s_mouth_ssad_7.png",
+  "x": 40,
+  "y": 33,
+  "w": 5,
+  "h": 7,
+  "colors": null,
+  "row": 7
+ },
+ "s_mouth_ssad_8": {
+  "cat": "mouth_ssad",
+  "n": "R",
+  "file": "v4/out/s_mouth_ssad_8.png",
+  "x": 40,
+  "y": 33,
+  "w": 4,
+  "h": 5,
+  "colors": null,
+  "row": 8
+ },
+ "s_mouth_ssad_9": {
+  "cat": "mouth_ssad",
+  "n": "S",
+  "file": "v4/out/s_mouth_ssad_9.png",
+  "x": 38,
+  "y": 33,
+  "w": 7,
+  "h": 4,
+  "colors": null,
+  "row": 9
+ },
+ "s_mouth_ssad_10": {
+  "cat": "mouth_ssad",
+  "n": "Uh",
+  "file": "v4/out/s_mouth_ssad_10.png",
+  "x": 38,
+  "y": 33,
+  "w": 8,
+  "h": 6,
+  "colors": null,
+  "row": 10
+ },
+ "s_mouth_ssad_11": {
+  "cat": "mouth_ssad",
+  "n": "W-Oo",
+  "file": "v4/out/s_mouth_ssad_11.png",
+  "x": 43,
+  "y": 33,
+  "w": 1,
+  "h": 4,
+  "colors": null,
+  "row": 11
+ },
+ "s_one_0": {
+  "cat": "mouthOneS",
+  "n": "Ponder",
+  "file": "v4/out/s_one_0.png",
+  "x": 41,
+  "y": 34,
+  "w": 3,
+  "h": 3,
+  "colors": null,
+  "row": 0
+ },
+ "s_one_1": {
+  "cat": "mouthOneS",
+  "n": "Weird smile",
+  "file": "v4/out/s_one_1.png",
+  "x": 37,
+  "y": 32,
+  "w": 7,
+  "h": 5,
+  "colors": null,
+  "row": 1
+ },
+ "s_one_2": {
+  "cat": "mouthOneS",
+  "n": "Erhhmini",
+  "file": "v4/out/s_one_2.png",
+  "x": 39,
+  "y": 33,
+  "w": 6,
+  "h": 4,
+  "colors": null,
+  "row": 2
+ },
+ "s_one_3": {
+  "cat": "mouthOneS",
+  "n": "W-Oo2",
+  "file": "v4/out/s_one_3.png",
+  "x": 42,
+  "y": 34,
+  "w": 3,
+  "h": 3,
+  "colors": null,
+  "row": 3
+ },
+ "s_one_4": {
+  "cat": "mouthOneS",
+  "n": "Disgusting",
+  "file": "v4/out/s_one_4.png",
+  "x": 38,
+  "y": 33,
+  "w": 9,
+  "h": 5,
+  "colors": null,
+  "row": 4
+ },
+ "s_one_5": {
+  "cat": "mouthOneS",
+  "n": "Sadyell",
+  "file": "v4/out/s_one_5.png",
+  "x": 39,
+  "y": 32,
+  "w": 7,
+  "h": 7,
+  "colors": null,
+  "row": 5
+ },
+ "s_one_6": {
+  "cat": "mouthOneS",
+  "n": "Happyshock",
+  "file": "v4/out/s_one_6.png",
+  "x": 39,
+  "y": 32,
+  "w": 7,
+  "h": 7,
+  "colors": null,
+  "row": 6
+ },
+ "s_one_7": {
+  "cat": "mouthOneS",
+  "n": "Exstatic Shock",
+  "file": "v4/out/s_one_7.png",
+  "x": 38,
+  "y": 32,
+  "w": 8,
+  "h": 8,
+  "colors": null,
+  "row": 7
+ },
+ "s_one_8": {
+  "cat": "mouthOneS",
+  "n": "Erhh",
+  "file": "v4/out/s_one_8.png",
+  "x": 38,
+  "y": 33,
+  "w": 9,
+  "h": 6,
+  "colors": null,
+  "row": 8
+ },
+ "s_one_9": {
+  "cat": "mouthOneS",
+  "n": "Disgust",
+  "file": "v4/out/s_one_9.png",
+  "x": 39,
+  "y": 33,
+  "w": 5,
+  "h": 3,
+  "colors": null,
+  "row": 9
+ },
+ "s_one_10": {
+  "cat": "mouthOneS",
+  "n": "Gormless",
+  "file": "v4/out/s_one_10.png",
+  "x": 39,
+  "y": 32,
+  "w": 5,
+  "h": 7,
+  "colors": null,
+  "row": 10
+ },
+ "s_one_11": {
+  "cat": "mouthOneS",
+  "n": "Painyell",
+  "file": "v4/out/s_one_11.png",
+  "x": 38,
+  "y": 32,
+  "w": 8,
+  "h": 8,
+  "colors": null,
+  "row": 11
+ },
+ "s_one_12": {
+  "cat": "mouthOneS",
+  "n": "Pikashock",
+  "file": "v4/out/s_one_12.png",
+  "x": 41,
+  "y": 33,
+  "w": 3,
+  "h": 5,
+  "colors": null,
+  "row": 12
+ },
+ "s_one_13": {
+  "cat": "mouthOneS",
+  "n": "Scream",
+  "file": "v4/out/s_one_13.png",
+  "x": 40,
+  "y": 33,
+  "w": 5,
+  "h": 7,
+  "colors": null,
+  "row": 13
+ },
+ "s_one_14": {
+  "cat": "mouthOneS",
+  "n": "Gawpmini",
+  "file": "v4/out/s_one_14.png",
+  "x": 41,
+  "y": 34,
+  "w": 3,
+  "h": 4,
+  "colors": null,
+  "row": 14
+ },
+ "s_neck_Crew": {
+  "cat": "top",
+  "n": "Busty crew",
+  "file": "v4/out/s_neck_crew.png",
+  "x": 31,
+  "y": 41,
+  "w": 24,
+  "h": 39,
+  "colors": null
+ },
+ "s_neck_Scoop": {
+  "cat": "top",
+  "n": "Busty scoop",
+  "file": "v4/out/s_neck_scoop.png",
+  "x": 31,
+  "y": 41,
+  "w": 24,
+  "h": 39,
+  "colors": null
+ },
+ "s_neck_V-neck": {
+  "cat": "top",
+  "n": "Busty v-neck",
+  "file": "v4/out/s_neck_vneck.png",
+  "x": 31,
+  "y": 41,
+  "w": 24,
+  "h": 39,
+  "colors": null
+ },
+ "s_neck_Square": {
+  "cat": "top",
+  "n": "Busty square",
+  "file": "v4/out/s_neck_square.png",
+  "x": 31,
+  "y": 41,
+  "w": 24,
+  "h": 39,
+  "colors": null
+ }
+}

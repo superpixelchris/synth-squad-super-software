@@ -1,0 +1,293 @@
+{
+ "hair": {
+  "slot": "hair",
+  "u": [
+   1,
+   1
+  ],
+  "w": 45,
+  "h": 32,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 16,
+    "y": 4,
+    "flip": false,
+    "w": 45,
+    "h": 32
+   }
+  ]
+ },
+ "beard": {
+  "slot": "beard",
+  "u": [
+   9,
+   13
+  ],
+  "w": 8,
+  "h": 2,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 38,
+    "y": 39,
+    "flip": false,
+    "w": 8,
+    "h": 2
+   }
+  ]
+ },
+ "hat": {
+  "slot": "hat",
+  "u": [
+   7,
+   9
+  ],
+  "w": 21,
+  "h": 11,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 30,
+    "y": 11,
+    "flip": false,
+    "w": 21,
+    "h": 11
+   }
+  ]
+ },
+ "head": {
+  "slot": "head",
+  "u": [
+   4,
+   1
+  ],
+  "w": 20,
+  "h": 27,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 31,
+    "y": 13,
+    "flip": false,
+    "w": 20,
+    "h": 27
+   }
+  ]
+ },
+ "nose": {
+  "slot": "nose",
+  "u": [
+   2,
+   5
+  ],
+  "w": 4,
+  "h": 5,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 41,
+    "y": 27,
+    "flip": false,
+    "w": 4,
+    "h": 5
+   }
+  ]
+ },
+ "brows": {
+  "slot": "brows",
+  "u": [
+   2,
+   2
+  ],
+  "w": 13,
+  "h": 1,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 36,
+    "y": 21,
+    "flip": false,
+    "w": 13,
+    "h": 1
+   }
+  ]
+ },
+ "feature": {
+  "slot": "feature",
+  "u": [
+   2,
+   14
+  ],
+  "w": 14,
+  "h": 2,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 35,
+    "y": 30,
+    "flip": false,
+    "w": 14,
+    "h": 2
+   }
+  ]
+ },
+ "neckwear": {
+  "slot": "neckwear",
+  "u": [
+   7,
+   3
+  ],
+  "w": 13,
+  "h": 4,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 35,
+    "y": 42,
+    "flip": false,
+    "w": 13,
+    "h": 4
+   }
+  ]
+ },
+ "jacket": {
+  "slot": "jacket",
+  "u": [
+   4,
+   1
+  ],
+  "w": 34,
+  "h": 41,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 25,
+    "y": 41,
+    "flip": false,
+    "w": 34,
+    "h": 41
+   }
+  ]
+ },
+ "usleeve": {
+  "slot": "usleeve",
+  "u": [
+   1,
+   2
+  ],
+  "w": 10,
+  "h": 18,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 48,
+    "y": 43,
+    "flip": true,
+    "w": 10,
+    "h": 18
+   },
+   {
+    "sd": "L",
+    "x": 22,
+    "y": 43,
+    "flip": false,
+    "w": 10,
+    "h": 18
+   }
+  ]
+ },
+ "lsleeve": {
+  "slot": "lsleeve",
+  "u": [
+   2,
+   1
+  ],
+  "w": 8,
+  "h": 17,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 50,
+    "y": 58,
+    "flip": true,
+    "w": 8,
+    "h": 17
+   },
+   {
+    "sd": "L",
+    "x": 22,
+    "y": 58,
+    "flip": false,
+    "w": 8,
+    "h": 17
+   }
+  ]
+ },
+ "shoe": {
+  "slot": "shoe",
+  "u": [
+   3,
+   8
+  ],
+  "w": 17,
+  "h": 8,
+  "drawn": [
+   {
+    "sd": "R",
+    "x": 41,
+    "y": 110,
+    "flip": true,
+    "w": 17,
+    "h": 8
+   },
+   {
+    "sd": "R",
+    "x": 41,
+    "y": 110,
+    "flip": true,
+    "w": 17,
+    "h": 8
+   },
+   {
+    "sd": "L",
+    "x": 30,
+    "y": 110,
+    "flip": true,
+    "w": 17,
+    "h": 8
+   },
+   {
+    "sd": "L",
+    "x": 30,
+    "y": 110,
+    "flip": true,
+    "w": 17,
+    "h": 8
+   }
+  ]
+ },
+ "top": {
+  "slot": "top",
+  "u": [
+   5,
+   3
+  ],
+  "w": 26,
+  "h": 35,
+  "drawn": [
+   {
+    "sd": null,
+    "x": 26,
+    "y": 41,
+    "flip": false,
+    "w": 26,
+    "h": 35
+   }
+  ]
+ },
+ "_head": [
+  26,
+  13
+ ]
+}

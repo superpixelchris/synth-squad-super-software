@@ -1,0 +1,112 @@
+{
+ "usleeve_big:0": {
+  "cat": "usleeve_big",
+  "i": 0,
+  "file": "bodies/usleeve_big_0.png",
+  "e": [
+   -1,
+   0
+  ],
+  "n": "Full"
+ },
+ "usleeve_big:1": {
+  "cat": "usleeve_big",
+  "i": 1,
+  "file": "bodies/usleeve_big_1.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Fitted"
+ },
+ "usleeve_big:2": {
+  "cat": "usleeve_big",
+  "i": 2,
+  "file": "bodies/usleeve_big_2.png",
+  "e": [
+   0,
+   -1
+  ],
+  "n": "Suit"
+ },
+ "usleeve_big:3": {
+  "cat": "usleeve_big",
+  "i": 3,
+  "file": "bodies/usleeve_big_3.png",
+  "e": [
+   1,
+   0
+  ],
+  "n": "Coat"
+ },
+ "lsleeve_big:0": {
+  "cat": "lsleeve_big",
+  "i": 0,
+  "file": "bodies/lsleeve_big_0.png",
+  "e": [
+   -1,
+   0
+  ],
+  "n": "Plain"
+ },
+ "lsleeve_big:1": {
+  "cat": "lsleeve_big",
+  "i": 1,
+  "file": "bodies/lsleeve_big_1.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Cuffed"
+ },
+ "lsleeve_big:2": {
+  "cat": "lsleeve_big",
+  "i": 2,
+  "file": "bodies/lsleeve_big_2.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Ribbed"
+ },
+ "lsleeve_big:3": {
+  "cat": "lsleeve_big",
+  "i": 3,
+  "file": "bodies/lsleeve_big_3.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Striped"
+ },
+ "lsleeve_big:4": {
+  "cat": "lsleeve_big",
+  "i": 4,
+  "file": "bodies/lsleeve_big_4.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Baggy"
+ },
+ "lsleeve_big:5": {
+  "cat": "lsleeve_big",
+  "i": 5,
+  "file": "bodies/lsleeve_big_5.png",
+  "e": [
+   -2,
+   8
+  ],
+  "n": "Rolled"
+ },
+ "lsleeve_big:6": {
+  "cat": "lsleeve_big",
+  "i": 6,
+  "file": "bodies/lsleeve_big_6.png",
+  "e": [
+   -1,
+   0
+  ],
+  "n": "Coat"
+ }
+}

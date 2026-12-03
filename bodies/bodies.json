@@ -1,0 +1,920 @@
+{
+ "top_thin:0": {
+  "cat": "top_thin",
+  "i": 0,
+  "file": "bodies/top_thin_0.png",
+  "e": [
+   -13,
+   -1
+  ],
+  "n": "Pocket",
+  "size": [
+   23,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_big:0": {
+  "cat": "top_big",
+  "i": 0,
+  "file": "bodies/top_big_0.png",
+  "e": [
+   -16,
+   -1
+  ],
+  "n": "Pocket",
+  "size": [
+   31,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_preg:0": {
+  "cat": "top_preg",
+  "i": 0,
+  "file": "bodies/top_preg_0.png",
+  "e": [
+   -16,
+   -1
+  ],
+  "n": "Pocket",
+  "size": [
+   34,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_thin:1": {
+  "cat": "top_thin",
+  "i": 1,
+  "file": "bodies/top_thin_1.png",
+  "e": [
+   -13,
+   -1
+  ],
+  "n": "Scoop",
+  "size": [
+   23,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_big:1": {
+  "cat": "top_big",
+  "i": 1,
+  "file": "bodies/top_big_1.png",
+  "e": [
+   -15,
+   -1
+  ],
+  "n": "Scoop",
+  "size": [
+   30,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_preg:1": {
+  "cat": "top_preg",
+  "i": 1,
+  "file": "bodies/top_preg_1.png",
+  "e": [
+   -16,
+   -1
+  ],
+  "n": "Scoop",
+  "size": [
+   34,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_thin:2": {
+  "cat": "top_thin",
+  "i": 2,
+  "file": "bodies/top_thin_2.png",
+  "e": [
+   -12,
+   0
+  ],
+  "n": "Tee",
+  "size": [
+   22,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_big:2": {
+  "cat": "top_big",
+  "i": 2,
+  "file": "bodies/top_big_2.png",
+  "e": [
+   -16,
+   0
+  ],
+  "n": "Tee",
+  "size": [
+   31,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_preg:2": {
+  "cat": "top_preg",
+  "i": 2,
+  "file": "bodies/top_preg_2.png",
+  "e": [
+   -16,
+   0
+  ],
+  "n": "Tee",
+  "size": [
+   35,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_thin:3": {
+  "cat": "top_thin",
+  "i": 3,
+  "file": "bodies/top_thin_3.png",
+  "e": [
+   -12,
+   0
+  ],
+  "n": "Plain",
+  "size": [
+   22,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_big:3": {
+  "cat": "top_big",
+  "i": 3,
+  "file": "bodies/top_big_3.png",
+  "e": [
+   -16,
+   0
+  ],
+  "n": "Plain",
+  "size": [
+   31,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_preg:3": {
+  "cat": "top_preg",
+  "i": 3,
+  "file": "bodies/top_preg_3.png",
+  "e": [
+   -16,
+   0
+  ],
+  "n": "Plain",
+  "size": [
+   35,
+   34
+  ],
+  "from": [
+   25,
+   34
+  ]
+ },
+ "top_thin:4": {
+  "cat": "top_thin",
+  "i": 4,
+  "file": "bodies/top_thin_4.png",
+  "e": [
+   -12,
+   -1
+  ],
+  "n": "Shirt",
+  "size": [
+   23,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_big:4": {
+  "cat": "top_big",
+  "i": 4,
+  "file": "bodies/top_big_4.png",
+  "e": [
+   -16,
+   -1
+  ],
+  "n": "Shirt",
+  "size": [
+   32,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_preg:4": {
+  "cat": "top_preg",
+  "i": 4,
+  "file": "bodies/top_preg_4.png",
+  "e": [
+   -16,
+   -1
+  ],
+  "n": "Shirt",
+  "size": [
+   36,
+   35
+  ],
+  "from": [
+   26,
+   35
+  ]
+ },
+ "top_thin:5": {
+  "cat": "top_thin",
+  "i": 5,
+  "file": "bodies/top_thin_5.png",
+  "e": [
+   -13,
+   -3
+  ],
+  "n": "Mockneck",
+  "size": [
+   23,
+   37
+  ],
+  "from": [
+   26,
+   37
+  ]
+ },
+ "top_big:5": {
+  "cat": "top_big",
+  "i": 5,
+  "file": "bodies/top_big_5.png",
+  "e": [
+   -17,
+   -3
+  ],
+  "n": "Mockneck",
+  "size": [
+   32,
+   37
+  ],
+  "from": [
+   26,
+   37
+  ]
+ },
+ "top_preg:5": {
+  "cat": "top_preg",
+  "i": 5,
+  "file": "bodies/top_preg_5.png",
+  "e": [
+   -17,
+   -3
+  ],
+  "n": "Mockneck",
+  "size": [
+   36,
+   37
+  ],
+  "from": [
+   26,
+   37
+  ]
+ },
+ "top_thin:6": {
+  "cat": "top_thin",
+  "i": 6,
+  "file": "bodies/top_thin_6.png",
+  "e": [
+   -10,
+   -2
+  ],
+  "n": "Pullover",
+  "size": [
+   20,
+   35
+  ],
+  "from": [
+   25,
+   35
+  ]
+ },
+ "top_big:6": {
+  "cat": "top_big",
+  "i": 6,
+  "file": "bodies/top_big_6.png",
+  "e": [
+   -14,
+   -2
+  ],
+  "n": "Pullover",
+  "size": [
+   31,
+   35
+  ],
+  "from": [
+   25,
+   35
+  ]
+ },
+ "top_preg:6": {
+  "cat": "top_preg",
+  "i": 6,
+  "file": "bodies/top_preg_6.png",
+  "e": [
+   -15,
+   -2
+  ],
+  "n": "Pullover",
+  "size": [
+   36,
+   35
+  ],
+  "from": [
+   25,
+   35
+  ]
+ },
+ "top_thin:9": {
+  "cat": "top_thin",
+  "i": 9,
+  "file": "bodies/top_thin_9.png",
+  "e": [
+   -13,
+   0
+  ],
+  "n": "Knit",
+  "size": [
+   23,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_big:9": {
+  "cat": "top_big",
+  "i": 9,
+  "file": "bodies/top_big_9.png",
+  "e": [
+   -15,
+   0
+  ],
+  "n": "Knit",
+  "size": [
+   30,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_preg:9": {
+  "cat": "top_preg",
+  "i": 9,
+  "file": "bodies/top_preg_9.png",
+  "e": [
+   -16,
+   0
+  ],
+  "n": "Knit",
+  "size": [
+   34,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "top_thin:11": {
+  "cat": "top_thin",
+  "i": 11,
+  "file": "bodies/top_thin_11.png",
+  "e": [
+   -11,
+   -1
+  ],
+  "n": "Hoodie",
+  "size": [
+   22,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ },
+ "top_big:11": {
+  "cat": "top_big",
+  "i": 11,
+  "file": "bodies/top_big_11.png",
+  "e": [
+   -14,
+   -1
+  ],
+  "n": "Hoodie",
+  "size": [
+   31,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ },
+ "top_preg:11": {
+  "cat": "top_preg",
+  "i": 11,
+  "file": "bodies/top_preg_11.png",
+  "e": [
+   -15,
+   -1
+  ],
+  "n": "Hoodie",
+  "size": [
+   36,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ },
+ "top_thin:13": {
+  "cat": "top_thin",
+  "i": 13,
+  "file": "bodies/top_thin_13.png",
+  "e": [
+   -8,
+   -1
+  ],
+  "n": "Athletic",
+  "size": [
+   18,
+   37
+  ],
+  "from": [
+   22,
+   37
+  ]
+ },
+ "top_big:13": {
+  "cat": "top_big",
+  "i": 13,
+  "file": "bodies/top_big_13.png",
+  "e": [
+   -12,
+   -1
+  ],
+  "n": "Athletic",
+  "size": [
+   26,
+   37
+  ],
+  "from": [
+   22,
+   37
+  ]
+ },
+ "top_preg:13": {
+  "cat": "top_preg",
+  "i": 13,
+  "file": "bodies/top_preg_13.png",
+  "e": [
+   -13,
+   -1
+  ],
+  "n": "Athletic",
+  "size": [
+   31,
+   37
+  ],
+  "from": [
+   22,
+   37
+  ]
+ },
+ "top_thin:14": {
+  "cat": "top_thin",
+  "i": 14,
+  "file": "bodies/top_thin_14.png",
+  "e": [
+   -7,
+   -1
+  ],
+  "n": "Camisole",
+  "size": [
+   17,
+   34
+  ],
+  "from": [
+   21,
+   34
+  ]
+ },
+ "top_big:14": {
+  "cat": "top_big",
+  "i": 14,
+  "file": "bodies/top_big_14.png",
+  "e": [
+   -12,
+   -1
+  ],
+  "n": "Camisole",
+  "size": [
+   26,
+   34
+  ],
+  "from": [
+   21,
+   34
+  ]
+ },
+ "top_preg:14": {
+  "cat": "top_preg",
+  "i": 14,
+  "file": "bodies/top_preg_14.png",
+  "e": [
+   -12,
+   -1
+  ],
+  "n": "Camisole",
+  "size": [
+   29,
+   34
+  ],
+  "from": [
+   21,
+   34
+  ]
+ },
+ "jacket_thin:0": {
+  "cat": "jacket_thin",
+  "i": 0,
+  "file": "bodies/jacket_thin_0.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Suit",
+  "size": [
+   31,
+   41
+  ],
+  "from": [
+   34,
+   41
+  ]
+ },
+ "jacket_big:0": {
+  "cat": "jacket_big",
+  "i": 0,
+  "file": "bodies/jacket_big_0.png",
+  "e": [
+   -4,
+   0
+  ],
+  "n": "Suit",
+  "size": [
+   38,
+   41
+  ],
+  "from": [
+   34,
+   41
+  ]
+ },
+ "jacket_preg:0": {
+  "cat": "jacket_preg",
+  "i": 0,
+  "file": "bodies/jacket_preg_0.png",
+  "e": [
+   -4,
+   0
+  ],
+  "n": "Suit",
+  "size": [
+   41,
+   41
+  ],
+  "from": [
+   34,
+   41
+  ]
+ },
+ "jacket_thin:1": {
+  "cat": "jacket_thin",
+  "i": 1,
+  "file": "bodies/jacket_thin_1.png",
+  "e": [
+   -2,
+   -1
+  ],
+  "n": "Longcoat",
+  "size": [
+   31,
+   68
+  ],
+  "from": [
+   34,
+   68
+  ]
+ },
+ "jacket_big:1": {
+  "cat": "jacket_big",
+  "i": 1,
+  "file": "bodies/jacket_big_1.png",
+  "e": [
+   -5,
+   -1
+  ],
+  "n": "Longcoat",
+  "size": [
+   37,
+   68
+  ],
+  "from": [
+   34,
+   68
+  ]
+ },
+ "jacket_preg:1": {
+  "cat": "jacket_preg",
+  "i": 1,
+  "file": "bodies/jacket_preg_1.png",
+  "e": [
+   -6,
+   -1
+  ],
+  "n": "Longcoat",
+  "size": [
+   42,
+   68
+  ],
+  "from": [
+   34,
+   68
+  ]
+ },
+ "jacket_thin:2": {
+  "cat": "jacket_thin",
+  "i": 2,
+  "file": "bodies/jacket_thin_2.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Denim",
+  "size": [
+   26,
+   36
+  ],
+  "from": [
+   30,
+   36
+  ]
+ },
+ "jacket_big:2": {
+  "cat": "jacket_big",
+  "i": 2,
+  "file": "bodies/jacket_big_2.png",
+  "e": [
+   -3,
+   0
+  ],
+  "n": "Denim",
+  "size": [
+   35,
+   36
+  ],
+  "from": [
+   30,
+   36
+  ]
+ },
+ "jacket_preg:2": {
+  "cat": "jacket_preg",
+  "i": 2,
+  "file": "bodies/jacket_preg_2.png",
+  "e": [
+   -4,
+   0
+  ],
+  "n": "Denim",
+  "size": [
+   40,
+   36
+  ],
+  "from": [
+   30,
+   36
+  ]
+ },
+ "jacket_thin:3": {
+  "cat": "jacket_thin",
+  "i": 3,
+  "file": "bodies/jacket_thin_3.png",
+  "e": [
+   3,
+   1
+  ],
+  "n": "Waistcoat",
+  "size": [
+   21,
+   34
+  ],
+  "from": [
+   24,
+   34
+  ]
+ },
+ "jacket_big:3": {
+  "cat": "jacket_big",
+  "i": 3,
+  "file": "bodies/jacket_big_3.png",
+  "e": [
+   0,
+   1
+  ],
+  "n": "Waistcoat",
+  "size": [
+   29,
+   34
+  ],
+  "from": [
+   24,
+   34
+  ]
+ },
+ "jacket_preg:3": {
+  "cat": "jacket_preg",
+  "i": 3,
+  "file": "bodies/jacket_preg_3.png",
+  "e": [
+   -1,
+   1
+  ],
+  "n": "Waistcoat",
+  "size": [
+   33,
+   34
+  ],
+  "from": [
+   24,
+   34
+  ]
+ },
+ "jacket_thin:4": {
+  "cat": "jacket_thin",
+  "i": 4,
+  "file": "bodies/jacket_thin_4.png",
+  "e": [
+   2,
+   0
+  ],
+  "n": "Vest",
+  "size": [
+   23,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "jacket_big:4": {
+  "cat": "jacket_big",
+  "i": 4,
+  "file": "bodies/jacket_big_4.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Vest",
+  "size": [
+   30,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "jacket_preg:4": {
+  "cat": "jacket_preg",
+  "i": 4,
+  "file": "bodies/jacket_preg_4.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Vest",
+  "size": [
+   32,
+   34
+  ],
+  "from": [
+   26,
+   34
+  ]
+ },
+ "jacket_thin:5": {
+  "cat": "jacket_thin",
+  "i": 5,
+  "file": "bodies/jacket_thin_5.png",
+  "e": [
+   3,
+   0
+  ],
+  "n": "Zipup",
+  "size": [
+   21,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ },
+ "jacket_big:5": {
+  "cat": "jacket_big",
+  "i": 5,
+  "file": "bodies/jacket_big_5.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Zipup",
+  "size": [
+   31,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ },
+ "jacket_preg:5": {
+  "cat": "jacket_preg",
+  "i": 5,
+  "file": "bodies/jacket_preg_5.png",
+  "e": [
+   -1,
+   0
+  ],
+  "n": "Zipup",
+  "size": [
+   36,
+   42
+  ],
+  "from": [
+   26,
+   42
+  ]
+ }
+}

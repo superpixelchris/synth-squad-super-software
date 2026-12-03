@@ -1,0 +1,11 @@
+const SP = require('path').resolve(__dirname, '.');
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+ p.on('pageerror', e => console.log('ERR', e.message));
+ await p.goto('file://' + SP + '/new_test.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1500);
+ const txt = fs.readFileSync(SP + '/croc/roxeno.crocotile', 'utf8');
+ await p.click('#modeSeg button[data-m=scene]'); await p.waitForTimeout(800); await p.evaluate(async t => { await setLoadFile(new File([t], 'The Roxeno.crocotile')); }, txt); await p.waitForTimeout(1500);
+ const [L, T, W, H] = await p.evaluate(() => { const c = $('awStage').getBoundingClientRect(); return [c.left, c.top, c.width, c.height]; }); await p.mouse.move(L + W / 2, T + H / 2);
+ const pos = () => p.evaluate(() => { const c = setEcam(), B = setBounds(); return [c.pos.map(v => +v.toFixed(2)), +Math.hypot(...c.pos.map((x, i) => x - B.c[i])).toFixed(1), +B.r.toFixed(1)]; });
+ console.log('start', await pos()); await p.mouse.wheel(0, -100); await p.waitForTimeout(100); console.log('1 notch in', await pos());
+ for (let i = 0; i < 60; i++) { await p.mouse.wheel(0, 100); await p.waitForTimeout(20); } console.log('60 notches out', await pos()); await b.close(); })();

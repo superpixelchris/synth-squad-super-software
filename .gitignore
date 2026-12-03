@@ -1,0 +1,50 @@
+# Built outputs (made by release.py, cleanup/rebuild.sh and the build steps)
+dist/
+tests/browser/new_test.html
+tests/browser/new_ws.html
+tests/browser/results/
+out/accessories.png
+out/arms.png
+out/eff.json
+out/face.png
+out/facial.png
+out/hair.png
+out/hands.png
+out/head.png
+out/legs.png
+out/mouth.png
+out/props.png
+out/scars.png
+out/shoes.png
+out/torso.png
+*.sspk
+
+# Large third-party files and caches kept out of git (they are in the backup zip)
+speech/model/
+*.pkl
+
+# Dependencies and tool caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Never commit secrets or local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Pictures and files the tests write while running
+tests/browser/*.png
+tests/browser/*.scene
+tests/browser/scene_test.sspack
+tests/browser/*.set.json
+tests/browser/tpl/
+tests/browser/mod/
+tests/browser/gl/*.png
+tests/browser/gl/t/*.png
+tests/browser/au/*.png
+tests/browser/lg/*.png
+tests/browser/lg/*.json

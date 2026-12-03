@@ -1,0 +1,143 @@
+{
+ "hat": {
+  "cat": "hat",
+  "n": "Docker",
+  "file": "charles/hat.png",
+  "x": 28,
+  "y": 10,
+  "w": 25,
+  "h": 15
+ },
+ "hair": {
+  "cat": "hair",
+  "n": "Tufts",
+  "file": "charles/hair.png",
+  "x": 25,
+  "y": 18,
+  "w": 30,
+  "h": 19
+ },
+ "beard": {
+  "cat": "beard",
+  "n": "Grizzled",
+  "file": "charles/beard.png",
+  "x": 36,
+  "y": 32,
+  "w": 13,
+  "h": 11
+ },
+ "head": {
+  "cat": "head",
+  "n": "Aged",
+  "file": "charles/head.png",
+  "x": 29,
+  "y": 13,
+  "w": 23,
+  "h": 30
+ },
+ "nose": {
+  "cat": "nose",
+  "n": "Craggy",
+  "file": "charles/nose.png",
+  "x": 40,
+  "y": 24,
+  "w": 6,
+  "h": 7
+ },
+ "marks": {
+  "cat": "feature",
+  "n": "Crowsfeet",
+  "file": "charles/marks.png",
+  "x": 36,
+  "y": 28,
+  "w": 13,
+  "h": 2
+ },
+ "brow0": {
+  "cat": "brows",
+  "n": "Old angry",
+  "file": "charles/brow0.png",
+  "x": 37,
+  "y": 21,
+  "w": 12,
+  "h": 3,
+  "col": 0
+ },
+ "brow1": {
+  "cat": "brows",
+  "n": "Old worried",
+  "file": "charles/brow1.png",
+  "x": 37,
+  "y": 20,
+  "w": 12,
+  "h": 3,
+  "col": 1
+ },
+ "brow2": {
+  "cat": "brows",
+  "n": "Old neutral",
+  "file": "charles/brow2.png",
+  "x": 36,
+  "y": 21,
+  "w": 14,
+  "h": 2,
+  "col": 2
+ },
+ "brow3": {
+  "cat": "brows",
+  "n": "Old skeptical",
+  "file": "charles/brow3.png",
+  "x": 37,
+  "y": 21,
+  "w": 13,
+  "h": 3,
+  "col": 3
+ },
+ "coat": {
+  "cat": "jacket",
+  "n": "Longcoat",
+  "file": "charles/coat.png",
+  "x": 23,
+  "y": 40,
+  "w": 34,
+  "h": 68
+ },
+ "scarf": {
+  "cat": "neckwear",
+  "n": "Muffler",
+  "file": "charles/scarf.png",
+  "x": 30,
+  "y": 34,
+  "w": 22,
+  "h": 52
+ },
+ "usleeve": {
+  "cat": "usleeve",
+  "n": "Coat",
+  "file": "charles/usleeve.png",
+  "x": 21,
+  "y": 43,
+  "w": 9,
+  "h": 18,
+  "side": "L"
+ },
+ "lsleeve": {
+  "cat": "lsleeve",
+  "n": "Coat",
+  "file": "charles/lsleeve.png",
+  "x": 21,
+  "y": 58,
+  "w": 9,
+  "h": 17,
+  "side": "L"
+ },
+ "shoe": {
+  "cat": "shoe",
+  "n": "Flats",
+  "file": "charles/shoe.png",
+  "x": 41,
+  "y": 114,
+  "w": 17,
+  "h": 4
+ }
+}

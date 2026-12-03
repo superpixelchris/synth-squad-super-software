@@ -1,0 +1,122 @@
+{
+ "jacket_thin:6": {
+  "file": "pixel_keep/jacket_thin_6.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Rolled"
+ },
+ "lsleeve:5": {
+  "file": "pixel_keep/lsleeve_5.png",
+  "e": [
+   -2,
+   6
+  ],
+  "n": "Rolled"
+ },
+ "lsleeve:8": {
+  "file": "pixel_keep/lsleeve_8.png",
+  "e": [
+   -1,
+   3
+  ],
+  "n": "Frank cuff"
+ },
+ "top:16": {
+  "file": "pixel_keep/top_16.png",
+  "e": [
+   -15,
+   -1
+  ],
+  "n": "Suit tee"
+ },
+ "top:4": {
+  "file": "pixel_keep/top_4.png",
+  "e": [
+   -13,
+   -1
+  ],
+  "n": "Shirt"
+ },
+ "top:9": {
+  "file": "pixel_keep/top_9.png",
+  "e": [
+   -14,
+   0
+  ],
+  "n": "Knit"
+ },
+ "top_big:11": {
+  "file": "pixel_keep/top_big_11.png",
+  "e": [
+   -14,
+   -1
+  ],
+  "n": "Hoodie"
+ },
+ "top_big:9": {
+  "file": "pixel_keep/top_big_9.png",
+  "e": [
+   -15,
+   0
+  ],
+  "n": "Knit"
+ },
+ "top_thin:9": {
+  "file": "pixel_keep/top_thin_9.png",
+  "e": [
+   -13,
+   0
+  ],
+  "n": "Knit"
+ },
+ "usleeve:2": {
+  "file": "pixel_keep/usleeve_2.png",
+  "e": [
+   0,
+   -1
+  ],
+  "n": "Suit"
+ },
+ "usleeve:6": {
+  "file": "pixel_keep/usleeve_6.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Shed tee"
+ },
+ "usleeve:7": {
+  "file": "pixel_keep/usleeve_7.png",
+  "e": [
+   0,
+   0
+  ],
+  "n": "Frank shirt"
+ },
+ "usleeve_big:0": {
+  "file": "pixel_keep/usleeve_big_0.png",
+  "e": [
+   -1,
+   0
+  ],
+  "n": "Full"
+ },
+ "usleeve_big:1": {
+  "file": "pixel_keep/usleeve_big_1.png",
+  "e": [
+   -2,
+   1
+  ],
+  "n": "Fitted"
+ },
+ "usleeve_big:5": {
+  "file": "pixel_keep/usleeve_big_5.png",
+  "e": [
+   -1,
+   1
+  ],
+  "n": "Frank suit"
+ }
+}

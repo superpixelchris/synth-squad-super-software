@@ -1,0 +1,22 @@
+// node bench.js <html> : timing numbers (ms) for load, Create idle/edit, Animate frames
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const HTML = path.resolve(process.argv[2]);
+const busy = prof => { let t = 0; const idle = new Set(prof.nodes.filter(n => n.callFrame.functionName === '(idle)').map(n => n.id)); prof.samples.forEach((s, i) => { if (!idle.has(s)) t += prof.timeDeltas[i]; }); return Math.round(t / 1000); };
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const ctx = await b.newContext({ viewport: { width: 1500, height: 950 } }); const p = await ctx.newPage(); const R = {};
+ const cdp = await ctx.newCDPSession(p); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
+ await p.goto('about:blank');
+ await cdp.send('Profiler.start'); const t0 = Date.now(); await p.goto('file://' + HTML); R.domContentLoaded = Date.now() - t0;
+ R.stageReady = await p.evaluate(async () => { for (let i = 0; i < 200 && !performance.getEntriesByName('stage-ready').length; i++) await new Promise(r => setTimeout(r, 50)); const m = performance.getEntriesByName('stage-ready')[0]; return m ? Math.round(m.startTime) : -1; });
+ await p.waitForTimeout(6000); R.loadBusy6s = busy((await cdp.send('Profiler.stop')).profile);
+ await cdp.send('Profiler.start'); await p.waitForTimeout(5000); R.createIdleBusy5s = busy((await cdp.send('Profiler.stop')).profile);
+ R.createEdit60 = await p.evaluate(async () => { const s = puppet.slots.find(s => s.id === 'top'); const t = performance.now(); for (let k = 0; k < 60; k++) { setColor(s, k % 2 ? '#3366ff' : '#ff6633'); renderAll(); draw(); } return Math.round(performance.now() - t); });
+ R.drawPuppet200 = await p.evaluate(() => { const t = performance.now(); for (let k = 0; k < 200; k++) { STAGE_DIRTY = true; drawPuppet(bctx); } return Math.round(performance.now() - t); });
+ await p.click('#modeSeg button[data-m="animate"]'); await p.waitForTimeout(2500);
+ const pk = fs.readFileSync('/tmp/claude-0/sp/ts/TESTset1.sspack').toString('base64'), sc = fs.readFileSync('/tmp/claude-0/sp/gl/u/Scene_1.scene', 'utf8');
+ await p.evaluate(async ([pk, sc]) => { window.confirm = () => true; const bin = Uint8Array.from(atob(pk), c => c.charCodeAt(0)); await packImport(new File([bin], 'TESTset1.sspack'), true); await new Promise(r => setTimeout(r, 1500)); await anOpenFile(new File([sc], 'Scene_1.scene')); await new Promise(r => setTimeout(r, 6000)); }, [pk, sc]);
+ Object.assign(R, await p.evaluate(async () => { const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; const g = cv.getContext('2d'); for (let i = 0; i < 5; i++) anRenderFrame(g, i * 0.1, 1280, 720, {});
+   let t = performance.now(); for (let i = 0; i < 60; i++) { SC.t = 1 + i / 24; anRenderFrame(g, SC.t, 1280, 720, {}); } const frame720 = (performance.now() - t) / 60;
+   t = performance.now(); for (let i = 0; i < 60; i++) { SC.t = 1 + i / 24; SC.forceDraw = true; anDrawStage(); } const stage = (performance.now() - t) / 60;
+   return { animFrame720: +frame720.toFixed(1), animStage: +stage.toFixed(1) }; }));
+ await cdp.send('Profiler.start'); await p.evaluate(() => { SC.t = 0; anPlay(); }); await p.waitForTimeout(5000); await p.evaluate(() => anStop()); R.playBusy5s = busy((await cdp.send('Profiler.stop')).profile);
+ console.log(JSON.stringify(R)); await b.close(); })();
