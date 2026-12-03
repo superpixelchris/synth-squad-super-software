@@ -139,3 +139,5 @@ Checks on the round-4 build (commit fe9ab98, test build md5 4c6d20e45d9ed00a8d71
   front 0, holes 0. Head x neckwear (9600): 2553 differ, front 0, holes 0 (vs round 3: 768 child pictures change, all from kidWear).
   Identity (724): 56 differ, front 0, holes 0; vs round 3 only rnd_24_qb (2 px, now as main).
 - Children with/without neckwear (tools/kidnw.js): 288/288 back views identical. Gate byte-identical; perr clean.
+
+Full test set on the round-4 build (md5 4c6d20e45d9ed00a8d71a64cdb8ddbd2 before and after): ALL PASSED (wip/beard/out/run_all.txt).
