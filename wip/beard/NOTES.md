@@ -178,3 +178,19 @@ Checks on the round-5 build (commit 7f90b1f, test build md5 bc7e7a75a0c26f89db57
 - Gate byte-identical; perr clean.
 
 Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before and after): ALL PASSED (wip/beard/out/run_all.txt).
+
+## Round 6: fifth independent review (origin/review/beard-back-5 f0dcab8, wip/beard/review5*)
+
+### Round 6 progress (kept up to date in case the session is cut off)
+- Done: the principle moved to after the figure is composed. `napeHeal(items, v)` runs in the render after the new body / tidy pass (back and 3/4 behind),
+  before mirroring. The cut nape's own pixels are recorded on the head piece (`it.nape.px`, in the piece's box) by viewCollarBack, carried through the
+  head match (rebased, and only inside the front's outline) and the 3/4 turn (columns taken out). Whatever nothing covers comes back, with the head's line
+  where it meets background. What the head match refuses to grow below the collar line (`nape.held`) is filled only where it is shut in inside the
+  figure (nape skin) or is a 1-2 row slit open at the side (what is seen just above it continues down). The round-5 rest-row rule (neckwear painted on
+  the nape, napeUnder) is removed: the heal covers it.
+- Sweeps (wip/beard/tools/sweep6.js, 6796 pictures, cmp5.py vs main): b29 (round 5) holes 175 / vgap 511 / slit 21 / sever 9;
+  b35 holes 0 / vgap 48 / slit 0 / sever 0 / stray 0 / front 0.
+- D2 checked: with neckwear the branch draws Sophia long exactly as without neckwear, which is also main's no-neckwear picture (main grew one extra hair row
+  only when neckwear was on). The 1-px hole at row 42 col 47 (today's body, Aged) is in main without neckwear too.
+- Next: b36 (slit fill also when only hair grows: the `grown` flag), sweep; then reviewer-5 rv5 sets, reviewer-4 neckwear focus, long-hair/colour/
+  identity/posed sets; beard.png; full test set.
