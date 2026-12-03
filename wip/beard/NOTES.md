@@ -61,3 +61,5 @@ Checks on b4 (test build md5 6435dffc93ec4f2e6915cabe85d75fad), main = 2873d377:
 - Identity (724): 57 differ, front 0, new holes 0 (first round had 4 one/two-px holes on Charles Short; gone). vs first round: only rnd_49 changes
   more (Crew hair in skin-shared colours under a bobble hat, rows 24-29: the side grown out now carries its edge line like any other colour).
 - Gate byte-identical; perr clean.
+
+Full test set on b4 (md5 6435dffc93ec4f2e6915cabe85d75fad before and after): ALL PASSED (wip/beard/out/run_all.txt).
