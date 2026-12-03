@@ -48,3 +48,6 @@ tests/browser/gl/t/*.png
 tests/browser/au/*.png
 tests/browser/lg/*.png
 tests/browser/lg/*.json
+
+# Sub-agent working copies (git worktrees)
+.claude/worktrees/
