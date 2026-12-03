@@ -1,7 +1,8 @@
-# compose.py DIR A F B OUT.png : beard.png from the pictures of tools/shots.js for builds A (before = main), F (first fix, 48b8bcc) and B (now), 6x.
+# compose.py DIR A B OUT.png LH CS PS : beard.png, main | now, 6x: the second review's cases (LH: dir with main/ and br/ of review2_tools/long.js;
+# CS: the same for review2_tools/shots.js; PS: the same for tools/posed.js), then the pictures of tools/shots.js for builds A (main) and B (now) in DIR.
 import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-D, A, FF, B, OUT = sys.argv[1:6]; S = 6; BG = (205, 205, 212)
+D, A, B, OUT, LH, CS, PS = sys.argv[1:8]; S = 6; BG = (205, 205, 212)
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20); FB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)
 def tile(tag, name, v, crop):
     im = Image.open(os.path.join(D, '%s_%s_%d.png' % (tag, name, v))).convert('RGBA').crop(crop)
@@ -11,22 +12,36 @@ def changed(name, v):
     return int((a != b).any(2).sum())
 blocks = []   # each: (title, column labels, rows: (row label, [tiles]))
 CR = {'regular': (20, 8, 60, 50), 'short': (20, 20, 60, 62), 'teen': (20, 20, 60, 62), 'child': (20, 30, 60, 72), 'small': (20, 48, 60, 90)}
-cols3 = ['front (now)', 'behind: before', 'behind: first fix', 'behind: now', '3/4 behind: before', '3/4 behind: first fix', '3/4 behind: now']; rows = []
+def tile2(path, crop):
+    im = Image.open(path).convert('RGBA').crop(crop); bg = Image.new('RGBA', im.size, BG + (255,)); bg.alpha_composite(im); return bg.convert('RGB').resize((im.width * S, im.height * S), Image.NEAREST)
+def ch2(a, b):
+    return int((np.array(Image.open(a).convert('RGBA')) != np.array(Image.open(b).convert('RGBA'))).any(2).sum())
+cols2 = ['behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now']; rows = []
+for base, f, sz, lab in [(LH, 'lh_Sophia-long_Sophia_regular_r1', 'regular', 'D1 Sophia long on Sophia, Regular, new body'), (LH, 'lh_Sophia-long_Darrick_regular_r0', 'regular', "D1 Sophia long on Darrick, Regular, today's body"),
+                         (LH, 'lh_Sophia-long_Jowly_child_r1', 'child', 'D1 Sophia long on Jowly, Child'), (LH, 'lh_Sophia-long_Frank_small_r1', 'small', 'D1 Sophia long on Frank, Small child'),
+                         (LH, 'lh_Tied_Darrick_regular_r1', 'regular', 'D2 Tied on Darrick, Regular, new body'), (LH, 'lh_Tied_Lauren_regular_r0', 'regular', "D2 Tied on Lauren, Regular, today's body"),
+                         (CS, 'rnd2_32', 'small', 'D2 review look rnd2_32: Small child, tied strands'), (CS, 'rnd3_09', 'teen', 'D2 review look rnd3_09: Teen, Long head, Tied, bandana'),
+                         (LH, 'lh_Curly_Aged_regular_r0', 'regular', 'D3 Curly on Aged, Regular'), (CS, 'cast_Charles_regular_new', 'regular', 'Charles preset, Regular, new body'),
+                         (CS, 'cast_Charles_short_old', 'short', "Charles preset, Short, today's body"), (PS, 'ps0_Tied_Aged_regular_b', 'regular', 'Posed (head tilted): Tied on Aged, Regular')]:
+    cr = CR[sz]; P = lambda k, v: os.path.join(base, k, '%s_%d.png' % (f, v))
+    rows.append((lab, [tile2(P('main', 4), cr), tile2(P('br', 4), cr), tile2(P('main', 3), cr), tile2(P('br', 3), cr)], 'now vs main: %d / %d px' % (ch2(P('main', 4), P('br', 4)), ch2(P('main', 3), P('br', 3)))))
+blocks.append(('Second review: long and tied hair above the collar (D1, D2), Curly (D3), Charles, a posed look: main | now', cols2, rows))
+cols3 = ['front (now)', 'behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now']; rows = []
 for n, sz, lab in [('col_Ringlets_regular_s0h1', 'regular', 'Ringlets, Regular (darkest skin, dark brown hair)'), ('col_Ringlets_child_s0h1', 'child', 'Ringlets, Child (darkest skin, dark brown hair)'),
                    ('col_Flicked_regular_s0h1', 'regular', 'Flicked, Regular (darkest skin, dark brown hair)'), ('col_Flicked_child_s0h1', 'child', 'Flicked, Child (darkest skin, dark brown hair)'),
                    ('col_Sophia-long_regular_s2h3', 'regular', 'Sophia long, Regular (tan skin, auburn hair)'), ('col_Sophia-long_small_s0h1', 'small', 'Sophia long, Small child (darkest skin, dark brown)'),
                    ('col_Curly_child_s2h3', 'child', 'Curly, Child (tan skin, auburn hair)'),
                    ('rv_rnd3_14', 'small', 'Review look rnd3_14: Small child, Curly'), ('rv_rnd3_27', 'short', 'Review look rnd3_27: Short, Feathered, vest'), ('rv_rnd2_26', 'teen', 'Review look rnd2_26: Teen, Jowly, bandana')]:
-    cr = CR[sz]; rows.append((lab, [tile(B, n, 1, cr), tile(A, n, 4, cr), tile(FF, n, 4, cr), tile(B, n, 4, cr), tile(A, n, 3, cr), tile(FF, n, 3, cr), tile(B, n, 3, cr)], 'now vs before: %d / %d px' % (changed(n, 4), changed(n, 3))))
-blocks.append(('Review cases (hair sharing a colour with the skin; specks; slit): before | first fix | now', cols3, rows))
+    cr = CR[sz]; rows.append((lab, [tile(B, n, 1, cr), tile(A, n, 4, cr), tile(B, n, 4, cr), tile(A, n, 3, cr), tile(B, n, 3, cr)], 'now vs main: %d / %d px' % (changed(n, 4), changed(n, 3))))
+blocks.append(('First review: hair sharing a colour with the skin, specks, slit: main | now', cols3, rows))
 # Charles
 cols = cols3; rows = []
 for h in ['regular', 'short']:
     for body in ['today', 'new']:
         n = 'charles_%s_%s' % (h, body); cr = (16, 6, 64, 54) if h == 'regular' else (16, 18, 64, 66)
-        rows.append(('%s height, %s body' % (h.capitalize(), 'new' if body == 'new' else "today's"), [tile(B, n, 1, cr), tile(A, n, 4, cr), tile(FF, n, 4, cr), tile(B, n, 4, cr), tile(A, n, 3, cr), tile(FF, n, 3, cr), tile(B, n, 3, cr)],
+        rows.append(('%s height, %s body' % (h.capitalize(), 'new' if body == 'new' else "today's"), [tile(B, n, 1, cr), tile(A, n, 4, cr), tile(B, n, 4, cr), tile(A, n, 3, cr), tile(B, n, 3, cr)],
                      '%d / %d px changed' % (changed(n, 4), changed(n, 3))))
-blocks.append(('Charles: before | first fix | now', cols, rows))
+blocks.append(('Charles: main | now', cols, rows))
 # facial hair
 FH = sorted({f.split('_')[4] for f in os.listdir(D) if f.startswith(B + '_fh_')}, key=lambda s: (s != 'none', not s.startswith('beard'), s))
 for hair in ['bald', 'Tufts', 'Lauren-long', 'Balding']:
@@ -35,7 +50,7 @@ for hair in ['bald', 'Tufts', 'Lauren-long', 'Balding']:
         for fh in FH:
             n = 'fh_%s_%s_%s' % (hair, sz, fh)
             rows.append((fh.replace('-', ': ').replace('none', 'no facial hair'), [tile(A, n, 4, cr), tile(B, n, 4, cr), tile(A, n, 3, cr), tile(B, n, 3, cr)], '%d / %d px changed' % (changed(n, 4), changed(n, 3))))
-        blocks.append(('Head "Aged", hair %s, %s height, new body' % (hair.replace('-', ' '), sz.capitalize()), ['behind: before', 'behind: now', '3/4 behind: before', '3/4 behind: now'], rows))
+        blocks.append(('Head "Aged", hair %s, %s height, new body' % (hair.replace('-', ' '), sz.capitalize()), ['behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now'], rows))
 # layout: facial-hair blocks as columns of rows, two blocks side by side per band
 def render(block):
     title, cols, rows = block; tw, th = rows[0][1][0].size; LW = 470; gap = 6
@@ -46,8 +61,8 @@ def render(block):
         y = 70 + j * (th + gap); d.text((6, y + th // 2 - 22), lab, fill=(0, 0, 0), font=F); d.text((6, y + th // 2 + 2), note, fill=(90, 90, 90), font=F)
         for i, t in enumerate(ts): im.paste(t, (LW + i * (tw + gap), y))
     return im
-ims = [render(b) for b in blocks]; band = [ims[0], ims[1]]
-for i in range(2, len(ims), 2):
+ims = [render(b) for b in blocks]; band = [ims[0], ims[1], ims[2]]
+for i in range(3, len(ims), 2):
     pair = ims[i:i + 2]; w = sum(p.width for p in pair) + 30 * (len(pair) - 1); h = max(p.height for p in pair); c = Image.new('RGB', (w, h), (255, 255, 255)); x = 0
     for p in pair: c.paste(p, (x, 0)); x += p.width + 30
     band.append(c)

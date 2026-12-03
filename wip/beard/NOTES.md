@@ -63,3 +63,34 @@ Checks on b4 (test build md5 6435dffc93ec4f2e6915cabe85d75fad), main = 2873d377:
 - Gate byte-identical; perr clean.
 
 Full test set on b4 (md5 6435dffc93ec4f2e6915cabe85d75fad before and after): ALL PASSED (wip/beard/out/run_all.txt).
+
+## Round 3: second independent review (origin/review/beard-back-2 84430c5, now in wip/beard/review2*)
+Findings: D1 Sophia long stops 1-2 rows short above the collar on long-chin heads (enclosed slits beside the neck); D2 Tied: slits either side of
+the strand (rnd2_32, rnd3_09 + a stray pixel on the neck); D3 Curly on Aged: a 3-px step becomes a 1-px jag.
+
+Cause (measured): below the collar line (napeCut.top) the head match grew only where the front has HAIR. On a long chin the front has face there,
+so the back's curtain of long hair was not carried down to the collar, and the cut nape beside the narrower neck was left as background, closed off
+by the hanging hair (strands, curls, tufts).
+
+Fix (commit 47045ed, viewBackHeadMatch only): below the collar line, a row that long hair runs through (hair in a column that hangs on past the top
+of the body, longCol, with hair on the row more than a strand's width across) is hair across the front's outline, down to the collar, as main had it.
+Rows without long hair keep the round-1/2 rule (only where the front has hair), so the jaw/chin block and the beard block stay gone on short hair.
+
+Tried and dropped: keeping the nape skin where nothing lies under it (cut only over the neck, the collar's rise, the body). The cut is made on
+today's body in regular rows; the new body (rig2Items) and the tidy pass then redraw the neck, the collar and the rise (children drop neckwear),
+so "what lies under" is not known there: it closed off new holes (rnd2_12 22 px, Charles 3/4 behind 3-4 px).
+
+Checks on the round-3 build (test build md5 0734746949b9cf2c970463c2cab82790), main = 2873d377:
+- Review-2 long-hair sweep (15 long/tied styles x 16 heads x 7 size/body, behind + 3/4 behind, 3360): 448 differ, new enclosed holes 0
+  (round 2: 116 pictures with holes).
+- Review-2 shots (cast 112, random 680, colour sweep 1350): front 0; new holes 9, all on the skin 1 + hair 2 pair, each identical in shape to
+  MAIN with skin 7 (shares nothing): main only filled them by the colour accident. 0 elsewhere (rnd2_32, rnd3_09 fixed; no stray pixel).
+- Review-1 colour matrix (2640): identical to round 2 (front 0, shape colour-dependence 0, 11 s0h1 1-2 px explained as before).
+- Review-1 cast + 120 random (592): 52 differ, front 0, new holes 0. Head x neckwear (9600): 2553 differ, front 0, new holes 0.
+- Identity (724): 57 differ, front 0, new holes 0; vs round 2 only rnd_24 3/4 behind row 39 (6 px, 5 of them now as main).
+- Posed (tools/posed.js: 5 long/tied styles x 4 long-chin heads x Regular/Child x 2 poses; fixed clock for the sway): plain canvas 32/80 differ,
+  stage with sway 42/52 differ (main vs main with the same clock also differs: the sway carries state), new holes: 1 look,
+  Tied on Aged, Regular, head tilted 12 degrees, behind: 3 px. At rest the gap beside the neck there is open to the side (correct, no hair hangs
+  over it); tilting the head swings the side hair down onto the collar line and closes it. Main filled it with jaw-shaped hair.
+- D3: not changed. The 1-px nub is the front's own curl edge, mirrored (hair the front has); the 3-px step on main was hair grown into the jaw.
+- Gate byte-identical; perr clean.
