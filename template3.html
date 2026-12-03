@@ -3306,13 +3306,14 @@ function viewCollarBack(out) {                                      // the neck 
   // (napeCut: the pixels taken, in the figure's rows. The back of the head matched to the front (viewBackHeadMatch) leaves them empty: they are under the collar,
   // not missing hair. Where the front's head reaches lower than the collar line (a long chin, a head low between the shoulders, or what's wound round the neck
   // raising the cut), hair grown there made a block of hair colour in the shape of the jaw and chin under the back of the head.)
-  out = out.map(it => { if (!it.hb) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d), S = viewPalette(viewPix(nk).d), sk = new Set(S.list.map(q => q.slice(0, 3).join(','))), m = new Uint8Array(P.w * P.h); let ch = false, n = 0;
+  out = out.map(it => { if (!it.hb) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d), S = viewPalette(viewPix(nk).d), sk = new Set(S.list.map(q => q.slice(0, 3).join(','))), m = new Uint8Array(P.w * P.h), px = []; let ch = false, n = 0;
     const SK = it.img && it.img.skin && !it.flip && it.img.skin.length === P.w * P.h ? it.img.skin : null;   // (the nape is the skin the back of the head was drawn with: by where it is, not by colour, which hair can share)
-    for (let y = Math.max(0, cutTop - it.y); y < P.h; y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; const X = it.flip ? it.x + P.w - 1 - x : it.x + x, Y = it.y + y; if (d[o + 3] > 200 && (SK ? SK[y * P.w + x] === 1 : sk.has(d[o] + ',' + d[o + 1] + ',' + d[o + 2]))) { if (covered(X, Y)) { d[o + 3] = 0; m[y * P.w + x] = 1; n++; ch = true; } else { const c = onNape(X, Y); if (c) { d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; ch = true; } } } }
+    for (let y = Math.max(0, cutTop - it.y); y < P.h; y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; const X = it.flip ? it.x + P.w - 1 - x : it.x + x, Y = it.y + y; if (d[o + 3] > 200 && (SK ? SK[y * P.w + x] === 1 : sk.has(d[o] + ',' + d[o + 1] + ',' + d[o + 2]))) { if (covered(X, Y)) { px.push([X - it.x, Y - it.y, d[o], d[o + 1], d[o + 2]]); d[o + 3] = 0; m[y * P.w + x] = 1; n++; ch = true; } else { const c = onNape(X, Y); if (c) { d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; ch = true; } } } }
     if (!ch) return it; const o0 = it.napeCut; let top = cutTop, base = cutBase, rr = rnd; if (o0 && o0.x === it.x && o0.y === it.y && o0.w === P.w && o0.h === P.h) { top = Math.min(top, o0.top); base = Math.min(base, o0.base); rr = [...o0.rnd, ...rnd]; for (let i = 0; i < m.length; i++) if (o0.m[i]) { m[i] = 1; n++; } }   // (cut again, a second pass over a piece already cut: what was taken before stays taken)
     const img = viewCanvas(d, P.w, P.h); if (SK) img.skin = SK;   // (the cut piece keeps its skin mask, for a second pass)
+    const nape = { px: [...(it.nape && o0 && o0.w === P.w && o0.h === P.h ? it.nape.px : []), ...px], line: S.dark.slice(0, 3) };   // (what was taken, as it was drawn, in the piece's own box: napeHeal gives back what nothing covers once the figure is laid out)
     let hs = 2166136261; for (let i = 0; i < m.length; i++) if (m[i]) hs = Math.imul(hs ^ i, 16777619) >>> 0;   // (the cut's own pixels, hashed: it is part of the head match's memo key)
-    return { ...it, img, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, base, rest, rnd: rr, sig: top + ':' + base + ':' + rest + ':' + n + ':' + hs.toString(36) + ':' + rr.map(r => r.x + ',' + r.y + ',' + r.w + 'x' + r.h).join(';') } }; });
+    return { ...it, img, nape, napeCut: { x: it.x, y: it.y, w: P.w, h: P.h, m, top, base, rest, rnd: rr, sig: top + ':' + base + ':' + rest + ':' + n + ':' + hs.toString(36) + ':' + rr.map(r => r.x + ',' + r.y + ',' + r.w + 'x' + r.h).join(';') } }; });
   // and the hair lying behind the head goes under the collar with it: what the nape hid stays hidden (it would show through, in the hair's own colours, where the nape was)
   { const NC = (out.find(it => it.hb && it.napeCut) || {}).napeCut;
     if (NC) out = out.map(it => { if (it.slot.id !== 'hairback' || !it.img || it.lost || it.ed) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d); let ch = false;
@@ -3323,6 +3324,42 @@ function viewCollarBack(out) {                                      // the neck 
     const P = viewPix(it), o = P.d, bc = makeCanvas(w, 1), bg = bc.getContext('2d'); bg.fillStyle = `rgb(${o[0]},${o[1]},${o[2]})`; bg.fillRect(0, 0, w, 1); return { ...it, img: bc, x: nx0 - 1, y }; });   // (a cord or chain: round the neck, as wide as the collar's rise)
   out = out.filter(it => !it.nbRound);
   const k = out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)); return [...out.slice(0, k + 1), rise, ...round, ...out.slice(k + 1)]; }
+const napeMove = (N, dx, dy, cols) => { if (!N) return N; const mv = L => L && L.filter(p => !cols || !cols.includes(p[0])).map(([x, y, ...c]) => [x + dx - (cols ? cols.filter(k => k < x).length : 0), y + dy, ...c]); return { ...N, px: mv(N.px), held: mv(N.held) }; };   // (the nape's record in a piece moved in its box, or turned: columns taken out)
+// the nape the collar took is under the collar only where something lies over it once the whole figure is laid out (the new body, the tidy pass, the collar's
+// rise, what goes round the neck, the 3/4 turn). Whatever raised the cut (a collar line higher than a tee's, neckwear narrower than the nape or off to one side,
+// the head and the body turned each its own way), a pixel of it that nothing covers is not background inside the figure: it is the nape, as it was drawn,
+// with the head's line where it meets the background. Only the nape's own skin was taken, so no hair (no jaw or beard shape) comes back with it.
+const napeHealMemo = new Map();
+function napeHeal(items, v) {
+  if (v !== 'back' && v !== 'qback') return items;
+  const k = items.findIndex(it => it && it.nape && (it.nape.px.length || (it.nape.held || []).length) && it.img && !it.lost && !it.ed); if (k < 0) return items;
+  const hb = items[k], N = hb.nape, key = v + '|' + items.map(it => it && it.img && !it.lost ? itemKey(it) + (it.clip ? ':' + it.clip.sx + ',' + it.clip.sw : '') : '').join('|') + '|' + N.px.map(p => p.join(',')).join(';') + '|' + (N.held || []).map(p => p.join(',')).join(';');
+  let fix = napeHealMemo.get(key);
+  if (fix === undefined) { fix = null; const P = viewPix(hb), d = new Uint8ClampedArray(P.d), pix = items.map((it, i) => i !== k && it && it.img && !it.lost && !it.ed ? itemPix(it) : null).filter(Boolean);
+    // the figure as laid out, in a box one pixel wider than it all round
+    let X0 = hb.x, Y0 = hb.y, X1 = hb.x + P.w, Y1 = hb.y + P.h; for (const Q of pix) { X0 = Math.min(X0, Q.x0); Y0 = Math.min(Y0, Q.y0); X1 = Math.max(X1, Q.x0 + Q.w); Y1 = Math.max(Y1, Q.y0 + Q.h); }
+    X0--; Y0--; X1++; Y1++; const BW = X1 - X0, BH = Y1 - Y0, U = new Uint8Array(BW * BH), at = (X, Y) => (Y - Y0) * BW + X - X0;
+    for (const Q of pix) for (let y = 0; y < Q.h; y++) for (let x = 0; x < Q.w; x++) if (Q.d[(y * Q.w + x) * 4 + 3] > 127) U[at(Q.x0 + x, Q.y0 + y)] = 1;
+    const own = (x, y) => x >= 0 && y >= 0 && x < P.w && y < P.h && d[(y * P.w + x) * 4 + 3] > 127, setPx = (x, y, c) => { const o = (y * P.w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; U[at(hb.x + x, hb.y + y)] = 1; };
+    for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) if (own(x, y)) U[at(hb.x + x, hb.y + y)] = 1;
+    const free = (x, y) => x >= 0 && y >= 0 && x < P.w && y < P.h && !own(x, y) && !U[at(hb.x + x, hb.y + y)];
+    // the nape taken: back as it was drawn, where nothing lies over it
+    const back = [], skinC = new Set(); for (const [x, y, r, g, b] of N.px) { skinC.add(r + ',' + g + ',' + b); if (free(x, y)) { setPx(x, y, [r, g, b]); back.push([x, y]); } }
+    // what the front has below the collar line, left empty: where it is shut in inside the figure (between the head, its hair and the collar), the nape goes on
+    // down to the collar, in the nape's own colour above it or beside it (never hair)
+    if (N.held && N.held.length) { const ext = new Uint8Array(BW * BH), st = []; const sd = q => { if (!U[q] && !ext[q]) { ext[q] = 1; st.push(q); } };
+      for (let X = 0; X < BW; X++) { sd(X); sd((BH - 1) * BW + X); } for (let Y = 0; Y < BH; Y++) { sd(Y * BW); sd(Y * BW + BW - 1); }
+      while (st.length) { const q = st.pop(), X = q % BW, Y = (q / BW) | 0; if (X > 0) sd(q - 1); if (X < BW - 1) sd(q + 1); if (Y > 0) sd(q - BW); if (Y < BH - 1) sd(q + BW); }
+      const S = viewPalette(new Uint8ClampedArray(N.px.flatMap(p => [p[2], p[3], p[4], 255]))), skinAt = (x, y) => own(x, y) && skinC.has(d[(y * P.w + x) * 4] + ',' + d[(y * P.w + x) * 4 + 1] + ',' + d[(y * P.w + x) * 4 + 2]) ? d.slice((y * P.w + x) * 4, (y * P.w + x) * 4 + 3) : null;
+      for (const [x, y] of N.held.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])) { if (!free(x, y) || ext[at(hb.x + x, hb.y + y)]) continue;
+        let c = skinAt(x, y - 1); for (let j = 1; j <= 3 && !c; j++) c = skinAt(x - j, y) || skinAt(x + j, y); if (!c) c = S.list.length ? S.mid : N.line;
+        setPx(x, y, c); back.push([x, y]); } }
+    if (back.length) { const T = rig2On() && !TPL_RAW ? rig2Tones(items) : null, L = T ? T[3] : N.line;
+      for (const [x, y] of back) if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const X = hb.x + x + a, Y = hb.y + y + b; return X >= X0 && Y >= Y0 && X < X1 && Y < Y1 && !U[at(X, Y)]; })) { const o = (y * P.w + x) * 4; d[o] = L[0]; d[o + 1] = L[1]; d[o + 2] = L[2]; }
+      fix = viewCanvas(d, P.w, P.h); }
+    if (napeHealMemo.size > 200) napeHealMemo.clear(); napeHealMemo.set(key, fix); }
+  return fix ? items.map((it, i) => i === k ? { ...it, img: fix, flip: false, clip: null } : it) : items;
+}
 const napeUnder = (rnd, X, Y) => rnd.some(r => X >= r.x && Y >= r.y && X < r.x + r.w && Y < r.y + r.h && (!r.d || r.d[((Y - r.y) * r.w + X - r.x) * 4 + 3] > 200));   // (what goes round the neck covers this pixel, from behind: viewCollarBack)
 function viewPinaforeBack(it, out, v) {                            // a pinafore from behind: its plain back panel up to the shoulder blades, two straps from it over the shoulders, the shirt (its sleeves' colour) between
   const kd = viewGarmentBack(it, 'top', true), pl = viewGarmentBack(it, 'top', false), sl = out.find(o => (o.slot.id === 'usleeve' || o.slot.id === 'lsleeve') && o.img && !o.lost);
@@ -4057,10 +4094,11 @@ function viewBackHeadMatch(out) {
         for (let k = 1; k <= 8; k++) { const c = at(X, Y + k); if (c >= 0 && isHair(c)) return c; } return -1; };
       const keyAt = o => (src[o] << 16) | (src[o + 1] << 8) | src[o + 2]; let hDom = 0, hDk = -1; { const cnt = new Map(), lum = k => 0.3 * (k >> 16) + 0.59 * ((k >> 8) & 255) + 0.11 * (k & 255); for (let o = 0; o < src.length; o += 4) if (src[o + 3] > 127 && isHair(o)) cnt.set(keyAt(o), (cnt.get(keyAt(o)) || 0) + 1);
         let mx = 0; for (const [k, c] of cnt) { if (c > mx) { mx = c; hDom = k; } } for (const [k, c] of cnt) if (c > 3 && (hDk < 0 || lum(k) < lum(hDk))) hDk = k; if (hDk === hDom) hDk = -1; }   // (the hair's main colour, and its darkest: its edge line, where it has one)
-      const pass = LR => { let n = 0; for (let Y = Math.max(0, y0); Y < Math.min(yLim, y1); Y++) { let l = -1, r = -1; for (let X = 0; X < W; X++) if (at(X, Y) >= 0) { if (l < 0) l = X; r = X; }
+      let held = [];   // (what the front has below the collar line that is left empty here: napeHeal fills what of it is shut in inside the figure)
+      const pass = LR => { let n = 0; held = []; for (let Y = Math.max(0, y0); Y < Math.min(yLim, y1); Y++) { let l = -1, r = -1; for (let X = 0; X < W; X++) if (at(X, Y) >= 0) { if (l < 0) l = X; r = X; }
         for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4, wn = want(X, Y), has = B[Y * W + X] === 1;
           if (has && !wn) { if (src[q + 3] > 0 && !keepLong(X, Y)) { d[q + 3] = 0; n++; } }
-          else if (!has && wn && cut(X, Y) && !(LR && LR[Y])) { }          // (the nape under the collar stays empty: nothing grows there)
+          else if (!has && wn && cut(X, Y) && !(LR && LR[Y])) { if (!inNC(X, Y)) held.push([X, Y]); }          // (the nape under the collar stays empty: nothing grows there)
           else if (!has && wn && hairCols) { let o = -1;                    // hair grows where the front has it: its colour from the hair above or beside (never the skin of the nape or its outline)
             o = hairFrom(X, Y);   // (on a row long hair runs through, the nape the collar took grows as any other: the hair's colours with its darkest tone as the main one, the edge passes giving it its line)
             if (o >= 0) { const c = keyAt(o) === hDk ? hDom : keyAt(o); d[q] = c >> 16; d[q + 1] = (c >> 8) & 255; d[q + 2] = c & 255; d[q + 3] = 255; n++; } }
@@ -4087,11 +4125,13 @@ function viewBackHeadMatch(out) {
       // long hair hanging down both sides covers the nape between: no window of skin under it
       if (hairCols) for (let Y = Math.max(nk.y - 6, y0); Y < Math.min(yLim, y1); Y++) { let a = -1, b = -1; for (let X = x0; X < x1; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (longCol[X] && d[q + 3] > 127 && !skinPx(d, q)) { if (a < 0) a = X; b = X; } }
         if (a >= 0 && b - a > 6) for (let X = a + 1; X < b; X++) { const q = ((Y - y0) * w + X - x0) * 4; if (d[q + 3] > 127 && skinPx(d, q)) { const o = hairFrom(X, Y); if (o >= 0) { d[q] = src[o]; d[q + 1] = src[o + 1]; d[q + 2] = src[o + 2]; n++; } } } }
+      fix.held = held;
       if (n) { fix.hb = { img: viewCanvas(d, w, h), x: x0, y: y0 };
         for (const i of hbk) { const it = out[i], Q = viewPix(it), dd = new Uint8ClampedArray(Q.d), R = rs && rs.get(i); let m = 0; if (R) for (let o = 0; o < R.length; o++) if (R[o]) { dd.set(it.napeHid.d.subarray(o * 4, o * 4 + 4), o * 4); m++; } for (let y = 0; y < Q.h; y++) { const Y = it.y + y; if (Y >= yLim) break; for (let x = 0; x < Q.w; x++) { const o = (y * Q.w + x) * 4; if (dd[o + 3] > 0 && !want(it.x + x, Y) && !keepLong(it.x + x, Y)) { dd[o + 3] = 0; m++; } } } if (m) fix.cut.set(i, viewCanvas(dd, Q.w, Q.h)); } } }
     if (headMatchMemo.size > 80) headMatchMemo.clear(); headMatchMemo.set(key, fix); }
-  if (!fix.hb && !fix.cut.size) return out;
-  return out.map((it, i) => i === hi && fix.hb ? { ...it, img: fix.hb.img, x: fix.hb.x, y: fix.hb.y, flip: false, clip: null } : fix.cut.has(i) ? { ...it, img: fix.cut.get(i), flip: false, clip: null } : it);
+  const held = (H, x, y) => H && H.nape && fix.held && fix.held.length ? { ...H.nape, held: fix.held.map(([X, Y]) => [X - x, Y - y]) } : H.nape;
+  if (!fix.hb && !fix.cut.size) return fix.held && fix.held.length && hb.nape ? out.map((it, i) => i === hi ? { ...it, nape: held(it, it.x, it.y) } : it) : out;
+  return out.map((it, i) => i === hi && fix.hb ? { ...it, img: fix.hb.img, x: fix.hb.x, y: fix.hb.y, flip: false, clip: null, nape: held({ nape: napeMove(it.nape, it.x - fix.hb.x, it.y - fix.hb.y) }, fix.hb.x, fix.hb.y) } : fix.cut.has(i) ? { ...it, img: fix.cut.get(i), flip: false, clip: null } : it);
 }
 function viewBack2Dress(out, items) {                              // the front's body turned round: hands, neckwear and clothes from behind; what hangs at the back over the body
   const ok = it => it && it.img && !it.lost && !it.ed, nm = it => it.ref ? ((assetList(it.ref.cat) || [])[it.ref.idx] || {}).n || '' : '';
@@ -4129,10 +4169,11 @@ function viewItems(items, v) {                                     // another vi
     for (let i = 0; i < n; i++) del.push(lo + Math.floor((i + 0.5) * (hi - lo + 1) / n));   // (columns of the far half, spread evenly: a narrower far side, nothing cut from the near one)
     const dx = nearL ? sq[0] - sb[0] : sq[1] - (sb[1] - n);
     const turn = it => { const src = viewDrawn(it), w = src.width, h = src.height, cols = del.filter(c => c >= it.x && c < it.x + w).map(c => c - it.x), before = del.filter(c => c < it.x).length;
-      if (!cols.length) return { ...it, img: src, flip: false, clip: null, x: it.x - before + dx };
+      const nape = it.nape && napeMove(it.nape, 0, 0, cols);   // (the nape the collar took turns with its piece)
+      if (!cols.length) return { ...it, img: src, flip: false, clip: null, x: it.x - before + dx, nape };
       const key = itemKey(it) + '|qturn|' + it.x + '|' + cols.join(','); let c = viewMemo.get(key);
       if (!c) { c = makeCanvas(w - cols.length, h); const g = c.getContext('2d'); let x0 = 0, at = 0; for (const cc of [...cols, w]) { if (cc > x0) { g.drawImage(src, x0, 0, cc - x0, h, at, 0, cc - x0, h); at += cc - x0; } x0 = cc + 1; } if (viewMemo.size > 400) viewMemo.clear(); viewMemo.set(key, c); }
-      return { ...it, img: c, flip: false, clip: null, x: it.x - before + dx, sway: undefined }; };
+      return { ...it, img: c, flip: false, clip: null, x: it.x - before + dx, sway: undefined, nape }; };
     for (const it of back) if (G.inG(it) && it.img && !it.lost && !ownIds.has(it.slot.id)) { const id = it.slot.id + (it.hb ? '*' : ''); if (!repl.has(id)) repl.set(id, []); repl.get(id).push(turn(it)); } }
   const used = new Map(), res = [];   // (each piece where that piece is in the 3/4-behind order: long hair over a cape stays over it)
   for (const it of out) { const id = it.slot.id + (it.hb ? '*' : ''), R = repl.get(id); if (!R || ownIds.has(it.slot.id)) { res.push(it); continue; } const k = used.get(id) || 0; if (k < R.length) { res.push(R[k]); used.set(id, k + 1); } }
@@ -4548,6 +4589,7 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   if (r2) { try { const v2 = vst ? vst[0] : 'q'; items = rig2Outline(rig2Tidy(rig2Items(items, v2), v2), v2); RIG2_DX = rig2View(v2).jx || null; } catch (e) { reportError(e, 'new body'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = limbTaper(items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'taper'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = despeckle(items, vst ? vst[0] : 'q'); }   /* (not a draft in the sheet's greys: that is the art itself) */ catch (e) { reportError(e, 'despeckle'); } }
+  if (!editing && !TPL_RAW && vst) { try { items = napeHeal(items, vst[0]); } catch (e) { reportError(e, 'nape'); } }   // (the nape the collar took, given back where nothing covers it)
   if (!editing && ((vst ? !!vst[1] : false) !== !!(AN_DRAWING && AN_FLIP_NOW))) items = items.flatMap(it => viewReadable(it, vst ? vst[0] : 'q'));   // (drawn mirrored: writing pre-turned so it reads) else if (!AN_DRAWING || !vst) VIEW_LAST = { v: 'q', mir: false, ax: 40 };
   if (VIEW_CAPTURE && !editing) VIEW_CAPTURE(items);              // (the draw-this-view editor reads the laid-out pieces)
   // 2) pose test: bend the pieces on the skeleton (never while editing pixels)

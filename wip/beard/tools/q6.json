@@ -1,0 +1,17 @@
+[
+ {"t": "q_denim_short_thin_bob_r0", "sz": "short", "b": "thin", "rig2": 0, "hair": "Bob", "head": "Oval", "top": "Tee", "jacket": "Denim", "views": [1, 3, 4]},
+ {"t": "q_denim_teen_bob_r1", "sz": "teen", "b": "thin", "rig2": 1, "hair": "Bob", "head": "Oval", "top": "Tee", "jacket": "Denim", "views": [1, 3, 4]},
+ {"t": "q_bcrew_short_reg_bob_r1", "sz": "short", "b": "regular", "rig2": 1, "hair": "Bob", "head": "Oval", "top": "Busty crew", "collar": "Female torso", "views": [1, 3, 4]},
+ {"t": "q_fsuit_short_preg_bob_r0", "sz": "short", "b": "pregnant", "rig2": 0, "hair": "Bob", "head": "Oval", "top": "Tee", "jacket": "Frank suit", "views": [1, 3, 4]},
+ {"t": "q_longcoat_reg_feath_r1", "sz": "regular", "b": "regular", "rig2": 1, "hair": "Feathered", "head": "Oval", "top": "Tee", "jacket": "Longcoat", "views": [1, 3, 4]},
+ {"t": "q_dsuit_reg_thin_r1", "sz": "regular", "b": "thin", "rig2": 1, "hair": "Bob", "head": "Oval", "top": "Tee", "jacket": "Darrick suit", "views": [1, 3, 4]},
+ {"t": "q_d2_scoop_band_aged_r0", "sz": "regular", "b": "pregnant", "rig2": 0, "hair": "Sophia long", "head": "Aged", "top": "Busty scoop", "collar": "Female torso", "neck": "Bandana", "views": [1, 3, 4]},
+ {"t": "q_d2_vneck_scarf_r1", "sz": "regular", "b": "pregnant", "rig2": 1, "hair": "Sophia long", "head": "Oval", "top": "Busty v-neck", "collar": "Female torso", "neck": "Scarf", "views": [1, 3, 4]},
+ {"t": "q_rod_muff_r1", "cast": "Roddy", "rig2": 1, "neck": "Muffler", "views": [1, 3, 4]},
+ {"t": "q_rod_muff_r0", "cast": "Roddy", "rig2": 0, "neck": "Muffler", "views": [1, 3, 4]},
+ {"t": "q_tied_muff_preg_r1", "sz": "regular", "b": "pregnant", "rig2": 1, "hair": "Tied", "head": "Aged", "top": "Busty crew", "collar": "Female torso", "neck": "Muffler", "views": [1, 3, 4]},
+ {"t": "q_charles_r1", "cast": "Charles", "rig2": 1, "views": [1, 3, 4]},
+ {"t": "q_charles_short_r1", "cast": "Charles", "rig2": 1, "sz": "short", "views": [1, 3, 4]},
+ {"t": "q_band_reg_r1", "sz": "regular", "b": "regular", "rig2": 1, "hair": "Crew", "head": "Oval", "top": "Tee", "neck": "Bandana", "views": [1, 3, 4]},
+ {"t": "q_band_longcoat_r1", "sz": "regular", "b": "regular", "rig2": 1, "hair": "Crew", "head": "Oval", "top": "Tee", "jacket": "Longcoat", "neck": "Bandana", "views": [1, 3, 4]}
+]
