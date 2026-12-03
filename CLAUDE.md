@@ -166,16 +166,13 @@ Known noise:
 - **The far leg at 3/4 behind** is one step darker than the original drawing. The near leg overlaps 2 pixels more at 3/4. (Both reported; neither was overruled.)
 - **Children:** teen is the short thin adult body. Child is about 80 rows (3 heads) and small child about 62 rows (2.3 heads), on bodies of their own. They keep the adult head drawing, come in regular and thin builds only (no big, no pregnant), and the small child has no neck. Long hair and the hijab are allowed to be wider than a child's shoulders for now. Generated basic clothes come first, then jackets and originals.
 - **Soft edges on rotated limbs** are accepted.
+- **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
-## Where things stand (2 December 2026)
+## Where things stand (3 December 2026)
 
-- **Last release:** stage 5b. The children's bare bodies are in the generator but not yet in the tool. On the same release, ankle shade specks were removed from every body.
-- **In progress, on branch `wip/children-5c`:** bringing the children into the tool with generated clothes. It has one size control (Regular, Short, Teen, Child, Small child), child skeletons and hands, and simple rules for what can't fit a child yet (shoes, jackets, cast originals). This work was interrupted twice by restarts and is **unfinished and unchecked**. Start by diffing it against `main` and deciding whether to build on it or restart.
-- **Open bug, found on 2 December while moving to git:** three browser-suite sections (`card_t`, `shot_t`, `rim_t`) crash with `TypeError: Cannot read properties of undefined (reading 'data')` in `pinholes()`, called from `drawPuppet` during a scene render (`anRenderAll`). It has happened on every test run since at least 30 November; a run on 11 November was clean. The old pass rules only looked at the last lines of each section, so nobody saw it. `tests/run_all.sh` now reports it as KNOWN and fails on any other crash. This may affect rendering scenes in the tool, so it should be fixed first in the next session.
-- **Waiting on Chris** when the children come back:
-  - child shoes (the original shoe drawings are too big; a simple generated child shoe is the likely answer);
-  - whether jackets are hidden on child sizes for now;
-  - what happens if the new body is switched off on a child.
+- **Last release:** stage 5c (3 December). Children (Teen, Child, Small child) are in the tool on the new body, and the scene-render crash in `pinholes()` is fixed. Details in `docs/STAGES.md`; pictures and report in `wip/5c/out/`.
+- **Next job (Chris agreed):** from behind, Short and Teen characters show a two-row band of hair colour under the nape on some hairstyles. It was already there in 5b. Fix it on its own, with a before-and-after for Chris.
+- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added).
 
 ## Ideas parked (later, unless Chris raises them)
 
