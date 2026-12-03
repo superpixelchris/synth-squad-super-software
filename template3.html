@@ -258,6 +258,7 @@
   table.wt .chip{display:inline-block;width:26px;height:12px;border:1px solid #000}
   .seg button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
   .seg button:disabled{opacity:.4;cursor:default}
+  #body2Btn:disabled, .crsec .tile:disabled{opacity:.4;cursor:default}
   /* Create / Workshop modes */
   body.mode-create .ws-only{display:none!important} body.mode-workshop .cr-only{display:none!important}
   body.mode-moves .ws-only:not(.mv-ok), body.mode-moves .cr-only:not(.mv-ok){display:none!important} body:not(.mode-moves) .mv-only{display:none!important}
@@ -3986,10 +3987,10 @@ let HEAD_MATCH_BUSY = false;
 function viewFrontHeadMask() {                                     // the front view's head and hair, as a mask [W x H] (laid out apart, once per look)
   if (HEAD_MATCH_BUSY) return null; HEAD_MATCH_BUSY = true;
   const keep = { cap: VIEW_CAPTURE, v: VIEW_ART_V, rest: restItems, axes: viewItems.axes };
-  try { const its = vdLayout(1), W = puppet.w, H = puppet.h, M = new Uint8Array(W * H); let any = false, nk = null;
+  try { const its = vdLayout(1), W = puppet.w, H = puppet.h, M = new Uint8Array(W * H), KH = rig2On() ? hKidHead() : 0; let any = false, nk = null;   // (KH: the laid-out pieces are captured after rig2Items, which put a child's head on its own rows; the back is matched on the regular body's)
     for (const it of its) { if (it.slot.id === 'head') { const Q = viewPix(it); let l = 1e9, r = -1; for (let y = 0; y < Q.h; y++) for (let x = 0; x < Q.w; x++) if (Q.d[(y * Q.w + x) * 4 + 3] > 127) { l = Math.min(l, x); r = Math.max(r, x); } if (r >= 0) nk = { ax: 2 * it.x + l + r }; }
       if (!['head', 'hair', 'hairback', 'earL', 'earR'].includes(it.slot.id)) continue; const P = viewPix(it);
-      for (let y = 0; y < P.h; y++) { const Y = it.y + y; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x; if (X >= 0 && X < W && P.d[(y * P.w + x) * 4 + 3] > 127) { M[Y * W + X] = 1; any = true; } } } }
+      for (let y = 0; y < P.h; y++) { const Y = it.y - KH + y; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x; if (X >= 0 && X < W && P.d[(y * P.w + x) * 4 + 3] > 127) { M[Y * W + X] = 1; any = true; } } } }
     return any && nk ? { M, axis: nk.ax } : null; }   // (axis: the head's own middle, twice over: left + right edge)
   finally { VIEW_CAPTURE = keep.cap; VIEW_ART_V = keep.v; restItems = keep.rest; viewItems.axes = keep.axes; HEAD_MATCH_BUSY = false; }
 }
@@ -4865,6 +4866,7 @@ function rig2Items(items, v) {
   // its hand is the pack's own; a shoe is the made shoe in the worn shoe's colours; a jacket, and whatever else is only a drawing (cape, hood, neckwear,
   // badge, mantle, tattoos), is left off until it is made for this size. The head and everything on it is the adult's, unchanged; a prop stays in the hand.
   const kid = !!V.drawn, VR = kid ? (rig2Reg()[v] || rig2Reg().q) : V;
+  if (kid && V.head) items = items.map(it => it.slot.g === 'head' && it.slot.id !== 'prop' ? { ...it, y: it.y + V.head } : it);   // (the head and all on it, onto this body's rows: see hKidHead)
   const worn = id => items.some(it => it.slot.id === id && it.img && !it.lost && !it.ed), slotOf = id => puppet.slots.find(sl => sl.id === id);
   const near = (id, g, names, sfx = '') => { const it = items.find(it => it.slot.id === id && it.img && !it.lost && !it.ed); if (!it) return null;      // a skirt or jacket: the length nearest to where the worn one ends
     const end = it.y + it.img.height - 1, at = n => { const q = VR.parts[g + ':' + n + sfx + ':' + id]; return q ? Math.abs(q[1] + q[3].length - 1 - end) : 1e9; }; return names.slice().sort((a, b) => at(a) - at(b))[0]; };
@@ -6821,6 +6823,10 @@ const pupHeight = () => { const h = puppet.height; return h === 'short' ? 'short
 const hDrawn = () => { const h = pupHeight(); return DRAWN_SIZES.includes(h) ? RIG2_PACK[rig2Body()].q : null; };   // this figure's pack entry, if its size is a drawn one
 const hHeadAt = size => size === 'regular' ? 0 : size === 'short' ? hMap().head : RIG2_PACK[rig2Body()].q.head;   // how far the head sits below the regular body's, at a size
 const hDropHead = () => hHeadAt(pupHeight());
+// A drawn size's head goes onto its own rows in one place, rig2Items, where the body becomes the child's. Until then (every rule of the tool that
+// relates the head to the drawn body: the collar from behind, the nape, the back of the head matched to the front, neckwear, the jaw) the head sits
+// on the regular body's rows with the drawings it is judged against, as on an adult. hKidHead: how far rig2Items moves it (0 on any other size).
+const hKidHead = () => { const D = hDrawn(); return D ? D.head : 0; };
 const hDrawnY = y => pupHeight() !== 'short' ? y : y + hBelow(y);   // the row a row of a regular drawing lands on when the drawing is fitted to this height (the row map alone: heightFit)
 // A row of the regular body on a drawn body: between the two landmarks of the trunk it lies between, in proportion (to the half row). On the short body
 // the same rule gives the row map's own answer for the waist and root bones (79 and 84.5), which is why they keep the row map there.
@@ -6862,7 +6868,7 @@ function heightFit(items) {
   for (const it of items) {
     if (it.lost || it.ed || !it.img || it.slot.id === 'prop') { out.push(it); continue; }   // props hang on the (already moved) joints
     const nat = it.slot.id === 'top' && it.ref && modTopDef(it.slot, it.ref.idx) ? 'regular' : nativeHeight(it.ref);   // (a rebuilt top is the regular torso, whatever height its old drawing was)
-    if (it.slot.g === 'head') { const d = hHeadAt(want) - hHeadAt(nat); out.push(d ? { ...it, y: it.y + d } : it); continue; }   // the head: moved whole, by how far this size's head is below the one it was drawn for
+    if (it.slot.g === 'head') { const d = hHeadAt(rows) - hHeadAt(nat); out.push(d ? { ...it, y: it.y + d } : it); continue; }   // the head: moved whole, by how far this size's head is below the one it was drawn for (a drawn size: to the regular body's head, as its drawings stay there; rig2Items puts it on the child's own rows, hKidHead) for
     if (nat === rows) { out.push(it); continue; }
     const toShort = rows === 'short';
     const r = hResample(it.img, toShort ? it.y : it.y, toShort); if (!r.img) continue;
@@ -6884,9 +6890,17 @@ function setSize(kind, quiet) {
   else { if (kind === 'short' && pupSize() === 'teen') setBody('regular', true);   // (Short from Teen: the short body in the regular build, or the click would change nothing)
     puppet.height = kind;
     if (DRAWN_SIZES.includes(kind)) { puppet.rig2 = 1; if (!sizeBuilds(kind).includes(puppet.body)) setBody('regular', true); } }
-  heightCache.clear(); renderBodySeg(); if (!quiet) { renderAll(); scheduleCommit(); }
+  sizeFit(); heightCache.clear(); renderBodySeg(); if (!quiet) { renderAll(); scheduleCommit(); }
 }
-function setRig2(on) { puppet.rig2 = on ? 1 : 0; if (!on && DRAWN_SIZES.includes(puppet.height)) { puppet.height = 'short'; heightCache.clear(); } renderBodySeg(); }   // the new body's switch (a child has no body of today's: it goes back to Short)
+// What a size cannot wear yet. A child's body (a drawn size) wears no jacket: a jacket worn is hidden, its sleeves go back to the top, and it comes back
+// when the character is an adult size again (kidOff marks it). Called wherever the size or the jacket changes: setSize, afterPick, a random look.
+function sizeFit() {
+  const j = slotById('jacket'); if (!j) return;
+  if (DRAWN_SIZES.includes(pupHeight())) { if (j.vis && j.a >= 0) { j.vis = false; j.kidOff = 1; jacketSleeves(false); } }
+  else if (j.kidOff) { delete j.kidOff; if (j.a >= 0) { j.vis = true; jacketSleeves(true); } }
+}
+const kidSize = () => DRAWN_SIZES.includes(pupHeight());     // a child size: a body of its own, on the new body only
+function setRig2(on) { if (!on && kidSize()) return; puppet.rig2 = on ? 1 : 0; renderBodySeg(); }   // the new body's switch (a child has no body of today's: on a child size it stays on, and the button is greyed)
 // Body type: tops and jackets switch to their thin / big / pregnant version, arms move to suit, and the arm art matches.
 const BODY_ARMS = { regular: 'Medium', thin: 'Thin', big: 'Thick', pregnant: 'Medium' };
 function setBody(kind, quiet) {
@@ -6917,7 +6931,7 @@ const PERSON_NAMES = ['Ada', 'Amara', 'Anil', 'Arlo', 'Aziz', 'Bea', 'Bram', 'Ca
   'Pia', 'Quinn', 'Rafa', 'Remy', 'Rosa', 'Rui', 'Saba', 'Sami', 'Sol', 'Suki', 'Tam', 'Tess', 'Theo', 'Uma', 'Vik', 'Wren', 'Xavi', 'Yara', 'Yusuf', 'Zara', 'Zeke'];
 function randomPersonName() { const r = () => Math.floor(Math.random() * 1e9); return PERSON_NAMES[r() % PERSON_NAMES.length] + ' ' + (100 + r() % 900); }   // (a number too: two Miras in a cast can be told apart)
 function randomizeLook() { return withRenderHold(() => randomizeLook1.apply(this, arguments)); }
-function randomizeLook1() { const r = randomizeLook0.apply(this, arguments); { const b = slotById('badge'); if (b && b.vis && b.a >= 0 && isCharOnly(b.cat || 'badge', b.a)) b.vis = false; }   /* (a cast member's own badge doesn't stay on a random look) */ modMigratePuppet(puppet); slvRandom(); { const h = slotById('hips'); if (h && h.tmod) trsApply(trsRandom({ fit: h.tmod.fit, len: h.tmod.len }), true); } return r; }
+function randomizeLook1() { const r = randomizeLook0.apply(this, arguments); { const b = slotById('badge'); if (b && b.vis && b.a >= 0 && isCharOnly(b.cat || 'badge', b.a)) b.vis = false; }   /* (a cast member's own badge doesn't stay on a random look) */ modMigratePuppet(puppet); slvRandom(); { const h = slotById('hips'); if (h && h.tmod) trsApply(trsRandom({ fit: h.tmod.fit, len: h.tmod.len }), true); } sizeFit(); return r; }
 // the twists a random look can have (one at most), and how often each comes up
 const TWISTS = [{ k: 'hair', w: 3, label: 'unexpected hair' }, { k: 'dye', w: 2, label: 'dyed hair' }, { k: 'loud', w: 2, label: 'loud colours' },
   { k: 'lower', w: 1, label: 'unexpected legwear' }, { k: 'shoe', w: 1, label: 'unexpected shoes' }, { k: 'extra', w: 3, label: 'a stand-out extra' }];
@@ -7182,7 +7196,7 @@ const NECK_COLLARED_DRAWN = new Set(['Charles shirt', 'Darrick shirt']);   // (d
 const COLLARED = new Set(['Pocket', 'Shirt', 'Short sleeve', 'Braces shirt', 'Casual shirt', 'Shed shirt']);   // never sleeveless in random looks
 const topNameNow = () => { const t = slotById('top'); return t && t.a >= 0 && assetList('top')[t.a] ? assetList('top')[t.a].n : ''; };
 const jacketOn = () => { const j = slotById('jacket'); return !!(j && j.vis && j.a >= 0); };
-function afterPick(s, was) { if (s.id === 'jacket') jacketSleeves(s.a >= 0); if (s.id === 'top' && !jacketOn() && slotById('usleeve')) { const st = was || sleeveStyle(); setSleeves(isTankTop() ? 'none' : st === 'custom' ? 'short' : st, true); } }
+function afterPick(s, was) { if (s.id === 'jacket') { jacketSleeves(s.a >= 0); sizeFit(); } if (s.id === 'top' && !jacketOn() && slotById('usleeve')) { const st = was || sleeveStyle(); setSleeves(isTankTop() ? 'none' : st === 'custom' ? 'short' : st, true); } }
 function setSleeves(kind, quiet) {
   const u = slotById('usleeve'), l = slotById('lsleeve');
   if (u && l) { const m = { ...SLV_DEFAULT, ...(u.smod || {}) };                 // the modular sleeve: a length (and roll) on the same fit and print
@@ -18422,10 +18436,12 @@ function crSection(sec) {
   if (kind === 'slot') {
     const s = slotById(id); if (!s) return null;
     const list = assetList(s.cat); if (!list.some(Boolean)) return null;
-    head(label); const g = grid();
+    const kidOff = id === 'jacket' && kidSize();             // (no jacket is made for a child yet: the row is shown greyed)
+    head(label, kidOff ? el('span', { className: 'hint', textContent: 'not made for children yet: choose an adult or teen size to wear one' }) : null); const g = grid();
     if (!['lids', 'head', 'hand'].includes(id)) tt(g, 'None', s.a < 0 || !s.vis, wear(s, -1), { none: true, item: itemThumb(s, s.cat, null) });
     const modB = id === 'top' && modTops() ? modTops().base : -1;   // (tops: just the standard torso; it's built from the pieces below)
     list.forEach((as, i) => { if (as && !(id === 'lids' && i === LID_CLOSED) && (modB < 0 || i === modB)) tt(g, modB >= 0 ? 'Torso' : as.n, (s.a === i || (modB >= 0 && s.a >= 0)) && s.vis, wear(s, i), { tags: styleTagsOf(s.cat, i), co: isCharOnly(s.cat, i), item: itemThumb(s, s.cat, i) }); });
+    if (kidOff) for (const b of g.querySelectorAll('button')) { b.disabled = true; b.title = 'Jackets are not made for children yet'; }
   } else if (kind === 'tone') {
     head(label); const r = el('div', { className: 'row', style: 'flex-wrap:wrap;gap:3px' });
     const ref = puppet.slots.find(s => s.link === id && s.linked) || {};
@@ -18648,6 +18664,7 @@ function withRenderHold(f) { RENDER_HOLD++; try { return f(); } finally { if (--
 function syncBody2Btn() {                                       // the New body button always shows this character's switch (puppet.rig2)
   const b = $('body2Btn'); if (!b) return; const on = !!(puppet && puppet.rig2);
   b.textContent = 'New body: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const kid = on && kidSize(); b.disabled = kid; b.title = kid ? 'Children are made on the new body only, so it stays on. Choose an adult size to switch it off' : "Switch this character between today's body (off) and the new body (on). Saved with the character";
 }
 function renderAll() {
   if (RENDER_HOLD) { RENDER_PENDING = true; return; }
