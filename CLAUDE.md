@@ -140,7 +140,7 @@ Known noise:
 1. Work on a branch (one per batch of changes). Commit as you go.
 2. Run the full test set and look at the pictures. For anything visual, show Chris a before-and-after and wait for his OK.
 3. Build the release: `python3 release.py "<what changed>"`. This writes `dist/Synth Squad Super Software.html`. Then run `python3 tools/mktest.py` and check the test build matches what was tested (only the `BUILD_ID` date stamp may differ).
-4. Merge to `main`, then tag the commit, e.g. `git tag release/5c-children` and `git push --tags`. The tag is the rollback.
+4. Merge to `main`, then tag the commit, e.g. `git tag release/5c-children` and `git push --tags`. The tag is the rollback. (On 2 December this cloud session's GitHub access refused tag pushes with HTTP 403. If that happens, don't work around it: ask Chris to add the tag as a GitHub Release on that commit, and note the commit id in `docs/STAGES.md`.)
 5. Send Chris the HTML file with a short plain-English note of what changed. In Claude sessions, send it as a file. Optionally attach it to a GitHub Release for that tag.
 6. Add a short entry for the release to `docs/STAGES.md`, and to the design doc (Claude Doc `c5788e0e-57b6-4390-9558-f9f5edc7feed`, node `eaf1ceba-b2c5`) if that connector is available.
 
