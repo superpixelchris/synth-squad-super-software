@@ -29,4 +29,4 @@
   9600 pictures, 2548 differ, all behind / 3/4 behind (front 0). Triggers: long-chin heads (Aged, Jowly, Pointed, Darrick, Lauren, Sophia, Frank) with no
   neckwear; any head with Bandana/Scarf/Muffler; Lauren long hair never changes. Rows: regular 36-42, short/teen 50-52, child 61-66, small 79-84.
   Checked pictures by eye at 7-8x: in every case the hair (or skin) grown under the nape goes and the neck, collar or scarf shows, as on heads that never had it.
-- beard.png composed (wip/beard/out). Full test set started on b1.
+- beard.png composed (wip/beard/out). Full test set on b1 (md5 86a5189c0951b0a782323e79da8d0276, unchanged after the run): ALL PASSED (wip/beard/out/run_all.txt).
