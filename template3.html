@@ -2293,7 +2293,8 @@ function upWear(id) {                                            // put a piece 
 const SKIN_TORSO_MEMO = new Map();
 function pinholes(ctx) {                                         // background holes of 1-2 pixels with figure all round them take the colour most of their neighbours have
   const W = ctx.canvas.width, H = ctx.canvas.height; if (W > 400 || H > 400) return;   // (only on a 1:1 drawing canvas)
-  const id = ctx.getImageData(0, 0, W, H), d = id.data, op = (x, y) => x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 0, fill = [];
+  const id = ctx.getImageData(0, 0, W, H); if (!id) return;   // (the scene's light pass draws into a recorder that keeps no pixels: nothing to mend)
+  const d = id.data, op = (x, y) => x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 0, fill = [];
   const shut = (x, y, skip) => { let n = 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b; if (skip && X === skip[0] && Y === skip[1]) continue; if (!op(X, Y)) return false; n++; } return n > 0; };
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { if (d[(y * W + x) * 4 + 3]) continue;
     if (shut(x, y)) { fill.push([x, y]); continue; }

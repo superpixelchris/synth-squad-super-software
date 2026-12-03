@@ -16,11 +16,10 @@ ok=1; check() { if [ "$2" = "1" ]; then echo "  PASS  $1"; else echo "  FAIL  $1
 echo; echo "Results:"
 n=$(grep -c '^===' "$OUT/suite.log"); f=$(grep -c 'FAIL' "$OUT/suite.log")
 check "suite: $n of 30 sections ran, $f FAIL" "$([ "$n" = 30 ] && [ "$f" = 0 ] && echo 1)"
-# A section that crashes prints "Node.js v..." at its end. card_t, shot_t and rim_t have crashed on every build since late November
-# (TypeError in pinholes() during a scene render: see CLAUDE.md, open issues); any other crash is a failure.
+# A section that crashes prints "Node.js v..." at its end. Any crash is a failure. (card_t, shot_t and rim_t crashed from late
+# November to 3 December, in pinholes() during a scene render; fixed on 3 December, so no crash is expected any more.)
 crashed=$(awk '/^=== /{s=$2} /^Node.js v/{print s}' "$OUT/suite.log" | sort | tr '\n' ' ')
 if [ -z "$crashed" ]; then check "no suite section crashed" 1
-elif [ "$crashed" = "card_t rim_t shot_t " ]; then echo "  KNOWN suite sections crashing as before: $crashed(open issue, see CLAUDE.md)"
 else check "suite sections crashed: $crashed" 0; fi
 if diff <(grep -o 'flags.*' "$B/reference/suite4.log") <(grep -o 'flags.*' "$OUT/suite.log") > "$OUT/flags.diff"; then check "suite flags identical to the reference" 1
 else check "suite flags identical to the reference (see results/flags.diff)" 0; fi
