@@ -10,7 +10,7 @@ def tile(path, crop):
     im = Image.open(path).convert('RGBA').crop(crop); bg = Image.new('RGBA', im.size, BG + (255,)); bg.alpha_composite(im); return bg.convert('RGB').resize((im.width * S, im.height * S), Image.NEAREST)
 def ch(a, b): return int((np.array(Image.open(a).convert('RGBA')) != np.array(Image.open(b).convert('RGBA'))).any(2).sum())
 SW = (J(R, 'r6/sM'), J(R, 'r6/s36')); RV = (J(R, 'r6/rv5/main'), J(R, 'r6/rv5/br')); Q = (J(R, 'r6/q_main'), J(R, 'r6/q_b36'))
-R3 = (J(R, 'r3M'), J(R, 'r3_36')); PS = (J(R, 'psM'), J(R, 'ps36')); NW = (J(R, 'nwM'), J(R, 'nw36'))
+R3 = (J(R, 'r3M/r3'), J(R, 'r3_36/r3')); PS = (J(R, 'psM'), J(R, 'ps36')); NW = (J(R, 'nwM'), J(R, 'nw36'))
 blocks = [
  ('D1: the collar line higher than a tee\'s, no neckwear (Short, Teen, Regular)', [
   (SW, 'of_Suit_short_thin_Bob_r1', 'short', 'Suit, Short thin, Bob, new body'), (SW, 'of_Denim_teen_thin_Bob_r0', 'teen', "Denim, Teen, Bob, today's body"),
@@ -29,7 +29,7 @@ blocks = [
   (Q, 'q_band_longcoat_r1', 'regular', 'Bandana with a Longcoat, Regular (doubtful: the band covered the whole nape)'),
   (SW, 'jn_Roddy-suit_Shirt_Bandana_short_thin_r0_Mohican_Square', 'short', 'Bandana, Short: the band\'s bottom row shows beside the knot'),
   (NW, 'nw_Bandana_Bob_Long_short_r1', 'short', 'Bandana + Bob, Short (round-5 D1 case)')]),
- ('Your call (unchanged this round): arms raised and head tilted', [(R3, 'prnd2_06_up', 'child', 'Tied on Aged, Child, arms raised'), (PS, 'ps0_Tied_Aged_regular_b', 'regular', 'Tied on Aged, Regular, head tilted')]),
+ ('Posed: arms raised and head tilted (your call; the Charles tilt is new this round)', [(R3, 'pcast_Charles_new_tiltR', 'regular', 'Charles, head tilted: the nape given back at rest turns with the head (new this round)'), (R3, 'prnd2_06_up', 'child', 'Tied on Aged, Child, arms raised'), (PS, 'ps0_Tied_Aged_regular_b', 'regular', 'Tied on Aged, Regular, head tilted')]),
 ]
 cols = ['behind: main', 'behind: now', '3/4 behind: main', '3/4 behind: now']
 imgs = []
