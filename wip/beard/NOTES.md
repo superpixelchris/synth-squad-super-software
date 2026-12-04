@@ -195,5 +195,9 @@ Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before 
 - b36 (test build md5 6d25d32c9434..., commit after 9c53ee0 has no code change beyond the `grown` flag already in it): holes 0 / vgap 26 (34 px, all
   1-px, all present in b29 already) / slit 0 / sever 0 / stray 0 / speck 16 (the Short/Teen bandana's bottom row showing under the sunk head) / front 0.
   The 2-row hair slits beside a muffler on Tied (41 pictures in b35) now continue the hair down, as main does.
+- Reviewer 5's rv5 set on main and b36 (7576 each): front 0, holes 5 (the reviewer had 22): Charles arms up x2 (accepted posed), and three colour-sharing
+  pictures (skin 0 / hair 1) identical to round 5. Slit 2 (posed tilt; Small Curly colour case, identical to round 5). Strays 12, all skin 0 / hair 1 and
+  identical to round 5. Vgap 89, 1 px each, mostly Charles at Short/Teen (row 50, the hair's side by the collar, open at the edge).
+- Running: tmp r6all.sh on b36 (neckwear focus nw4.js, rv4, bnone, long hair, review 3, children, colour/identity/posed). Then compose6.py -> beard.png.
 - Next: reviewer-5 rv5 sets, reviewer-4 neckwear focus, long-hair/colour/
   identity/posed sets; beard.png; full test set.
