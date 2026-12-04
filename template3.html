@@ -3382,28 +3382,58 @@ function napeHealPosed(items, v, rig) {
     X0--; Y0--; X1++; Y1++; const BW = X1 - X0, BH = Y1 - Y0, top = new Int16Array(BW * BH).fill(-1), oth = new Uint8Array(BW * BH), at = (X, Y) => (Y - Y0) * BW + X - X0, inB = (X, Y) => X >= X0 && Y >= Y0 && X < X1 && Y < Y1;
     const src = (i, X, Y) => { const [x, y] = ap(I[i], X + 0.5, Y + 0.5), Q = pix[i], o = pixAt(Q, Math.floor(x), Math.floor(y)); return o >= 0 && Q.d[o + 3] > 127 ? o : -1; };
     pix.forEach((Q, i) => { if (!Q) return; const [a, b, c, e] = box[i]; for (let Y = b; Y < e; Y++) for (let X = a; X < c; X++) if (src(i, X, Y) >= 0) { top[at(X, Y)] = i; if (i !== k) oth[at(X, Y)] = 1; } });
-    const occ = (X, Y) => inB(X, Y) && top[at(X, Y)] >= 0, scr = (x, y) => ap(F[k], hb.x + x + 0.5, hb.y + y + 0.5).map(Math.floor);
+    const occ = (X, Y) => inB(X, Y) && top[at(X, Y)] >= 0;
     const own = (x, y) => x >= 0 && y >= 0 && x < P.w && y < P.h && d[(y * P.w + x) * 4 + 3] > 127;
-    const put = (x, y, c) => { const o = (y * P.w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; const [X, Y] = scr(x, y); if (inB(X, Y)) top[at(X, Y)] = Math.max(top[at(X, Y)], k); };
-    const free = (x, y) => { if (x < 0 || y < 0 || x >= P.w || y >= P.h || own(x, y)) return false; const [X, Y] = scr(x, y); return inB(X, Y) && !oth[at(X, Y)] && top[at(X, Y)] < 0; };
+    // the nape is the neck's: it stays where the body carries it (the neck's own bone), not where the head turns. A head pixel at rest is put back at the
+    // place on the picture the body takes it to, through the head pixel seen there
+    const nk = items.findIndex(it => it && it.slot && it.slot.id === 'neck' && it.img && !it.lost && !it.ed), Bm = nk >= 0 && Ms[nk] ? Ms[nk] : (rig.M.torso || { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+    const body = (x, y) => ap(Bm, hb.x + x + 0.5, hb.y + y + 0.5).map(Math.floor), loc = (X, Y) => { const [x, y] = ap(I[k], X + 0.5, Y + 0.5); return [Math.floor(x) - hb.x, Math.floor(y) - hb.y]; };
+    // a head pixel painted shows wherever the turned head draws it: often at two picture pixels. It is painted only where each other place it shows is
+    // also nape to come back, or lies under a piece drawn over the head; never where it would show on the background or over a piece below the head
+    const cand = new Uint8Array(BW * BH), shows = new Map();
+    for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) { const [x, y] = loc(X, Y); if (x < 0 || y < 0 || x >= P.w || y >= P.h) continue; const s = y * P.w + x; if (!shows.has(s)) shows.set(s, []); shows.get(s).push(at(X, Y)); }
+    const free = (X, Y) => { if (!inB(X, Y) || oth[at(X, Y)] || top[at(X, Y)] >= 0) return null; const [x, y] = loc(X, Y); if (!(x >= 0 && y >= 0 && x < P.w && y < P.h && !own(x, y))) return null;
+      const me = at(X, Y); for (const S of shows.get(y * P.w + x) || []) if (S !== me && (top[S] < 0 ? !cand[S] : top[S] < k)) return null; return [x, y]; };
+    const put = (X, Y, x, y, c) => { const o = (y * P.w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; top[at(X, Y)] = k; };
     let grown = 0; const back = [], skinC = new Set();
-    // what showed at rest is the nape seen: it shows wherever nothing lies over it now. What lay under the collar at rest is under it still, wherever the
-    // turn moves it: it comes back only where the turn would leave background shut in inside the figure, or a slit between the head and the collar
-    const shown = hb0.napeShown || new Set(), hid = [];
-    for (const [x, y, r, g, b] of N.px) { skinC.add(r + ',' + g + ',' + b); if (!shown.has(x + ',' + y)) { hid.push([x, y, [r, g, b]]); continue; } if (free(x, y)) { put(x, y, [r, g, b]); back.push([x, y]); } }
-    const late = [...hid, ...(N.held || []).filter(([x, y]) => shown.has(x + ',' + y)).map(([x, y]) => [x, y, null, 1]), ...(N.held || []).filter(([x, y]) => !shown.has(x + ',' + y)).map(([x, y]) => [x, y, null])];
+    // what showed at rest shows where the body now has it, wherever nothing lies over it. What lay under the collar at rest, and the place the head
+    // lay at rest that its turn leaves open, come back only where it would leave background shut in inside the figure, or a slit between head and collar
+    const shown = hb0.napeShown || new Set(), late = [], first = [];
+    // (the turn opens the head's old place only near the neck, as far as it moves the nape: from that many rows above the nape's top down)
+    const nAll = [...N.px, ...(N.held || [])], nMove = Math.max(0, ...nAll.map(([x, y]) => Math.abs(ap(F[k], hb.x + x + 0.5, hb.y + y + 0.5)[1] - ap(Bm, hb.x + x + 0.5, hb.y + y + 0.5)[1])));
+    const nTop = Math.min(...nAll.map(p => p[1])) - Math.ceil(nMove) - 1;
+    // every picture pixel asks which head pixel the body brings there (so the turn leaves no pixel of the nape unasked)
+    const Bd = Bm.a * Bm.d - Bm.b * Bm.c, Bi = { a: Bm.d / Bd, b: -Bm.b / Bd, c: -Bm.c / Bd, d: Bm.a / Bd, e: (Bm.c * Bm.f - Bm.d * Bm.e) / Bd, f: (Bm.b * Bm.e - Bm.a * Bm.f) / Bd };
+    const pxAt = new Map(N.px.map(p => [p[0] + ',' + p[1], [p[2], p[3], p[4]]])), heldAt = new Set((N.held || []).map(p => p[0] + ',' + p[1])), lay = new Uint8Array(P.w * P.h);
+    for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) if (own(x, y) || shown.has(x + ',' + y)) lay[y * P.w + x] = 1;   // (where the head lay at rest)
+    for (const p of N.px) skinC.add(p[2] + ',' + p[3] + ',' + p[4]);
+    for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) { const [u, w] = ap(Bi, X + 0.5, Y + 0.5), x = Math.floor(u) - hb.x, y = Math.floor(w) - hb.y; if (x < 0 || y < 0 || x >= P.w || y >= P.h) continue;
+      const s = x + ',' + y, c = pxAt.get(s);
+      if (c && shown.has(s)) first.push([X, Y, c]);
+      else if (c) late.push([X, Y, c, 0]);
+      else if (heldAt.has(s)) late.push([X, Y, null, shown.has(s) ? 1 : 0]);
+      else if (y >= nTop && lay[y * P.w + x]) late.push([X, Y, null, 0]); }
+    for (const [X, Y] of [...first, ...late]) if (inB(X, Y)) cand[at(X, Y)] = 1;
+    for (const [X, Y, c] of first) { const q = free(X, Y); if (q) { put(X, Y, ...q, c); back.push([X, Y, ...q]); } }
     if (late.length) { const ext = new Uint8Array(BW * BH), st = [], sd = q => { if (top[q] < 0 && !ext[q]) { ext[q] = 1; st.push(q); } };
       for (let X = 0; X < BW; X++) { sd(X); sd((BH - 1) * BW + X); } for (let Y = 0; Y < BH; Y++) { sd(Y * BW); sd(Y * BW + BW - 1); }
       while (st.length) { const q = st.pop(), X = q % BW, Y = (q / BW) | 0; if (X > 0) sd(q - 1); if (X < BW - 1) sd(q + 1); if (Y > 0) sd(q - BW); if (Y < BH - 1) sd(q + BW); }
-      const S = viewPalette(new Uint8ClampedArray(N.px.flatMap(p => [p[2], p[3], p[4], 255]))), skinAt = (x, y) => own(x, y) && skinC.has(d[(y * P.w + x) * 4] + ',' + d[(y * P.w + x) * 4 + 1] + ',' + d[(y * P.w + x) * 4 + 2]) ? d.slice((y * P.w + x) * 4, (y * P.w + x) * 4 + 3) : null;
-      const seen = (X, Y) => { if (!inB(X, Y)) return null; const i = top[at(X, Y)]; if (i < 0) return null; if (i === k) { const [x, y] = ap(I[k], X + 0.5, Y + 0.5), xx = Math.floor(x) - hb.x, yy = Math.floor(y) - hb.y; return own(xx, yy) ? d.slice((yy * P.w + xx) * 4, (yy * P.w + xx) * 4 + 3) : null; } const o = src(i, X, Y); return o >= 0 ? pix[i].d.slice(o, o + 3) : null; };
-      for (const [x, y, own0, was] of late.sort((a, b) => a[1] - b[1] || a[0] - b[0])) { if (!free(x, y)) continue; const [X, Y] = scr(x, y);
+      const S = viewPalette(new Uint8ClampedArray(N.px.flatMap(p => [p[2], p[3], p[4], 255])));
+      const seen = (X, Y) => { if (!inB(X, Y)) return null; const i = top[at(X, Y)]; if (i < 0) return null; if (i === k) { const [x, y] = loc(X, Y); return own(x, y) ? d.slice((y * P.w + x) * 4, (y * P.w + x) * 4 + 3) : null; } const o = src(i, X, Y); return o >= 0 ? pix[i].d.slice(o, o + 3) : null; };
+      const skinAt = (X, Y) => { const c = seen(X, Y); return c && top[at(X, Y)] === k && skinC.has(c[0] + ',' + c[1] + ',' + c[2]) ? c : null; };
+      for (const [X, Y, own0, was] of late.sort((a, b) => a[1] - b[1] || a[0] - b[0] || (b[2] ? 1 : 0) - (a[2] ? 1 : 0))) { const q = free(X, Y); if (!q) continue;
         const shut = !ext[at(X, Y)], slit = !shut && occ(X, Y - 1) && (occ(X, Y + 1) || (!occ(X, Y + 1) && occ(X, Y + 2))); if (!shut && !slit && !was) continue;
-        if (own0) { put(x, y, own0); back.push([x, y]); continue; }   // (the nape's own pixel)
-        let c = slit ? seen(X, Y - 1) : skinAt(x, y - 1); for (let j = 1; j <= 3 && !c; j++) c = skinAt(x - j, y) || skinAt(x + j, y); if (!c) c = S.list.length ? S.mid : N.line;
-        put(x, y, c); grown++; if (shut || skinC.has(c[0] + ',' + c[1] + ',' + c[2])) back.push([x, y]); } }
+        if (own0) { put(X, Y, ...q, own0); back.push([X, Y, ...q]); continue; }   // (the nape's own pixel)
+        let c = slit ? seen(X, Y - 1) : skinAt(X, Y - 1); for (let j = 1; j <= 3 && !c; j++) c = skinAt(X - j, Y) || skinAt(X + j, Y); if (!c) c = S.list.length ? S.mid : N.line;
+        put(X, Y, ...q, c); grown++; if (shut || skinC.has(c[0] + ',' + c[1] + ',' + c[2])) back.push([X, Y, ...q]); }
+      // and background these fills shut in that was open before (a pocket between two of them) is filled the same way, never left as a hole
+      if (grown) { const e2 = new Uint8Array(BW * BH), s2 = [], sd2 = q => { if (top[q] < 0 && !e2[q]) { e2[q] = 1; s2.push(q); } };
+        for (let X = 0; X < BW; X++) { sd2(X); sd2((BH - 1) * BW + X); } for (let Y = 0; Y < BH; Y++) { sd2(Y * BW); sd2(Y * BW + BW - 1); }
+        while (s2.length) { const q = s2.pop(), X = q % BW, Y = (q / BW) | 0; if (X > 0) sd2(q - 1); if (X < BW - 1) sd2(q + 1); if (Y > 0) sd2(q - BW); if (Y < BH - 1) sd2(q + BW); }
+        for (let q = 0; q < BW * BH; q++) { if (top[q] >= 0 || e2[q] || !ext[q]) continue; const X = X0 + q % BW, Y = Y0 + ((q / BW) | 0); cand[q] = 1; const f = free(X, Y); if (!f) continue;
+          let c = seen(X, Y - 1); for (let j = 1; j <= 3 && !c; j++) c = seen(X - j, Y) || seen(X + j, Y); if (!c) continue; put(X, Y, ...f, c); grown++; } } }
     if (back.length || grown) { const T = rig2On() && !TPL_RAW ? rig2Tones(items) : null, L = T ? T[3] : N.line;
-      for (const [x, y] of back) { const [X, Y] = scr(x, y); if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !occ(X + a, Y + b))) { const o = (y * P.w + x) * 4; d[o] = L[0]; d[o + 1] = L[1]; d[o + 2] = L[2]; } } }
+      for (const [X, Y, x, y] of back) { if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !occ(X + a, Y + b))) { const o = (y * P.w + x) * 4; d[o] = L[0]; d[o + 1] = L[1]; d[o + 2] = L[2]; } } }
     fix = viewCanvas(d, P.w, P.h); if (napePoseMemo.size > 200) napePoseMemo.clear(); napePoseMemo.set(key, fix); }
   return items.map((it, i) => i === k ? { ...it, img: fix, flip: false, clip: null } : it);
 }
