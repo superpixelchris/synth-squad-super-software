@@ -166,13 +166,15 @@ Known noise:
 - **The far leg at 3/4 behind** is one step darker than the original drawing. The near leg overlaps 2 pixels more at 3/4. (Both reported; neither was overruled.)
 - **Children:** teen is the short thin adult body. Child is about 80 rows (3 heads) and small child about 62 rows (2.3 heads), on bodies of their own. They keep the adult head drawing, come in regular and thin builds only (no big, no pregnant), and the small child has no neck. Long hair and the hijab are allowed to be wider than a child's shoulders for now. Generated basic clothes come first, then jackets and originals.
 - **Soft edges on rotated limbs** are accepted.
-- **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view.
+- **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view; a scarf band covers what it wraps; 5e's cut-and-heal code stays (simpler rebuild dropped).
+- **Swapping a piece (4 December):** a hand nudge and colour setting belong to the piece they were made for; picking another piece resets them.
 - **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
 ## Where things stand (4 December 2026)
 
 - **Last release:** stage 5e (4 December): no beard-shaped block of hair under the head from behind; the neck, collar and neckwear show, and long hair hangs to the collar. Before that, 5d (nape band on Short and Teen) and 5c (children). Details in `docs/STAGES.md`.
-- **Next jobs (Chris agreed):** (1) rebuild 5e's back-of-head code more simply, with identical pictures: the nape as its own piece on the neck's bone, drawn under the collar and neckwear, instead of cutting it and healing it afterwards (`napeHeal`, `napeHealPosed`); (2) check where Charles's scarf and Roddy's muffler sit from behind (their neckwear may be off-centre).
+- **Next job (Chris agreed, 4 December):** neckwear from behind (branch `fix/neckwear`; findings on `investigate/neckwear`): a scarf or muffler band is measured on what it wraps (neck and back of head on its rows), 1 px proud each side, so no skin shows beside Charles's muffler on his high collar; a band is never measured from its front drawing; picking a different piece resets the slot's nudge and colour setting (Roddy's glasses' nudge no longer moves a picked muffler). Before-and-after for Chris first.
+- **Dropped (Chris, 4 December):** the simpler rebuild of 5e's back-of-head code (the nape as its own piece). Drawing order alone can't close 5e's small gaps, so 5e's code stays (findings on branch `refactor/nape-piece`, wip/nape-piece/NOTES.md).
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags. After each release Chris adds a GitHub Release on the release commit (he has done it for 5c).
 
