@@ -228,3 +228,17 @@ Progress (sessions can be cut off):
   pixels and edge growth).
 - posed.js part 1 (stage canvas with cloth sway) is not repeatable: two runs of one build differ in 116 of 160 pictures. Judge on part 0.
 - Next: rest identity against b36 (r7rest.sh), compose7.py posed block, gate, perr, full test set, report.
+
+Round 7 results (b45, code d30a1d3):
+- Posed sets against main (holes / sever / vgap / slit / stray / speck), round 6 (b36) -> now (b45):
+  rv4 posed: 1/0/2/0/0/0 -> 0/0/1/0/0/0 (1 px: Charles nod, the corner of neck and collar)
+  review-3 posed: 3/6/19/11/0/0 -> 0/0/2/1/0/1 (prnd2_06 only: the neck's outer corner beside the collar on a tilt, 1 px slit and 1 px speck as round 6)
+  rv5 posed: 2/0/6/1/0/0 -> 0/0/2/0/0/0 (p5_08 tilt, 1 px each view: neck corner)
+  posed.js part 0: holes 0, vgap 0, slit 1 (Tied/Aged child pose a, 4 px: no head turn; identical to round 6, a rest-pose case)
+  posed.js part 1 (cloth sway): not repeatable run to run, not used.
+- Rest identity against round 6 (b36), pixel for pixel: sweep6 6796, neckwear 5040, rv4 8024, long hair 3360, review-3 3956, kids 576,
+  no-neckwear 1344, review-2 2142, colour matrix 2640, cast+random 592, quick looks 45, rv5 rest 7368, identity 724: every difference is a posed
+  picture (head tilt, nod, arms up, posed.js pose b, sway, identity "pose" views). Every rest picture is identical, and posed.js pose a (arms and
+  legs, head still) is identical.
+- Gate byte-identical; perr clean. beard.png posed block: main | round 6 | now.
+- Full test set on the round-7 build (code d30a1d3, test build md5 5d260a0cac8de431d8b630db9171c601 before and after): ALL PASSED (wip/beard/out/run_all.txt).
