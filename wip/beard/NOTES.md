@@ -192,5 +192,8 @@ Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before 
   b35 holes 0 / vgap 48 / slit 0 / sever 0 / stray 0 / front 0.
 - D2 checked: with neckwear the branch draws Sophia long exactly as without neckwear, which is also main's no-neckwear picture (main grew one extra hair row
   only when neckwear was on). The 1-px hole at row 42 col 47 (today's body, Aged) is in main without neckwear too.
-- Next: b36 (slit fill also when only hair grows: the `grown` flag), sweep; then reviewer-5 rv5 sets, reviewer-4 neckwear focus, long-hair/colour/
+- b36 (test build md5 6d25d32c9434..., commit after 9c53ee0 has no code change beyond the `grown` flag already in it): holes 0 / vgap 26 (34 px, all
+  1-px, all present in b29 already) / slit 0 / sever 0 / stray 0 / speck 16 (the Short/Teen bandana's bottom row showing under the sunk head) / front 0.
+  The 2-row hair slits beside a muffler on Tied (41 pictures in b35) now continue the hair down, as main does.
+- Next: reviewer-5 rv5 sets, reviewer-4 neckwear focus, long-hair/colour/
   identity/posed sets; beard.png; full test set.
