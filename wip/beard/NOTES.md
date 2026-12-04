@@ -212,3 +212,19 @@ Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before 
 - Next: wait for Chris's eye on beard.png (changed looks and the posed Charles tilt).
 
 Full test set on the round-6 build (code 9c53ee0, test build md5 6d25d32c9434530954817c49479552e4 before and after): ALL PASSED (wip/beard/out/run_all.txt).
+
+
+## Round 7: the nape in the posed figure (coordinator: Charles's tilt shows skin beside the collar)
+
+Progress (sessions can be cut off):
+- Done: `napeHealPosed` (template3.html), run after posing, before drawing. Returns at once when no piece is turned, so rest pictures cannot change.
+  Rule (b45, commit d30a1d3): the nape belongs to the neck, so it is carried by the neck's own bone, not the head's. Every picture pixel asks which
+  rest head pixel the body brings there. Nape shown at rest comes back there wherever nothing lies over it. Nape hidden under the collar at rest,
+  held pixels, and the head's own old place (only from as many rows above the nape's top as the turn moves the nape) come back only where they
+  would leave background shut in, or a 1-2 row slit between head and collar. A painted head pixel must not also show on the background elsewhere
+  (rotation draws some head pixels twice). Background that the fills themselves shut in is filled too.
+- Tried and dropped: b37 (nape turned with the head, every uncovered pixel: skin beside the collar), b38 (hidden-at-rest only where shut/slit:
+  the turned nape still showed beside the collar), b39 (edge rule: notches), b46 (slits under the turned head beyond the old place: stray
+  pixels and edge growth).
+- posed.js part 1 (stage canvas with cloth sway) is not repeatable: two runs of one build differ in 116 of 160 pictures. Judge on part 0.
+- Next: rest identity against b36 (r7rest.sh), compose7.py posed block, gate, perr, full test set, report.
