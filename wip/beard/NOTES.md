@@ -198,6 +198,17 @@ Full test set on the round-5 build (md5 bc7e7a75a0c26f89db573577301824ad before 
 - Reviewer 5's rv5 set on main and b36 (7576 each): front 0, holes 5 (the reviewer had 22): Charles arms up x2 (accepted posed), and three colour-sharing
   pictures (skin 0 / hair 1) identical to round 5. Slit 2 (posed tilt; Small Curly colour case, identical to round 5). Strays 12, all skin 0 / hair 1 and
   identical to round 5. Vgap 89, 1 px each, mostly Charles at Short/Teen (row 50, the hair's side by the collar, open at the edge).
-- Running: tmp r6all.sh on b36 (neckwear focus nw4.js, rv4, bnone, long hair, review 3, children, colour/identity/posed). Then compose6.py -> beard.png.
-- Next: reviewer-5 rv5 sets, reviewer-4 neckwear focus, long-hair/colour/
-  identity/posed sets; beard.png; full test set.
+- Other sets on b36 (cmp5.py against main; "same as round 5" checked by comparing with round-4/5 outputs):
+  - Reviewer 4 neckwear focus nw4.js (5040): front 0, holes 0, strays 0, specks 0; slit 21 = Curly on Aged, Regular, the hair's outer side at rows 40-41
+    (identical to round 5), and 1 px beside the Teen bandana (round 5 grew hair there on the rest row). Vgap 33, 1 px each.
+  - Reviewer 4 rv4.js (8024): front 0, holes 2 (Charles nod, posed; Flicked pregnant skin 0/hair 1, explained in round 4), slit 8 (Curly/Aged as above, 1 Mullet colour pair).
+  - Long-hair sweep (3360): holes 0, slit 6 (Curly/Aged as above). Review-3 sets: holes 3, sever 6, all posed (Charles tilt/arms up, prnd2_06 tilt).
+  - Review-2 shots: holes 9, all skin 0/hair 1 (as round 5). Colour matrix dk: holes 11, all skin 0/hair 1. Cast+random rv: holes 0.
+  - Identity (724): front and 3/4 front identical to main; 102 back views differ (round 5: 56); holes 0, slits 0.
+  - Children with/without neckwear: 288/288 identical behind, 144/144 front.
+- Known, new this round: posed head tilt on Charles: the nape given back at rest turns with the head, so a few skin pixels show beside his collar
+  (beard.png, posed block). The heal runs on the rest layout, before posing.
+- Gate byte-identical; perr clean.
+- Next: wait for Chris's eye on beard.png (changed looks and the posed Charles tilt).
+
+Full test set on the round-6 build (code 9c53ee0, test build md5 6d25d32c9434530954817c49479552e4 before and after): ALL PASSED (wip/beard/out/run_all.txt).
