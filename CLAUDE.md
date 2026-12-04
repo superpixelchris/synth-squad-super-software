@@ -166,13 +166,14 @@ Known noise:
 - **The far leg at 3/4 behind** is one step darker than the original drawing. The near leg overlaps 2 pixels more at 3/4. (Both reported; neither was overruled.)
 - **Children:** teen is the short thin adult body. Child is about 80 rows (3 heads) and small child about 62 rows (2.3 heads), on bodies of their own. They keep the adult head drawing, come in regular and thin builds only (no big, no pregnant), and the small child has no neck. Long hair and the hijab are allowed to be wider than a child's shoulders for now. Generated basic clothes come first, then jackets and originals.
 - **Soft edges on rotated limbs** are accepted.
+- **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view.
 - **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
-## Where things stand (3 December 2026)
+## Where things stand (4 December 2026)
 
-- **Last release:** stage 5d (3 December): no hair band under the nape from behind on Short and Teen. Before that, 5c: children (Teen, Child, Small child) on the new body and the scene-render crash fixed. Details in `docs/STAGES.md`.
-- **Next job (Chris agreed):** from behind, a full beard leaves a beard-shaped block of hair colour under the head (Charles, bearded random looks), at every height. It comes from the back of the head being matched to the front outline (`viewBackHeadMatch`), which includes the beard. It changes regular-height pictures, so Chris sees a before-and-after first.
-- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added).
+- **Last release:** stage 5e (4 December): no beard-shaped block of hair under the head from behind; the neck, collar and neckwear show, and long hair hangs to the collar. Before that, 5d (nape band on Short and Teen) and 5c (children). Details in `docs/STAGES.md`.
+- **Next jobs (Chris agreed):** (1) rebuild 5e's back-of-head code more simply, with identical pictures: the nape as its own piece on the neck's bone, drawn under the collar and neckwear, instead of cutting it and healing it afterwards (`napeHeal`, `napeHealPosed`); (2) check where Charles's scarf and Roddy's muffler sit from behind (their neckwear may be off-centre).
+- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags. After each release Chris adds a GitHub Release on the release commit (he has done it for 5c).
 
 ## Ideas parked (later, unless Chris raises them)
