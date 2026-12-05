@@ -75,3 +75,18 @@ Rule: a top with no sleeves is worn without the far-shoulder run-on that was mad
 - `rnd100.js`, `render.sh`: the cast and 100 random looks of one build. `changed.py`: every changed picture between two renders, classified.
 - `armup.js`: Roddy with the arms lifted. `ba.py`, `sheet.py`, `mk_ba.py`: the sheets.
 - Working renders are kept outside git (`.work/` in the worktree); the scratchpad is shared between sessions and another job deleted files there.
+
+## Full test set (run once at the end, on the build the pictures were made from)
+
+`bash tests/run_all.sh`: ALL PASSED. Suite 30 of 30 sections, 0 FAIL, none crashed, flags identical to the reference; code round-trip 37 true;
+version check 0 false; fit checks all passed; template draft check errors [].
+
+```
+5e3605ebbe935534fa8f267a42e5d601  tests/browser/new_test.html
+48efcf137ef50f53244d3caaac51be46  template3.html
+cefb907bff095ab543c5f042f8ca4674  mannequin/body_pack.json
+94078848ae9385273e23f883a13b34c8  mannequin/wear.py
+675bfb89bd50dbb15e28b3f0ec096bc4  mannequin/pack.py
+a7821fefb317183a40b1f5680edc9491  wip/cast-small/out/before_after.png
+```
+(The test build is the one rendered for the pictures: the same md5 as `.work/d4.html`.)
