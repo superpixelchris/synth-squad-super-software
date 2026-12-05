@@ -168,14 +168,15 @@ Known noise:
 - **Children:** teen is the short thin adult body. Child is about 80 rows (3 heads) and small child about 62 rows (2.3 heads), on bodies of their own. They keep the adult head drawing, come in regular and thin builds only (no big, no pregnant), and the small child has no neck. Long hair and the hijab are allowed to be wider than a child's shoulders for now. Generated basic clothes come first, then jackets and originals.
 - **Soft edges on rotated limbs** are accepted.
 - **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view; a scarf band covers what it wraps; 5e's cut-and-heal code stays (simpler rebuild dropped).
+- **Neckwear from behind (5 December):** decided by the kind of piece, never measured from the front drawing: wraps show as one band on the base of the neck (a bandana's knot hangs over the collar); cords and anything that hangs in front don't show; nothing shows on Short and Teen, where the head covers the neck.
 - **Swapping a piece (4 December):** a hand nudge and colour setting belong to the piece they were made for; picking another piece resets them.
 - **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
-## Where things stand (4 December 2026)
+## Where things stand (5 December 2026)
 
-- **Last release:** stage 5e (4 December): no beard-shaped block of hair under the head from behind; the neck, collar and neckwear show, and long hair hangs to the collar. Before that, 5d (nape band on Short and Teen) and 5c (children). Details in `docs/STAGES.md`.
-- **Next job (Chris agreed, 4 December):** neckwear from behind (branch `fix/neckwear`; findings on `investigate/neckwear`): a scarf or muffler band is measured on what it wraps (neck and back of head on its rows), 1 px proud each side, so no skin shows beside Charles's muffler on his high collar; a band is never measured from its front drawing; picking a different piece resets the slot's nudge and colour setting (Roddy's glasses' nudge no longer moves a picked muffler). Before-and-after for Chris first.
-- **Dropped (Chris, 4 December):** the simpler rebuild of 5e's back-of-head code (the nape as its own piece). Drawing order alone can't close 5e's small gaps, so 5e's code stays (findings on branch `refactor/nape-piece`, wip/nape-piece/NOTES.md).
+- **Last release:** stage 5f (5 December): neckwear from behind, fixed at the root. Scarves, mufflers and bandanas lie as one band on the base of the neck; cords, chains, lanyards and ties aren't drawn from behind; picking a piece resets its nudge. Before that, 5e (beard block from behind), 5d and 5c. Details in `docs/STAGES.md`.
+- **Next job:** none agreed yet. Ask Chris.
+- **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings on `refactor/nape-piece`), and the symptom fix on `fix/neckwear` (replaced by 5f).
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags. After each release Chris adds a GitHub Release on the release commit (he has done it for 5c).
 
@@ -193,7 +194,7 @@ Known noise:
 - The pregnant belly doesn't show from the front or behind.
 
 **Small defects from the last review**
-- Small holes: Roddy's cuffs, Darrick's collar, Sophia's hair at the shoulder, between the legs on Charles and Timi.
+- Small holes: Roddy's cuffs, Darrick's collar, Sophia's hair at the shoulder (and a few hairline dots through a scarf under her long hair), between the legs on Charles and Timi.
 - A detached shoe under a maxi skirt on a raised knee.
 - A waistcoat edge outside a sleeve.
 - A hightop collar beside a trouser hem.
