@@ -3273,6 +3273,7 @@ function viewHipsBack(it) {                                       // drawn trous
 }
 const HAND_BACK_DRAWN = new Set(['Relaxed', 'Fist']);            // the drawn backs that match their fronts' shape and line up at the wrist
 function viewCollarBack(out) {                                      // the neck from behind: it goes down into the collar (the back of a collar sits up on the neck), no throat lines on it
+  const wr = out.find(it => it.wrap); if (wr) out = out.filter(it => it !== wr);   // (a wrap, see viewNeckBack: its band is made below; without a neck to go round there is none)
   const nk = out.find(it => it.slot.id === 'neck' && it.img && !it.lost && !it.ed && !(it.as && it.as.va)); if (!nk) return out;
   const N = viewPix(nk); let l = 1e9, r = -1; for (let y = 0; y < N.h; y++) for (let x = 0; x < N.w; x++) if (N.d[(y * N.w + x) * 4 + 3] > 200) { l = Math.min(l, x); r = Math.max(r, x); } if (r < 0) return out;
   const nx0 = nk.x + l, nx1 = nk.x + r, cx = Math.round((nx0 + nx1) / 2);
@@ -3281,21 +3282,24 @@ function viewCollarBack(out) {                                      // the neck 
       for (let y = 0; y < N.h; y++) for (let x = 0; x < N.w; x++) { if (!on(x, y) || !on(x - 1, y) || !on(x + 1, y)) continue; const o = (y * N.w + x) * 4; d[o] = P.mid[0]; d[o + 1] = P.mid[1]; d[o + 2] = P.mid[2]; }
       c = viewCanvas(d, N.w, N.h); viewMemo.set(key, c); } out = out.map(it => it === nk ? { ...it, img: c } : it); }
   // the collar line: the highest garment over the middle of the neck
+  const topAt = it => { const P = viewPix(it), x = it.flip ? it.x + P.w - 1 - cx : cx - it.x; if (x >= 0 && x < P.w) for (let y = 0; y < P.h; y++) if (P.d[(y * P.w + x) * 4 + 3] > 200) return it.y + y; return null; };   // (a piece's top row over the middle of the neck)
   const G = out.filter(it => ['top', 'jacket', 'hood', 'mantle'].includes(it.slot.id) && it.img && !it.lost); let yc = null, gar = null;
-  for (const it of G) { const P = viewPix(it), x = it.flip ? it.x + P.w - 1 - cx : cx - it.x; if (x < 0 || x >= P.w) continue; for (let y = 0; y < P.h; y++) if (P.d[(y * P.w + x) * 4 + 3] > 200) { if (yc === null || it.y + y < yc) { yc = it.y + y; gar = it; } break; } }
-  if (yc === null) return out;
-  if (yc <= nk.y + 3 || yc > nk.y + N.h - 2) {                     // (and a low back, a strapless top, has no collar to rise)                                            // a tall collar (a turtle neck, a zipped-up neck) is already up round the neck: nothing more rises above it, and the back of the head sits over it as the chin does in front
-    return out; }
-  const Pg = viewPalette(viewPix(gar).d), w = nx1 - nx0 + 3, c = makeCanvas(w, 2), g = c.getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
-  g.fillStyle = rgb(Pg.dark); g.fillRect(1, 0, w - 2, 1); g.fillRect(0, 1, w, 1); g.fillStyle = rgb(Pg.mid); g.fillRect(1, 1, w - 2, 1);
-  const rise = { ...gar, img: c, x: nx0 - 1, y: yc - 2, flip: false, clip: null, sway: undefined, as: { ...(gar.as || {}), va: undefined } };
-  const kidWear = rig2On() && !TPL_RAW && !!rig2View('back').drawn;   // (a child's body wears no drawing made for an adult (rig2Items): what goes round the neck is left off it, so it raises no cut)
-  const roundTop = out.filter(it => it.nbRound && !kidWear).reduce((t, it) => Math.min(t, yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1)), yc - 2);
+  for (const it of G) { const y = topAt(it); if (y !== null && (yc === null || y < yc)) { yc = y; gar = it; } }
+  const rises = yc !== null && yc > nk.y + 3 && yc <= nk.y + N.h - 2;   // (a tall collar, a turtle neck, is already up round the neck: nothing more rises above it; a low back, a strapless top, has no collar to rise)
+  const kidWear = rig2On() && !TPL_RAW && !!rig2View('back').drawn;   // (a child's body wears no drawing made for an adult (rig2Items): what goes round the neck is left off it)
+  // the base of the neck: the collar line, or where there is none to rise, the top of the shoulders. A wrap's band lies on it.
+  const tor = out.find(it => it.slot.id === 'torso' && it.img && !it.lost && !it.side), base = rises ? yc : wr && tor && !kidWear ? topAt(tor) : null; if (base === null) return out;
+  // (a head sunk between the shoulders, as on the short body, lies over that many rows of the neck: a band whose rows round the neck are all under it isn't seen)
+  const rows = wr && wr.wrap === 'knot' ? 3 : 4, wrap = kidWear || hSink(base) >= rows ? null : wr, bandTop = base - rows;   // (its bottom row on the base of the neck; a bandana's knot hangs below it, over the collar)
+  if (!rises && !wrap) return out;
+  let rise = null; if (rises) { const Pg = viewPalette(viewPix(gar).d), w = nx1 - nx0 + 3, c = makeCanvas(w, 2), g = c.getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
+    g.fillStyle = rgb(Pg.dark); g.fillRect(1, 0, w - 2, 1); g.fillRect(0, 1, w, 1); g.fillStyle = rgb(Pg.mid); g.fillRect(1, 1, w - 2, 1);
+    rise = { ...gar, img: c, x: nx0 - 1, y: yc - 2, flip: false, clip: null, sway: undefined, as: { ...(gar.as || {}), va: undefined } }; }
   // the nape goes under it: the head's skin stops at the collar, or at what's wound round the neck (its hair stays over the back)
   // (a head that sits lower between the shoulders than at regular height, as on the short body, keeps the same rows of its nape as there, and the rows it sank go
   // under the collar: cut that much lower, never below the collar itself. Cut at the rise line, the nape was taken away above the collar, and the back of the head
   // matched to the front (viewBackHeadMatch) grew hair into the gap: a band of hair colour between the nape and the collar.)
-  const cutTop = Math.min(roundTop + hSink(yc), yc);
+  const cutTop = Math.min((wrap ? bandTop : base - 2) + hSink(base), base);
   // (napeCut: the pixels taken, in the figure's rows. The back of the head matched to the front (viewBackHeadMatch) leaves them empty: they are under the collar,
   // not missing hair. Where the front's head reaches lower than the collar line (a long chin, a head low between the shoulders, or what's wound round the neck
   // raising the cut), hair grown there made a block of hair colour in the shape of the jaw and chin under the back of the head. The cut is only a guess at what the
@@ -3313,11 +3317,13 @@ function viewCollarBack(out) {                                      // the neck 
     if (NC) out = out.map(it => { if (it.slot.id !== 'hairback' || !it.img || it.lost || it.ed) return it; const P = viewPix(it), d = new Uint8ClampedArray(P.d); let ch = false;
       for (let y = 0; y < P.h; y++) { const Y = it.y + y - NC.y; if (Y < 0 || Y >= NC.h) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x - NC.x; if (X >= 0 && X < NC.w && NC.m[Y * NC.w + X] && d[(y * P.w + x) * 4 + 3]) { d[(y * P.w + x) * 4 + 3] = 0; ch = true; } } }
       return ch ? { ...it, img: viewCanvas(d, P.w, P.h), flip: false, clip: null, napeHid: it.napeHid || { d: P.d, w: P.w, h: P.h } } : it; }); }   // (napeHid: the piece as it was, for the head match where long hair lies over the nape)
-  // what goes round the neck sits on the collar, over it (a scarf's band, a chain): it would be hidden under the raised collar otherwise
-  const round = out.filter(it => it.nbRound).map(it => { const y = yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1); if (it.nbRound !== 'band') return { ...it, y };   // (its bottom on the collar's top row)
-    const P = viewPix(it), o = P.d, bc = makeCanvas(w, 1), bg = bc.getContext('2d'); bg.fillStyle = `rgb(${o[0]},${o[1]},${o[2]})`; bg.fillRect(0, 0, w, 1); return { ...it, img: bc, x: nx0 - 1, y }; });   // (a cord or chain: round the neck, as wide as the collar's rise)
-  out = out.filter(it => !it.nbRound);
-  const k = out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)); return [...out.slice(0, k + 1), rise, ...round, ...out.slice(k + 1)]; }
+  // a wrap's band: on the base of the neck, over the collar. It covers what it is wound round on its rows: the neck, its own thickness proud each side (a scarf
+  // 3, a bandana 1), and never less than 1 proud of the nape it took from the back of the head (a head that sits low on a high collar is wider than the neck there)
+  let band = null; if (wrap) { const pad = wrap.wrap === 'knot' ? 1 : 3, NC = (out.find(it => it.hb && it.napeCut) || {}).napeCut; let L = nx0 - pad, R = nx1 + pad;
+    if (NC) for (let Y = Math.max(bandTop, NC.y); Y < Math.min(bandTop + rows, NC.y + NC.h); Y++) for (let X = NC.x; X < NC.x + NC.w; X++) if (NC.m[(Y - NC.y) * NC.w + X - NC.x]) { L = Math.min(L, X - 1); R = Math.max(R, X + 1); }
+    band = { ...wrap, img: viewWrapBand(wrap, R - L + 1), x: L, y: bandTop, flip: false, clip: null, sway: undefined, wrap: undefined }; }
+  const k = G.length ? out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)) : out.indexOf(out.find(it => it.slot.id === 'neck' && it.img && !it.lost));
+  return [...out.slice(0, k + 1), ...[rise, band].filter(Boolean), ...out.slice(k + 1)]; }
 const napeMove = (N, dx, dy, cols) => { if (!N) return N; const mv = L => L && L.filter(p => !cols || !cols.includes(p[0])).map(([x, y, ...c]) => [x + dx - (cols ? cols.filter(k => k < x).length : 0), y + dy, ...c]); return { ...N, px: mv(N.px), held: mv(N.held) }; };   // (the nape's record in a piece moved in its box, or turned: columns taken out)
 // the nape the collar took is under the collar only where something lies over it once the whole figure is laid out (the new body, the tidy pass, the collar's
 // rise, what goes round the neck, the 3/4 turn). Whatever raised the cut (a collar line higher than a tee's, neckwear narrower than the nape or off to one side,
@@ -3523,24 +3529,22 @@ function viewBracesBack(it) {                                     // braces from
   for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) { if (M[y * P.w + x]) put(x, y, mid); else if ((x > 0 && M[y * P.w + x - 1]) || (x < P.w - 1 && M[y * P.w + x + 1])) put(x, y, dark); }
   for (let x = Math.round(cx) - 2; x <= Math.round(cx) + 1; x++) for (let y = ym - 1; y <= ym + 1; y++) if (x >= 0 && x < P.w && y >= 0) put(x, y, y === ym ? mid : dark);   // (the patch where they meet)
   const out = { ...it, img: viewCanvas(d, P.w, P.h), flip: false, clip: null, sway: undefined, nb: true }; viewMemo.set(key, out); return out; }
-function viewNeckBack(it, items, name) {                         // neckwear from behind: what goes round the neck shows there (a chain as a line, a scarf as a band,
-  // a bandana with its knot), braces keep their straps, what hangs at the front (a tie, a bow tie, glasses on a cord) isn't seen
-  const kind = /brace|suspender/i.test(name) ? 'keep' : /scarf|muffler|bandana|kerchief|shawl|snood/i.test(name) ? 'wrap' : /chain|necklace|pendant|choker|lanyard|stethoscope|bead|collar|pearl/i.test(name) ? 'band' : null;
-  if (!kind) return null; if (kind === 'keep') { if (items.some(o => (o.slot.id === 'jacket' || o.slot.id === 'cape' || o.slot.id === 'hood') && o.img && !o.lost)) return { ...it, nb: true, img: makeCanvas(1, 1) }; return viewBracesBack(it) || { ...it, nb: true }; }   // (under a jacket from behind: hidden)
-  const key = itemKey(it) + '|nb|' + kind + name; const hit = viewMemo.get(key); if (hit) return hit;
-  const P = viewPix(it), Pal = viewPalette(P.d); let yT = -1; for (let y = 0; y < P.h && yT < 0; y++) for (let x = 0; x < P.w; x++) if (P.d[(y * P.w + x) * 4 + 3] > 200) { yT = y; break; } if (yT < 0) return null;
-  const neck = items.find(o => o.slot.id === 'neck' && o.img && !o.lost), span = Y => { let l = -1, r = -1;
-    if (neck) { const N = viewPix(neck), y = Y - neck.y; if (y >= 0 && y < N.h) for (let x = 0; x < N.w; x++) if (N.d[(y * N.w + x) * 4 + 3] > 200) { if (l < 0) l = neck.x + x; r = neck.x + x; } }
-    if (l < 0) { const y = Y - it.y; for (let x = 0; x < P.w; x++) if (P.d[(y * P.w + x) * 4 + 3] > 200) { if (l < 0) l = it.x + x; r = it.x + x; } } return l < 0 ? null : [l, r]; };
-  const Y0 = it.y + yT + (kind === 'band' ? 1 : 0), rows = kind === 'band' ? 1 : 3, sp = span(Y0 + (kind === 'band' ? 0 : 1)); if (!sp) return null;
-  const bulky = kind === 'wrap' && !/bandana|kerchief/i.test(name), pad = kind === 'wrap' ? (bulky ? 3 : 1) : 0, X0 = sp[0] - pad, X1 = sp[1] + pad, knot = /bandana|kerchief/i.test(name), W = X1 - X0 + 1, H = (bulky ? 4 : rows) + (knot ? 2 : 0);   // (a scarf is wound thick round the neck)
-  const c = makeCanvas(W, H), g = c.getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
-  if (kind === 'band') { const n = new Map(); for (let y = yT; y < Math.min(P.h, yT + Math.max(3, P.h >> 1)); y++) for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; if (P.d[o + 3] > 200 && P.d[o] + P.d[o + 1] + P.d[o + 2] < 690) { const k = P.d[o] + ',' + P.d[o + 1] + ',' + P.d[o + 2]; n.set(k, (n.get(k) || 0) + 1); } }
-    const top = [...n.entries()].sort((a, b) => b[1] - a[1])[0]; g.fillStyle = top ? `rgb(${top[0]})` : rgb(Pal.mid); g.fillRect(0, 0, W, 1); }   // (the colour of the cord where it goes round the neck)
-  else if (bulky) { g.fillStyle = rgb(Pal.dark); g.fillRect(1, 0, W - 2, 4); g.fillRect(0, 1, W, 2); g.fillStyle = rgb(Pal.mid); g.fillRect(1, 1, W - 2, 2); g.fillRect(2, 0, W - 4, 1); g.fillStyle = rgb(Pal.dark); g.fillRect(2, 0, W - 4, 1); }
-  else { g.fillStyle = rgb(Pal.dark); g.fillRect(0, 0, W, 3); g.fillStyle = rgb(Pal.mid); g.fillRect(1, 1, W - 2, 1);
-    if (knot) { const m = Math.floor(W / 2) - 1; g.fillStyle = rgb(Pal.dark); g.fillRect(m - 1, 2, 4, 3); g.fillStyle = rgb(Pal.mid); g.fillRect(m, 3, 2, 1); } }
-  const out = { ...it, img: c, x: X0, y: Y0, flip: false, clip: null, sway: undefined, nb: true, nbRound: kind }; viewMemo.set(key, out); return out; }
+// Neckwear from behind. A piece has only a front drawing, so what shows of it from behind is decided by what the piece is, never measured off that drawing
+// (a line or a block measured off the front drawing is a line across the back, or a block beside the head):
+//   braces keep their straps;
+//   a wrap (scarf, muffler, bandana) is wound round the base of the neck: one band there, made by viewCollarBack from the neck, the collar and the nape it lies on;
+//   anything else is a cord, or hangs at the front (chain, necklace, pendant, choker, lanyard, stethoscope, tie, bow tie, glasses on the neckline): from behind
+//   it is a hair's width lying under the collar, the hair or the back of the head. It isn't drawn.
+const NECK_WRAP = /scarf|muffler|bandana/i;
+function viewNeckBack(it, items, name) {
+  if (/brace|suspender/i.test(name)) { if (items.some(o => (o.slot.id === 'jacket' || o.slot.id === 'cape' || o.slot.id === 'hood') && o.img && !o.lost)) return { ...it, nb: true, img: makeCanvas(1, 1) }; return viewBracesBack(it) || { ...it, nb: true }; }   // (under a jacket from behind: hidden)
+  return NECK_WRAP.test(name) ? { ...it, nb: true, wrap: /bandana/i.test(name) ? 'knot' : 'thick' } : null; }
+function viewWrapBand(it, W) {                                     // the band of a wrap, W wide, in the piece's own colours: a scarf wound thick (4 rows, round corners), a bandana flat (3 rows) with its knot under the middle
+  const key = itemKey(it) + '|wrap|' + it.wrap + W; let c = viewMemo.get(key); if (c) return c;
+  const Pal = viewPalette(viewPix(it).d), knot = it.wrap === 'knot', g = (c = makeCanvas(W, knot ? 5 : 4)).getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
+  if (!knot) { g.fillStyle = rgb(Pal.dark); g.fillRect(1, 0, W - 2, 4); g.fillRect(0, 1, W, 2); g.fillStyle = rgb(Pal.mid); g.fillRect(1, 1, W - 2, 2); }
+  else { const m = Math.floor(W / 2) - 1; g.fillStyle = rgb(Pal.dark); g.fillRect(0, 0, W, 3); g.fillRect(m - 1, 2, 4, 3); g.fillStyle = rgb(Pal.mid); g.fillRect(1, 1, W - 2, 1); g.fillRect(m, 3, 2, 1); }
+  viewMemo.set(key, c); return c; }
 const VIEW_COVER_HATS = new Set(['Hijab', 'Headscarf', 'Turban', 'Hood', 'Balaclava', 'Wimple']);   // headwear that wraps the whole back of the head
 function viewHatCovers(hat, head, whites) {                       // does this hat cover the back of the head? (by name, or because it comes down both sides of the face past the eyes)
   const n = (assetList(hat.ref.cat)[hat.ref.idx] || {}).n || ''; return HIDE_HAIR_HATS.has(n) || VIEW_COVER_HATS.has(n); }
@@ -7379,6 +7383,13 @@ const NECK_NEEDS_COLLAR = /^(Tie|Long tie|Bowtie|Braces)$/, NECK_SCARF = /^(Scar
 const NECK_COLLARED_DRAWN = new Set(['Charles shirt', 'Darrick shirt']);   // (drawn tops with a shirt collar)
 const COLLARED = new Set(['Pocket', 'Shirt', 'Short sleeve', 'Braces shirt', 'Casual shirt', 'Shed shirt']);   // never sleeveless in random looks
 const topNameNow = () => { const t = slotById('top'); return t && t.a >= 0 && assetList('top')[t.a] ? assetList('top')[t.a].n : ''; };
+// A hand nudge (the slot moved off its place) and "keeps its own colours" belong to the piece they were set for: picking a different piece puts the slot back
+// at its own place and colour rule (Roddy's 3D glasses are moved down onto his chest and keep their own colours; a muffler picked in their place is a normal muffler).
+// Not for the figure's own parts (skin, hair, eyes, mouth): those move together as a face or a body, and a different nose keeps the face's place.
+const PICK_FIGURE = new Set(['whites', 'pupils', 'mouth']);
+function pickPiece(s, i, show = true) { const was = s.a; s.a = i; if (i < 0) return; if (show) s.vis = true; if (i === was) return;
+  const D = DEFAULT_SLOT[s.id]; if (!D || D.link === 'skin' || D.link === 'hair' || PICK_FIGURE.has(s.id)) return;   // (eyebrows and eyelids are hair- and skin-linked)
+  s.x = D.x; s.y = D.y; if (s.pair) s.spread = D.spread; if (s.tint === 'none' && D.tint !== 'none') s.tint = D.tint; }
 const jacketOn = () => { const j = slotById('jacket'); return !!(j && j.vis && j.a >= 0); };
 function afterPick(s, was) { if (s.id === 'jacket') { jacketSleeves(s.a >= 0); sizeFit(); } if (s.id === 'top' && !jacketOn() && slotById('usleeve')) { const st = was || sleeveStyle(); setSleeves(isTankTop() ? 'none' : st === 'custom' ? 'short' : st, true); } }
 function setSleeves(kind, quiet) {
@@ -7413,7 +7424,7 @@ function childPicker(box, id, label) {
   if (s.role === 'mouth' || s.role === 'lips') return;
   const g = el('div', { className: 'grid' });
   if (s.role !== 'lids') g.append(tile(s, s.cat, null, 'None', s.a < 0, () => { s.a = -1; afterPick(s); renderAll(); }));
-  assetList(s.cat).forEach((as, i) => { if (as) g.append(tile(s, s.cat, i, as.n, s.a === i, () => { s.a = i; s.vis = true; afterPick(s); renderAll(); })); });
+  assetList(s.cat).forEach((as, i) => { if (as) g.append(tile(s, s.cat, i, as.n, s.a === i, () => { pickPiece(s, i); afterPick(s); renderAll(); })); });
   box.append(g);
 }
 function renderGroup(slot) {
@@ -7614,7 +7625,7 @@ function renderVariants(slot) {
   $('variantHint').textContent = slot.role === 'lids' ? 'Resting eyelids. Blinking switches to "Closed" automatically.'
     : `${list.filter(Boolean).length} variant(s). Click one to wear it.`;
   g.append(tile(slot, slot.cat, null, 'None', slot.a < 0, () => { slot.a = -1; afterPick(slot); renderAll(); }));
-  list.forEach((as, i) => { if (as) g.append(tile(slot, slot.cat, i, as.n, slot.a === i, () => { slot.a = i; slot.vis = true; afterPick(slot); renderAll(); })); });
+  list.forEach((as, i) => { if (as) g.append(tile(slot, slot.cat, i, as.n, slot.a === i, () => { pickPiece(slot, i); afterPick(slot); renderAll(); })); });
 }
 function fillSelect(sel_, list, value, extra) {
   sel_.innerHTML = '';
@@ -8384,7 +8395,7 @@ function renderOverview(box) {
 function ovOpen(cat, i) {
   const slot = cat === 'hips' ? null : puppet.slots.find(s => s.cat === cat) || (cat === 'brows' ? slotById('brows') : null);
   if (cat === 'hips' || cat === 'skirt') { setLowerStyle(cat === 'skirt' ? 'skirt' : 'trousers', i); selectSlot(cat === 'skirt' ? 'skirt' : 'hips'); }
-  else if (slot) { slot.a = i; slot.vis = true; afterPick(slot); selectSlot(slot.id); }
+  else if (slot) { pickPiece(slot, i); afterPick(slot); selectSlot(slot.id); }
   renderAll(); const c = $('propCard'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 // random looks: an outfit built around one style word, favouring pieces that share it
@@ -9728,7 +9739,7 @@ function showVariant({ cat, idx, body }) {             // put a variant on the p
   if (sufBody) setBody(sufBody, true);
   const s = puppet.slots.find(s => s.cat === base) || (base.startsWith('mouth') ? roleSlot('mouth') : null);
   if (!s) return toast(`${CAT_LABEL[cat] || cat} isn't a part of the puppet.`, true);
-  if (s.role !== 'mouth') { s.a = idx; s.vis = true; }
+  if (s.role !== 'mouth') pickPiece(s, idx);
   selectSlot(s.id); renderAll();
 }
 
@@ -18607,7 +18618,7 @@ function crSection(sec) {
     tapTry(b, apply, () => { apply(); renderAll(); commitHistory(); });
     g.append(b); return b;
   };
-  const wear = (s, i) => () => { s.a = i; if (i >= 0) s.vis = true; afterPick(s); };
+  const wear = (s, i) => () => { pickPiece(s, i); afterPick(s); };
   if (kind === 'topbits') {                                 // the top's collar, pocket and buttons
     const s = slotById('top'), M = s && s.vis && s.a >= 0 && modTops(); if (!M) return null; const cur = modTopDef(s, s.a) || {}, Z = topZoom();
     for (const [k, lbl] of MOD_KINDS) { const ids = Object.keys(M.details).filter(i => M.details[i].slot === k); if (!ids.length) continue;
@@ -18641,7 +18652,7 @@ function crSection(sec) {
   } else if (kind === 'arms') {
     const u = slotById('uarm'), l = slotById('larm'); if (!u || !l) return null;
     head('Arms', el('span', { className: 'hint', textContent: 'the body type sets these; change them here if you like' })); const g = grid();
-    assetList(u.cat).forEach((as, i) => { if (as) tt(g, as.n, u.a === i, () => { u.a = i; if (assetList(l.cat)[i]) l.a = i; }, { item: itemThumb(u, u.cat, i) }); });
+    assetList(u.cat).forEach((as, i) => { if (as) tt(g, as.n, u.a === i, () => { pickPiece(u, i, false); if (assetList(l.cat)[i]) pickPiece(l, i, false); }, { item: itemThumb(u, u.cat, i) }); });
   } else if (kind === 'brows') {
     const s = slotById('brows'); if (!s) return null; const list = assetList(s.cat), sub = exprOf(puppet.expression).brow;
     head('Eyebrows', el('span', { className: 'hint', textContent: 'expressions change their angle' })); const g = grid();
@@ -18765,7 +18776,7 @@ function rerollPart(id) {
   else if (id === 'lower') { const st = lowerStyle(), sk = validIdx('skirt');
     if (st.kind === 'trousers' || !sk.length || Math.random() < 0.7) setLowerStyle('trousers', trsRandom(), true); else setLowerStyle('skirt', other(sk, st.i), true); }
   else { const s = slotById(id); if (!s) return; const v = validIdx(s.cat).filter(i => !isCharOnly(s.cat, i) && !(id === 'lids' && i === LID_CLOSED));
-    s.a = other(v, s.a); s.vis = true; afterPick(s); }
+    pickPiece(s, other(v, s.a)); afterPick(s); }
   renderAll(); commitHistory();
 }
 function renderWearStrip() {
