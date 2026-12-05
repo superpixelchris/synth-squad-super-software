@@ -33,8 +33,39 @@ generator, clothes included. Every non-pregnant pack entry byte-identical; today
 `python3 sheet.py out/x.png "today=tiles/base:1" "now=tiles/new:1"` from this folder. `tiles/base` is rendered from the build of bb8ce37
 (`HTML=file:///...base.html node ../../tests/browser/lg/run.js render.js` inside `tiles/base`). The reference pack is `git show bb8ce37:mannequin/body_pack.json`.
 
+## Results (5 December)
+- Pack: every non-pregnant entry byte-identical (`cmp_pack.py` against bb8ce37; `gate.sh` says the same and reports only `pregnant` and `pregnant|short`
+  as different, which is the point of the change, so its last line reads FAILED until this is the reference). Pieces changed per pregnant entry:
+  front 88 of 371 (53 top, 27 trousers, 6 skirt, 1 cut, the torso), behind 103 of 339, 3/4 and 3/4 behind 33 each (trousers and skirts only).
+- `checks/kids.py`, `checks/ankle.py`, `checks/dryrun_shift.py` (figure and table moved 3 rows: everything follows): pass.
+- Tool, pixel compare of the two builds, auto-blink off (`ident.js` / `ident.py`: 7 cast x both bodies, 32 seeded random looks x both bodies, 4 children,
+  4 views = 328 pictures): all identical except the 30 pictures of the pregnant body on the new body, plus back-of-head noise (see below).
+- Full test set (`tests/run_all.sh`): ALL PASSED (30 sections, 0 FAIL, flags identical, 37 true, 0 false, fit checks all passed, errors []). Log: `run_all.log`.
+- md5: template3.html 788d07c78fbd3d8f9f8fac85cfc89b40, tests/browser/new_test.html 746c2cd2b2b09625bf3b180b7a45ba92, mannequin/body_pack.json 6e960f3ca670751c3aef80ef6e6561da.
+- Pictures: `out/before_after.png` (6x, today | now), `out/more_outfits.png` (bare belly over trousers and skirt, tee + skirt, pullover, open suit jacket),
+  `out/arms_raised.png`.
+
+## Found on the way (not caused by this change, not fixed)
+- TODAY'S body, pregnant, from behind, in a busty top (random look 3 of `ident.js`: Busty v-neck + Female torso): the back view has two states, a wide
+  rounded top and a narrow one (164 px apart), and which one is drawn depends on what was drawn before it in the same session (`probe.js`: after a
+  3/4-behind drawing it flips, in both builds). Each state is pixel-identical in both builds; only the moment of the flip differs (the old build
+  flips after a front drawing, this one after the 3/4-behind drawing). Looks like the same family as the known back-of-head noise: a remembered
+  picture reused in another context. Worth its own job.
+- The usual back-of-head noise (8 to 22 px, rows 24-42) between two runs of the SAME build on Charles, Frank and three random looks.
+- The proof pictures in `mannequin/*.png` are older than the generator on every body; not regenerated here.
+
+## Still wrong / limits
+- A jacket is the original drawing: a closed one (waistcoat, zip) hides the belly from the front as before; an open one shows the tee's belly shade.
+- From behind nothing says "pregnant" (by design, see decisions): no waist, a straight back.
+- With the arms lifted, front and behind now show straight sides (28 wide) with the belly drawn inside, not the 34-wide swell of the 30 Nov proof sheet.
+- Cast trousers worn as their original drawing are not cut under the belly (they are drawings); generated ones are.
+
+## Decisions for Chris
+1. Front: belly as a round underside between the arms (line + shade on skin; shade only on cloth), no change of outline. Recommended. Alternative: also
+   let it stand a pixel or two over the forearms' inner edges (needs a new layer over the arms in the tool; an arm posed in front would go behind it).
+2. Behind: nothing shows, the back is plain and straight. Recommended (true to life, and simple). Alternative: a pixel of belly past each arm.
+3. Trousers and skirts sit under the bump (bare belly or crop top shows the curve over the waistband). Alternative: over the bump.
+4. The outline with arms lifted: straight sides (now) or the wide swell approved on the 30 Nov T-pose sheet.
+
 ## Progress
-- [x] root cause, design, generator, pack, embed (non-pregnant entries byte-identical: cmp_pack.py)
-- [ ] posed check (arms raised), other outfits (crop top, skirt, long top)
-- [ ] generator checks (gate.sh, kids, ankle, dryrun_shift), tool pixel compare for non-pregnant, full test set
-- [ ] before_after.png at 6x, report
+- [x] everything in the brief; not released, not merged, dist/ untouched.
