@@ -1,0 +1,2 @@
+88e8c5aef71150b4bab3690420c52355  template3.html
+7d0222ade942bc69a553fa9d620e0d7e  tests/browser/new_test.html

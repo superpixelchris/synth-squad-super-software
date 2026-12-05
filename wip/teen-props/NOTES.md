@@ -67,4 +67,4 @@ Rule check (`measure.js` + `gapcheck.py`): new adult bodies, 128 placements (4 b
 - [x] root cause, rule, first build (template3.html md5 at start 0739911282626ae28e897a9b3ba819d7)
 - [x] comparison set base vs new, noise run
 - [x] pictures
-- [ ] full test set
+- [x] full test set: ALL PASSED (run_all.log); template3.html and test build md5 the same before and after (md5_before_tests.txt, md5_after_tests.txt)
