@@ -53,4 +53,7 @@ Timi as herself (Short) never showed the cord; the 20 px line was Timi set to Re
 - [x] rule coded, builds, syntax OK
 - [x] measured main vs new (table above), differing pictures looked at 6x
 - [x] out/before_after.png (tools/before_after.py from the 'show' set)
-- [ ] full test set on final build (results appended below)
+- [x] full test set on final build (below)
+
+## Full test set
+bash tests/run_all.sh on template3.html md5 07399112, test build new_test.html md5 a22cff29 (same before and after the run; the build the renders were measured on): ALL PASSED (30/30 sections, 0 FAIL, no crash, flags identical to the reference, round-trip 37 true, version 0 false, fit checks all passed, draft errors []). mannequin/ untouched (pack unchanged).
