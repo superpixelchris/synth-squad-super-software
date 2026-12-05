@@ -2713,19 +2713,25 @@ const SOCKET_LAYER = { handR: [['hand'], 'R'], handL: [['hand'], 'L'], headTop: 
 let HEAD0 = null;
 const socketAt = id => ((SETTINGS.sockets || {})[id] || DEFAULT_SETTINGS.sockets[id] || [40, 64]);
 // where a socket sits at rest: its position, moved with the body part its bone rides on (and the head's offset for head sockets)
-function socketRest(id, bob = 0) {
+function socketRest(id, bob = 0, raw) {                 // (raw: before the new body moves its hand: what a prop is placed by, since rig2Items then takes it along with the hand)
   const b = SOCKET_BONE[id] || 'torso', at = socketAt(id), m = anchorShift(b), ins = armInset();
   const ax = b.startsWith('arm') ? (b[3] === 'L' ? ins[0] : -ins[1]) : 0;
   const h0 = HEAD0 || (HEAD0 = defaultPuppet().head), hd = b === 'head' ? [puppet.head[0] - h0[0], puppet.head[1] - h0[1] + bob] : [0, 0];   // the head's own offset
   const sz = socketSize(b, at[1]);
-  return [Math.round(at[0] + m[0] + ax + hd[0] + sz[0]), Math.round(at[1] + m[1] + hd[1] + sz[1])];
+  const r2 = (!raw && RIG2_SOCK && RIG2_SOCK[id]) || [0, 0];
+  return [Math.round(at[0] + m[0] + ax + hd[0] + sz[0]) + r2[0], Math.round(at[1] + m[1] + hd[1] + sz[1]) + r2[1]];
 }
-// A socket is set on the regular body. At another size it goes where its bone went: a hand's or the head's socket by as far as that joint moved (down
-// with a shorter arm, in with a child's narrower shoulders), a socket on the trunk (back, shoulder, hips) to its own row on that body.
+// A socket is set on the regular body, as a spot on the drawing its bone carries (a hand's socket is a spot in the hand), and at another size it goes
+// where that drawing goes: the head's socket down with the head; a socket on the trunk (back, shoulder, hips) to its own row on that body; a hand's
+// socket with the hand's drawing, which is fitted to a height by the row map (heightFit). On the new body the hand is then moved onto its arm, or is the
+// body's own smaller hand (a child's): the one place that knows where this body's hand is in this view is rig2Items, which works out how far the spot went
+// with the hand (RIG2_SOCK, as RIG2_DX is for the joints) and takes a held prop along.
+// (KNOWN FAULT kept on TODAY'S body only, so that it stays pixel-identical until the user decides: at Short height its sockets stay on the regular
+// body's rows, a held prop 7 rows above the hand. Taking the first line of socketSize out puts them right there too: the rule is the same.)
 function socketSize(b, y) {
-  const D = hDrawn(); if (!D) return [0, 0];                // (KNOWN FAULT kept in 5c so that the adult bodies stay as 5b until the user decides: on the SHORT body, today's and the new one, a prop stays on the regular body's hand row, 7 rows above the short hand. Testing pupHeight() === 'regular' here instead puts it in the short hand too: the rule below is general)
-  const limb = /^(arm|leg)/.test(b), jx = P => ((P.q.jx || {})[b] || [0])[0] || 0;
-  return [limb && rig2On() ? Math.round(jx(RIG2_PACK[rig2Body()]) - jx(rig2Reg())) : 0, limb || b === 'head' ? hJointY(SKELETON[b][1], b) - SKELETON[b][1] : (D ? hLmY(y, D) : hDrawnY(y)) - y];
+  if (!rig2On()) return [0, 0];
+  const D = hDrawn();
+  return [0, b === 'head' ? hJointY(SKELETON[b][1], b) - SKELETON[b][1] : /^arm/.test(b) ? hDrawnY(y) - y : (D ? hLmY(y, D) : hDrawnY(y)) - y];
 }
 function socketWorld(id) {                               // where a socket is right now (posed, if posing)
   const p = socketRest(id), r = (POSE.on || exprTilt() !== 0) && !PXE.on ? POSE.rig : null;
@@ -4579,7 +4585,7 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
       const x = m.flip ? cx + 2 * mas.o[0] + mas.r[2] - as.o[0] - img.width - nd[0] - po[0] : cx + as.o[0] + nd[0] + po[0];
       items.push({ slot, ref, img, as, x, y: cy + as.o[1] + nd[1] + po[1], flip: !!m.flip, side: null, hs: 1, ed });
     } else if (slot.id === 'prop') {                       // a prop: its grip point on its socket
-      const pi = propInfo(ref.idx), sk = propSocket(slot, ref.idx), [sx, sy] = socketRest(sk, bob), gc = gripCell(pi.grip), D = DEFAULT_SLOT.prop || slot, po = partOff(slot);
+      const pi = propInfo(ref.idx), sk = propSocket(slot, ref.idx), [sx, sy] = socketRest(sk, bob, true), gc = gripCell(pi.grip), D = DEFAULT_SLOT.prop || slot, po = partOff(slot);
       const x = sx - gc[0] + (slot.x - D.x) + po[0] + as.o[0] + nd[0], y = sy - gc[1] + (slot.y - D.y) + po[1] + as.o[1] + nd[1];
       items.push({ slot, ref, img, as, x, y, flip: !!slot.flip, side: null, hs: 1, ed, bone: SOCKET_BONE[sk], socket: sk, behind: pi.behind });
     } else if (slot.mirror_of) {                            // the second tattoo: placed like the first, mirrored onto the other arm
@@ -4667,7 +4673,7 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   if (vst && !editing) { if (vst[0] !== 'q') { try { items = viewItems(items, vst[0]); } catch (e) { reportError(e, 'view ' + vst[0]); } }   /* (a view that fails to build shows the 3/4 drawing instead of nothing) */ VIEW_LAST = { v: vst[0], mir: vst[1], ax: viewAxis(items) }; }
   items = items.map(it => it.slot.id === 'skirt' && it.img && !it.lost && !it.ed ? skirtWaistFill(it) : it);
   if (!editing && !POSE.on) items = legsUnderSkirt(items);   // (under a skirt the legs show only below its hem)   // (a skirt's waistband as wide as the skirt just under it: no notch of background at the waist)
-  const r2 = !editing && !TPL_RAW && rig2On(); RIG2_DX = null;
+  const r2 = !editing && !TPL_RAW && rig2On(); RIG2_DX = null; RIG2_SOCK = null;
   if (r2) { try { const v2 = vst ? vst[0] : 'q'; items = rig2Outline(rig2Tidy(rig2Items(items, v2), v2), v2); RIG2_DX = rig2View(v2).jx || null; } catch (e) { reportError(e, 'new body'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = limbTaper(items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'taper'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = despeckle(items, vst ? vst[0] : 'q'); }   /* (not a draft in the sheet's greys: that is the art itself) */ catch (e) { reportError(e, 'despeckle'); } }
@@ -4940,6 +4946,7 @@ const RIG2_PACK = {"regular":{"q":{"order":["uarmR","larmR","top:usleeveR","top:
 for (const B of Object.values(RIG2_PACK)) for (const V of Object.values(B)) for (const k in V.parts) if (typeof V.parts[k] === 'string') V.parts[k] = V.parts[V.parts[k].slice(1)];   // (a piece stored as '=key' is the same picture as that key's: one copy in the file)
 const RIG2_BODY = new Set(['torso', 'hips', 'neck', 'uarm', 'larm', 'thighs', 'calves']), RIG2_HIDE = new Set(['top', 'usleeve', 'lsleeve', 'skirt', 'collar', 'upper', 'trousers']), rig2Memo = new Map();   // (clothes made from the body replace these; ties, scarves, badges, capes, hoods and tattoos stay as drawn)
 let RIG2_DX = null;
+let RIG2_SOCK = null;                                     // how far the new body's hand took each hand socket in the last drawing (rig2Items)
 // A top or its sleeves in the artist's own colours (hand-picked shade and line colours on the slot: customShades) is a finished drawing: the new body
 // wears that drawing, as it wears jackets and shoes, and its colours stay as picked. Every other top is made from the body (wear.py). It is decided
 // per garment, the top and the sleeves each by their own slot, so a cast member's top goes with it onto anyone, and a cast member in a plain top gets
@@ -5201,6 +5208,15 @@ function rig2Items(items, v) {
     if (id === 'calves' && !split.has(it.side) && thighSlot && V.parts['thighs' + it.side]) return [mk(it, k, it.slot), mk(it, 'thighs' + it.side, thighSlot)];   // (from behind the tool holds each trouser leg as one piece; this body's leg is thigh and shin in every view, so the knee bends)
     return mk(it, k, it.slot);
   }).flat().filter(Boolean);
+  // The hand's socket, and a prop held in it. The socket is a spot in the hand's drawing (set on the regular body), and it goes where that spot goes on this
+  // body: with a drawn hand moved onto its arm, by the same move; in a hand that is the body's own (a child's, smaller), to the same place in that hand,
+  // in proportion. One rule for every body, size and view: it reads only where the hand was and where it is now. A prop held in that hand goes with it.
+  RIG2_SOCK = {};
+  for (const S of 'LR') { const h0 = liveOf(it => it.slot.id === 'hand' && it.side === S)[0], h1 = out.find(it => it.rig2 === 'hand' + S && it.img); if (!h0 || !h1) continue;
+    const bx = it => { const sp = spanOf([it]), ys = [...sp.keys()], xs = [...sp.values()]; return [Math.min(...xs.map(e => e[0])), Math.min(...ys), Math.max(...xs.map(e => e[1])), Math.max(...ys)]; };
+    const a = bx(h0), b = bx(h1), g = socketRest('hand' + S, 0, true), to = i => Math.round(a[i + 2] > a[i] ? b[i] + (g[i] - a[i]) * (b[i + 2] - b[i]) / (a[i + 2] - a[i]) : g[i] + b[i] - a[i]) - g[i];
+    const d = RIG2_SOCK['hand' + S] = [to(0), to(1)];
+    if (d[0] || d[1]) out = out.map(it => it.slot.id === 'prop' && it.socket === 'hand' + S && it.img && !it.lost && !it.ed ? { ...it, x: it.x + d[0], y: it.y + d[1] } : it); }
   const have = new Set(out.filter(it => it.rig2).map(it => it.rig2)), add = [];                            // a part the outfit left out (hips under a skirt, legs under a long one): the body is whole whatever is worn
   for (const k of V.order) { if (have.has(k) || !V.parts[k]) continue; const side = /[LR]$/.test(k) && !/^(torso|hips|neck)$/.test(k) ? k.slice(-1) : '', slot = puppet.slots.find(sl => sl.id === (/^foot/.test(k) ? 'shoe' : side ? k.slice(0, -1) : k)); if (!slot) continue;   // (the bare foot rides where the shoe does: on the foot's own joint)
     const q = V.parts[k]; add.push({ slot, side: side || undefined, img: rig2Img(body, v, k, q, tones, null, /^(foot|calves|thighs)[LR]$/.test(k) ? legCuts(side, q, k.slice(0, -1)) : /^(uarm|larm)/.test(k) ? armCuts(side, q, k.slice(0, 4)) : k === 'torso' || k === 'hips' ? bodyCuts(q) : null), x: q[0], y: q[1], flip: false, clip: null, rig2: k }); }
