@@ -54,3 +54,53 @@ baseline = 5f test build, md5 d5b44342. The picture is `out/before_after.png`. C
 
 ## Full test set
 `bash tests/run_all.sh` on test build md5 8f6c3d17: ALL PASSED (suite 30 of 30, 0 FAIL, no crash, flags identical to the reference; round-trip 37 true; version check 0 false; fit checks all passed; template draft errors []). The build was not rebuilt during or after the run.
+
+# Second round (5 December, later): the seam rule stands on the new figure alone
+
+Start: session branch head 380b752 (this branch merged with the props, belly and fit-menu fixes). Final test build md5 4b3f6abb
+(`template3.html` 128e5fca); session-head test build 6b15d21b. Everything above is the first round; where the two differ, this section is current.
+
+## What was wrong
+The first seam rule (`rig2Close`) asked today's finished figure whether a hole was meant. Any place where the new body is rightly different
+(a prop moved 1 px by the props fix, the new belly) was then read as "a new hole" and filled: a held mug's handle lost its hole in 54 of 80
+mug pictures (4 bodies x 5 sizes x 4 views) on the merged build. It also drew today's figure on every frame, and could not outlive today's body.
+
+## The rule now (no other body is asked)
+- A hole one piece has in its own drawing (every pixel round it is that piece's) is art: never touched. Mug handle, earring loop, buckle.
+- A gap between drawings the new body does not touch (head, hair, hat, ears, beard, prop: placed as drawn) is art: never touched.
+- A speck (1-2 px shut in on four sides, the rule the tool keeps in every posed frame) with a piece of the new body on its rim is a seam: closed in
+  its neighbours' colour, baked into that piece.
+- The character's own collarbone and neck drawings, with what the tool's neckline rule (neckFill) painted into them, are read as drawings (not as a
+  rendered figure): a small shut-in hole lying wholly on that drawn skin shows it. This is what Darrick's collar needs: today's body has a drawn
+  collarbone there, the new neck does not reach it.
+Tried and dropped on the way: "any small hole between neck and a garment is skin" (filled the gaps under the jaw beside long hair on the plain
+figure and on Sophia: wrong, the drawings leave them open), and "every speck between two pieces is a seam" (closed drawn dots under Roddy's ears
+and at Charles's hat).
+
+## Checks (final build 4b3f6abb)
+- Mug, 4 plain bodies x 5 sizes x 4 views (`mug.js`): against the session head the only differences are holes left open or closed (`seamdiff.py`:
+  108 px opened = the handle's 2 px in 54 pictures, 20 px closed = seams; nothing else). Every prop x 5 sizes x 4 views x rest and posed on Charles
+  and Timi (`propholes.js`): no prop's own hole is filled. A prop still gets a pixel where a 1-2 px dot lies between it and the body (briefcase and
+  hand, shopping bag and leg, keys and leg on the small child): 22 cases listed by the script.
+- Earlier rows still fixed: Roddy's cuff dots, Darrick's collar (pixel-identical to the first round), Sophia's hair dots.
+- Against the session head, new body, 200 random looks x 4 views at rest: 118 of 800 pictures differ; every differing pixel is a hole closed (200 px),
+  a hole left open (17 px) or a fill's colour (25 px); 0 other. Front 75 pictures, 3/4 front 34, 3/4 behind 0, behind 9. Cast at rest: 4 of 28 differ
+  (Roddy: the 2 px between his shoes closed, front and behind; Sophia 3/4: a 2 px dot at the jaw closed; one behind picture in the noise rows).
+  Posed pictures: 162 of 2400 random and 14 of 196 cast differ, by a few pixels each (658 and 145 px in all).
+- Today's body, session head against this build: cast + 100 looks x 4 views 426 of 428 identical (2 behind pictures in the back-of-head noise rows);
+  cast poses 196 of 196 identical.
+- Counts against 5f (cast + 100 looks x 4 views, new body at rest): new specks 138 on 5f, 11 now (all at 3/4; they are dots between hair pieces
+  that today's wider shoulder used to sit behind: no new-body piece is on their rim, so by the rule they are the hair's own gaps); small holes
+  30 on 5f, 23 now (the same ones as in the first round: between legs or ankles over touching shoes).
+- The belly differences the coordinator saw (dress at 3/4 row 110, Short jacket row 51) fit the same cause (a speck judged by where today's figure
+  had one). Row 51 on Short is a dot between hair, jaw and collar: on the plain Short and Teen figures it is now closed on all four builds, whatever
+  the belly. The dress case at row 110 was not reproduced separately.
+- Not from this job, seen while checking: today's body differs between 5f and the session head on 15 of 100 random looks (60 pictures, rows 42-73
+  on the torso and arms). It is identical between the session head and this build, so it comes from one of the other merged fixes.
+
+## New looks to show Chris (in the picture)
+- Any 1-2 px dot of background at a new-body piece is closed, also ones today's body has: the 2 px between two shoes (Roddy and many random looks), single dots between hair and shoulder or jaw and collar.
+- 11 single dots inside hair at 3/4 stay (see above).
+
+## Full test set
+`bash tests/run_all.sh` on test build md5 4b3f6abb (not rebuilt during or after): ALL PASSED (suite 30 of 30, 0 FAIL, no crash, flags identical to the reference; round-trip 37 true; version check 0 false; fit checks all passed; template draft errors []).

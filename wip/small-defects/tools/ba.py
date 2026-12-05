@@ -19,6 +19,9 @@ ROWS = [  # tag, who, options, view, pose, crop box (figure coordinates), label
  ('tattoo', S(52), {}, 'q', UP, (-6, 14, 60, 66), 'A tattoo stayed behind when the arm was raised (FIXED: it is on the arm, under the sleeve)'),
  ('knee', 'Roddy', {}, 'b', BEND, (6, 76, 74, 122), 'Bent knee from behind: straight cut edge on the trouser leg (FIXED: round knee)'),
  ('fringe', 'Lauren', {}, 'q', WALK, (14, 92, 70, 122), 'Skin fringe round a turned shoe (FIXED: 2549 faint pixels down to 548 over the cast, 4 views, 5 poses)'),
+ ('mug', 'Timi', {'set': {'prop': 'Mug'}}, 'q', None, (40, 68, 66, 92), "A mug's handle keeps its own hole (a hole one piece draws is art and is never filled; the mug's new place is the props fix)"),
+ ('shoes', 'Roddy', {}, 'f', None, (26, 94, 54, 110), 'NEW LOOK, please check: the 2-pixel dot of background between the shoes is closed (any shut-in dot at a new-body piece is a seam)'),
+ ('jaw', 'Sophia', {}, 'q', None, (32, 30, 56, 48), "NEW LOOK, please check: the 2-pixel dot between Sophia's jaw, hair and neck at 3/4 is closed"),
  ('legs', 'Timi', {}, 'q', None, (20, 84, 62, 120), 'Slit between the legs at 3/4 (NOT CHANGED: needs your decision, see report)'),
  ('shade', 'Timi', {}, 'f', UP, (10, 26, 72, 80), "Shade the arms leave on Timi's waistcoat (NOT CHANGED: needs your decision)"),
  ('tilt', 'Sophia', {}, 'b', TILT, (14, 22, 66, 56), "Notch where the neck meets the collar, head tilted, from behind (NOT CHANGED: same on today's body)"),
@@ -35,7 +38,7 @@ else:
             bg = Image.new('RGBA', im.size, (96, 168, 112, 255)); bg.alpha_composite(im); pair.append(bg)
         cells.append((label, pair))
     W = max(p[0].width * 2 + pad * 3 for _, p in cells); W = max(W, 980); H = 40 + sum(p[0].height + lab + pad for _, p in cells)
-    S_ = Image.new('RGB', (W, H), (250, 248, 244)); g = ImageDraw.Draw(S_); g.text((pad, 8), 'New body.   Left: today (release 5f)      Right: now (branch fix/small-defects)      6x', fill=(0, 0, 0)); y = 34
+    S_ = Image.new('RGB', (W, H), (250, 248, 244)); g = ImageDraw.Draw(S_); g.text((pad, 8), 'New body.   Left: today (release 5f)      Right: now (branch fix/small-defects, on the session branch)      6x', fill=(0, 0, 0)); y = 34
     for label, pair in cells:
         g.text((pad, y + 4), label, fill=(20, 20, 20)); y += lab
         g.text((pad, y - 0), '', fill=(0, 0, 0)); S_.paste(pair[0], (pad, y)); S_.paste(pair[1], (pad * 2 + pair[0].width, y)); y += pair[0].height + pad

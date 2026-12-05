@@ -4673,12 +4673,12 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   if (vst && !editing) { if (vst[0] !== 'q') { try { items = viewItems(items, vst[0]); } catch (e) { reportError(e, 'view ' + vst[0]); } }   /* (a view that fails to build shows the 3/4 drawing instead of nothing) */ VIEW_LAST = { v: vst[0], mir: vst[1], ax: viewAxis(items) }; }
   items = items.map(it => it.slot.id === 'skirt' && it.img && !it.lost && !it.ed ? skirtWaistFill(it) : it);
   if (!editing && !POSE.on) items = legsUnderSkirt(items);   // (under a skirt the legs show only below its hem)   // (a skirt's waistband as wide as the skirt just under it: no notch of background at the waist)
-  const r2 = !editing && !TPL_RAW && rig2On(), r2old = items; RIG2_DX = null; RIG2_SOCK = null;
+  const r2 = !editing && !TPL_RAW && rig2On(), r2skin = r2 ? items.filter(it => it.slot.id === 'neck' || it.slot.id === 'collar') : null; RIG2_DX = null; RIG2_SOCK = null;
   if (r2) { try { const v2 = vst ? vst[0] : 'q'; items = rig2Outline(rig2Tidy(rig2Items(items, v2), v2), v2); RIG2_DX = rig2View(v2).jx || null; } catch (e) { reportError(e, 'new body'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = limbTaper(items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'taper'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = despeckle(items, vst ? vst[0] : 'q'); }   /* (not a draft in the sheet's greys: that is the art itself) */ catch (e) { reportError(e, 'despeckle'); } }
   if (!editing && !TPL_RAW && vst) { try { items = napeHeal(items, vst[0]); } catch (e) { reportError(e, 'nape'); } }   // (the nape the collar took, given back where nothing covers it)
-  if (r2) { try { items = rig2Close(r2old, items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'new body holes'); } }   // (the new body opens no hole the drawings do not have)
+  if (r2) { try { items = rig2Close(items, vst ? vst[0] : 'q', r2skin); } catch (e) { reportError(e, 'new body seams'); } }   // (no seam shows between the new body's pieces)
   if (!editing && ((vst ? !!vst[1] : false) !== !!(AN_DRAWING && AN_FLIP_NOW))) items = items.flatMap(it => viewReadable(it, vst ? vst[0] : 'q'));   // (drawn mirrored: writing pre-turned so it reads) else if (!AN_DRAWING || !vst) VIEW_LAST = { v: 'q', mir: false, ax: 40 };
   if (VIEW_CAPTURE && !editing) VIEW_CAPTURE(items);              // (the draw-this-view editor reads the laid-out pieces)
   // 2) pose test: bend the pieces on the skeleton (never while editing pixels)
@@ -5361,33 +5361,40 @@ function rig2Far(items, v) {                              // turned (3/4 front o
   const far = k => { const b = k.split('+')[0], m = /(?:^|:)(uarm|larm|hand|usleeve|lsleeve|thighs|calves|foot|shoe|leg)([LR])$/.exec(b); return !!m && (/arm|hand|sleeve/.test(m[1]) ? m[2] === fa : m[2] === fl); };
   return items.map(it => it.rig2 && it.img && !it.lost && !it.ed && !it.farDone && far(it.rig2) ? { ...it, img: farShade(it.img) } : it);   // (farDone: a worn drawing that already carries the step: its far leg drawn in its shade)
 }
-// The new body opens no hole the drawings do not have. Its pieces are cut to fit one another (the top to the jacket, the body to the top, the arm to its
-// sleeve, the leg to its shoe), and the head, the hair and the worn drawings were drawn against today's body, so where they meet a pixel can be left that
-// nothing owns. Today's figure (old: the same character laid out for today's body) says what is meant there:
-// - a speck (one or two pixels of background shut in on all four sides, the rule the tool already keeps in every posed frame: pinholes) that is not a
-//   speck in today's figure is closed in the colour most of its neighbours have, as part of the piece that colour belongs to;
-// - a hole shut in all round where today's figure shows the neck's skin (the old rule neckFill: a hole the clothes leave beside the neck is skin, never
-//   the background; its result was lost with the old neck piece) shows that skin, as part of the neck.
-// A speck or a gap the drawings have themselves stays as drawn.
+// The new body shows no seam. Its pieces are cut to fit one another (the top to the jacket, the body to the top, the arm to its sleeve, the leg to its
+// shoe), and the head, the hair and the worn drawings were drawn for another body, so where pieces meet a pixel can be left that nothing owns. The rule
+// stands on the figure as it is (no other body is asked what it shows there):
+// - a hole one piece has in its own drawing (every pixel round it is that piece's: a mug's handle, an earring's loop, a buckle) is art and stays;
+// - a gap between drawings the new body does not touch (the head, the hair, a hat, the ears, a beard, a prop: placed as they were drawn) is art and stays;
+// - a speck (one or two pixels of background shut in on all four sides, the rule the tool already keeps in every posed frame: pinholes) with a piece
+//   of the new body on its rim is a seam: closed in the colour most of its neighbours have, as part of the piece that colour belongs to;
+// - the character's own collarbone and neck drawings (skin: the pieces the new neck takes the place of, with what the rule neckFill painted into
+//   them: a hole the clothes leave beside the neck is skin, never the background) are not thrown away where the new figure would show a hole
+//   through them: a small hole shut in all round that lies wholly on that drawn skin shows it, as part of the new neck.
+// Anything else (the gap between the legs, an arm held off the body, the gap under the jaw beside long hair) is the figure's own shape and stays.
+// Nothing here asks what another body would show: only the figure's own pieces and those two drawings are read.
 const rig2CloseMemo = new Map();
-function rig2Close(old, now, v) {
-  const live = it => it && it.img && !it.lost && !it.ed, kOf = L => L.map(it => live(it) ? itemKey(it) + (it.clip ? ':' + it.clip.sx + ',' + it.clip.sw : '') : '').join('|'), key = v + '#' + kOf(old) + '#' + kOf(now);
+function rig2Close(now, v, skinArt) {
+  const live = it => it && it.img && !it.lost && !it.ed, kOf = L => L.map(it => live(it) ? itemKey(it) + (it.clip ? ':' + it.clip.sx + ',' + it.clip.sw : '') : '').join('|'), art = (skinArt || []).filter(live), key = v + '#' + kOf(now) + '#' + kOf(art);
   let groups = rig2CloseMemo.get(key);
-  if (!groups) { groups = []; const W = 128, H = 176, OX = 24, OY = 24, N = W * H, fills = new Map();
-    const paint = L => { const own = new Int16Array(N).fill(-1), col = new Int32Array(N); L.forEach((it, i) => { if (!live(it)) return; const P = itemPix(it);
-      for (let y = 0; y < P.h; y++) { const Y = it.y + y + OY; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x + OX; if (X < 0 || X >= W) continue; const o = (y * P.w + x) * 4; if (P.d[o + 3] > 127) { own[Y * W + X] = i; col[Y * W + X] = (P.d[o] << 16) | (P.d[o + 1] << 8) | P.d[o + 2]; } } } }); return { own, col }; };
-    let o0 = old; try { o0 = despeckle(limbTaper(old, v), v); } catch (e) { o0 = old; }                      // (today's figure as it is shown: its limbs tapered, its own light pass done)
-    const A = paint(o0), B = paint(now), put = (i, p, c) => { if (!fills.has(i)) fills.set(i, []); fills.get(i).push([p % W - OX, ((p / W) | 0) - OY, c]); };
-    const specks = M => { const sp = new Uint8Array(N), on = p => M.own[p] >= 0, shut = (p, skip) => [1, -1, W, -W].every(d => p + d === skip || on(p + d));
-      for (let y = 1; y < H - 2; y++) for (let x = 1; x < W - 2; x++) { const p = y * W + x; if (on(p)) continue; if (shut(p, -1)) { sp[p] = 1; continue; } for (const d of [1, W]) { const q = p + d; if (!on(q) && shut(p, q) && shut(q, p)) { sp[p] = sp[q] = 1; break; } } } return sp; };
-    const s0 = specks(A), s1 = specks(B), done = new Uint8Array(N);
-    for (let p = W + 1; p < N - W - 1; p++) { if (!s1[p] || s0[p]) continue; const cnt = new Map(); let best = -1, bn = 0;
-      for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) { const q = p + d; if (B.own[q] < 0) continue; const n = (cnt.get(B.col[q]) || 0) + 1; cnt.set(B.col[q], n); if (n > bn) { bn = n; best = q; } }
-      if (best >= 0) { put(B.own[best], p, B.col[best]); done[p] = 1; } }
-    const ni = now.findIndex(it => live(it) && it.rig2 === 'neck'), skin = i => i >= 0 && /^(neck|collar)$/.test(o0[i].slot.id), seen = new Uint8Array(N);
-    if (ni >= 0) for (let p0 = 0; p0 < N; p0++) { if (seen[p0] || B.own[p0] >= 0) continue; const comp = [], st = [p0]; seen[p0] = 1; let open = false;
-      while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; comp.push(p); if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { open = true; continue; } for (const d of [1, -1, W, -W]) { const q = p + d; if (B.own[q] < 0 && !seen[q]) { seen[q] = 1; st.push(q); } } }
-      if (!open && comp.length <= 60 && comp.every(p => !done[p] && skin(A.own[p]))) for (const p of comp) put(ni, p, A.col[p]); }
+  if (!groups) { groups = []; const W = 128, H = 176, OX = 24, OY = 24, N = W * H, fills = new Map(), own = new Int16Array(N).fill(-1), col = new Int32Array(N), pix = now.map(it => live(it) ? itemPix(it) : null);
+    now.forEach((it, i) => { const P = pix[i]; if (!P) return;
+      for (let y = 0; y < P.h; y++) { const Y = P.y0 + y + OY; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = P.x0 + x + OX; if (X < 0 || X >= W) continue; const o = (y * P.w + x) * 4; if (P.d[o + 3] > 127) { own[Y * W + X] = i; col[Y * W + X] = (P.d[o] << 16) | (P.d[o + 1] << 8) | P.d[o + 2]; } } } });
+    const put = (i, p, c) => { if (!fills.has(i)) fills.set(i, []); fills.get(i).push([p % W - OX, ((p / W) | 0) - OY, c]); }, on = p => own[p] >= 0;
+    const has = (i, p) => { const P = pix[i], x = p % W - OX - P.x0, y = ((p / W) | 0) - OY - P.y0; return x >= 0 && y >= 0 && x < P.w && y < P.h && P.d[(y * P.w + x) * 4 + 3] > 127; };
+    const rimOf = comp => { const rim = new Set(); for (const p of comp) for (const d of [1, -1, W, -W]) if (own[p + d] >= 0) rim.add(p + d); return [...rim]; }, drawn = rim => pix.some((P, i) => P && rim.every(p => has(i, p)));   // (one piece's own hole: that piece is all round it)
+    const mine = i => { const it = now[i]; return !!it.rig2 && !(it.rig2.startsWith('hand') && !(it.img && it.img._r2)); };   // (mine: a piece of the new body, as rig2Tidy tells them)
+    const shut = (p, skip) => [1, -1, W, -W].every(d => p + d === skip || on(p + d)), done = new Uint8Array(N);
+    for (let y = 1; y < H - 2; y++) for (let x = 1; x < W - 2; x++) { const p = y * W + x; if (on(p) || done[p]) continue; let comp = null;
+      if (shut(p, -1)) comp = [p]; else for (const d of [1, W]) { const q = p + d; if (!on(q) && shut(p, q) && shut(q, p)) { comp = [p, q]; break; } }
+      if (!comp) continue; for (const q of comp) done[q] = 1; const rim = rimOf(comp); if (drawn(rim) || !rim.some(r => mine(own[r]))) continue;
+      for (const q of comp) { const cnt = new Map(); let best = -1, bn = 0; for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) { const r = q + d; if (own[r] < 0) continue; const n = (cnt.get(col[r]) || 0) + 1; cnt.set(col[r], n); if (n > bn) { bn = n; best = r; } }
+        if (best >= 0) put(own[best], q, col[best]); } }
+    const ni = now.findIndex(it => live(it) && it.rig2 === 'neck'), seen = new Uint8Array(N), aP = art.map(itemPix);
+    const artAt = p => { const X = p % W - OX, Y = ((p / W) | 0) - OY; for (let k = aP.length - 1; k >= 0; k--) { const o = pixAt(aP[k], X, Y); if (o >= 0 && aP[k].d[o + 3] > 127) return (aP[k].d[o] << 16) | (aP[k].d[o + 1] << 8) | aP[k].d[o + 2]; } return -1; };
+    if (ni >= 0 && aP.length) for (let p0 = 0; p0 < N; p0++) { if (seen[p0] || on(p0)) continue; const comp = [], st = [p0]; seen[p0] = 1; let open = false;
+      while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; comp.push(p); if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { open = true; continue; } for (const d of [1, -1, W, -W]) { const q = p + d; if (own[q] < 0 && !seen[q]) { seen[q] = 1; st.push(q); } } }
+      if (open || comp.length > 60 || comp.some(p => done[p])) continue; const cs = comp.map(artAt); if (cs.every(c => c >= 0) && !drawn(rimOf(comp))) comp.forEach((p, k) => put(ni, p, cs[k])); }
     for (const [i, px] of fills) groups.push({ i, b: bakeAdds(now[i], px.map(([X, Y, c]) => [X, Y, c >> 16, (c >> 8) & 255, c & 255, 255])) });   // (baked into the piece itself, the way the fitting rules add pixels: one piece stays one piece, and the fill goes where it goes)
     if (rig2CloseMemo.size > 200) rig2CloseMemo.clear(); rig2CloseMemo.set(key, groups); }
   if (!groups.length) return now; const out = now.slice();
