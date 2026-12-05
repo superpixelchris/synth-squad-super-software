@@ -46,7 +46,9 @@ def parts_rest(body,view,height='regular',lm=None):
         return o
     off=r['off'][view]; dL,dR=off['armL'],off['armR']                    # where the limbs sit in this view (at 3/4: under the turned head)
     aL,aR=place(A,dL),place(A,dR,True); legA,legB=('legL','legR') if view=='f' else ('legN','legF')
-    p=LMK.Parts({},lm,None,SHOULDER_R,r['slope'],r.get('breast',True),r['hand_centre'] is None,r['off'][view]); Yg,Xg=np.mgrid[0:H,0:WW]; hips=[]
+    # (a belly: from the front it is a form on the trunk, made on this height's own table and hips; in any other view an empty shape. See landmarks.Parts)
+    belly=(M.belly_front(lm,P['pelvis']) if view=='f' else np.zeros((H,WW),bool)) if r.get('belly') else None
+    p=LMK.Parts({},lm,None,SHOULDER_R,r['slope'],r.get('breast',True),r['hand_centre'] is None,r['off'][view],belly); Yg,Xg=np.mgrid[0:H,0:WW]; hips=[]
     jf=r['jf']
     PIV.clear()                                                           # a joint's column is the tool's own (then moved onto the limb's centre line); its row is the body's landmark
     for side in 'LR':
@@ -153,6 +155,12 @@ def whole(p,order,art,head):
             side_shade(s,m,lambda t:tuple(t)==tuple(MAIN),MID,limb)   # (on the piece itself, so the shade goes with the limb when it is posed)
             k=v&(s[:,:,3]>0); img[k]=s[k]
         spr[n]=s
+    B=getattr(p,'belly',None)
+    if B is not None and B.any():                                        # a belly on the trunk: its underside's line and shade (mann5.belly_marks), on the torso's own main tone only.
+        s=spr['torso']; v=own==order.index('torso')                      # (on the whole piece, also where an arm hides it at rest: an arm that moves away shows the rest of the curve)
+        for (y,x),t in M.belly_marks(B).items():
+            if p['torso'][y,x] and tuple(s[y,x])==tuple(MAIN): s[y,x]=SOFT if t=='line' else MID
+        img[v]=s[v]
     img[hm]=head[hm]
     return Image.fromarray(img,'RGBA'),spr
 def rot(a,piv,deg):
