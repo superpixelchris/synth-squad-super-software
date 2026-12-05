@@ -35,7 +35,7 @@ def cell(folder, name):
 for ci, (p, v) in enumerate(cols):
     x = LM + ci * (2 * cw + GAP) + props.index(p) * PG
     d.text((x + 4, 4), '%s, %s' % (PROPN[p], VIEWN[v]), fill=(255, 255, 255), font=f1)
-    d.text((x + 4, TM - f2.size - 6), 'today', fill=(255, 190, 150), font=f2); d.text((x + cw + 4, TM - f2.size - 6), 'now', fill=(170, 255, 170), font=f2)
+    d.text((x + 4, TM - f2.size - 6), 'today', fill=(255, 190, 150), font=f2); d.text((x + cw + 4, TM - f2.size - 6), 'if fixed too' if WHICH == 'old' else 'now', fill=(170, 255, 170), font=f2)
     for ri, (w, s, st) in enumerate(rows):
         y = TM + ri * (ch + GAP); n = '_'.join([w, rig, s, p, st, v])
         im.alpha_composite(cell(A, n), (x, y)); im.alpha_composite(cell(B, n), (x + cw, y)); d.line([(x + cw, y), (x + cw, y + ch)], fill=(36, 36, 44), width=1)

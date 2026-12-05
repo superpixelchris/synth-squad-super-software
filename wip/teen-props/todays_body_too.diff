@@ -1,0 +1,4 @@
+2731c2731
+<   if (!rig2On()) return [0, 0];
+---
+>   if (false) return [0, 0];
