@@ -4673,11 +4673,12 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   if (vst && !editing) { if (vst[0] !== 'q') { try { items = viewItems(items, vst[0]); } catch (e) { reportError(e, 'view ' + vst[0]); } }   /* (a view that fails to build shows the 3/4 drawing instead of nothing) */ VIEW_LAST = { v: vst[0], mir: vst[1], ax: viewAxis(items) }; }
   items = items.map(it => it.slot.id === 'skirt' && it.img && !it.lost && !it.ed ? skirtWaistFill(it) : it);
   if (!editing && !POSE.on) items = legsUnderSkirt(items);   // (under a skirt the legs show only below its hem)   // (a skirt's waistband as wide as the skirt just under it: no notch of background at the waist)
-  const r2 = !editing && !TPL_RAW && rig2On(); RIG2_DX = null; RIG2_SOCK = null;
+  const r2 = !editing && !TPL_RAW && rig2On(), r2old = items; RIG2_DX = null; RIG2_SOCK = null;
   if (r2) { try { const v2 = vst ? vst[0] : 'q'; items = rig2Outline(rig2Tidy(rig2Items(items, v2), v2), v2); RIG2_DX = rig2View(v2).jx || null; } catch (e) { reportError(e, 'new body'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = limbTaper(items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'taper'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = despeckle(items, vst ? vst[0] : 'q'); }   /* (not a draft in the sheet's greys: that is the art itself) */ catch (e) { reportError(e, 'despeckle'); } }
   if (!editing && !TPL_RAW && vst) { try { items = napeHeal(items, vst[0]); } catch (e) { reportError(e, 'nape'); } }   // (the nape the collar took, given back where nothing covers it)
+  if (r2) { try { items = rig2Close(r2old, items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'new body holes'); } }   // (the new body opens no hole the drawings do not have)
   if (!editing && ((vst ? !!vst[1] : false) !== !!(AN_DRAWING && AN_FLIP_NOW))) items = items.flatMap(it => viewReadable(it, vst ? vst[0] : 'q'));   // (drawn mirrored: writing pre-turned so it reads) else if (!AN_DRAWING || !vst) VIEW_LAST = { v: 'q', mir: false, ax: 40 };
   if (VIEW_CAPTURE && !editing) VIEW_CAPTURE(items);              // (the draw-this-view editor reads the laid-out pieces)
   // 2) pose test: bend the pieces on the skeleton (never while editing pixels)
@@ -5056,7 +5057,8 @@ function rig2Items(items, v) {
   const tdet = [rec.collar === 'hood' && 'strings', { placket: 'placket', henley: 'henley', plainplacket: 'plainplacket' }[rec.buttons], { chest: 'pocket', patch: 'patch', workpocket: 'workpocket', pouch: 'pouch' }[rec.pocket], rec.detail === 'rib' && 'ribhem', rec.detail === 'fit' && 'fit', rec.detail === 'cable' && 'cable'];
   const bust = busty || items.some(it => it.slot.id === 'collar' && it.img && !it.lost && /female/i.test(String((assetList('collar')[it.slot.a] || {}).n || '')));
   const us = slotOf('usleeve'), hs = slotOf('hips'), sm = us && us.smod, tl = hs && hs.tmod && hs.tmod.len;                 // what the character wears, read before its old clothes are set aside
-  const wear = { top: worn('top') ? (rec.shape === 'tankcut' ? 'none' : sm && ['none', 'short', 'elbow', '34', 'long'].includes(sm.len) ? sm.len : worn('lsleeve') ? 'long' : worn('usleeve') ? 'short' : 'none') : null,
+  // (a tank top never has sleeves, but a jacket's own sleeves stay: the tool's rule for today's body, kept here. A drawn size wears no jacket.)
+  const wear = { top: worn('top') ? (rec.shape === 'tankcut' && !(us && us.link === 'jacket' && worn('jacket') && !kid) ? 'none' : sm && ['none', 'short', 'elbow', '34', 'long'].includes(sm.len) ? sm.len : worn('lsleeve') ? 'long' : worn('usleeve') ? 'short' : 'none') : null,
     trs: worn('hips') ? (/short/.test(tl || '') ? 'shorts' : !tl || tl === 'full' || tl === 'long' ? 'full' : 'knee') : null,
     det: { top: [sm && sm.end, shirt && 'placket', ...tdet, bust && 'bust', !front && 'backcrease', !front && (neckOf === 'open' || shirt) && 'collar'].filter(Boolean), trs: hs && hs.tmod ? [hs.tmod.waist, hs.tmod.pocket, hs.tmod.hem, hs.tmod.fit === 'tailored' && !/^(pinstripe|plaid)$/.test(hs.tmod.detail || '') && 'crease'].filter(Boolean) : [] },   // its details: small pieces laid over the garment's pieces
     fit: hs && hs.tmod && (hs.tmod.fit === 'slim' || hs.tmod.fit === 'wide') ? hs.tmod.fit : 'reg', pat: hs && hs.tmod && /^(pinstripe|plaid)$/.test(hs.tmod.detail || '') ? hs.tmod.detail : null,
@@ -5067,15 +5069,35 @@ function rig2Items(items, v) {
   if (wear.top && wear.skt && /dress/i.test(nameOf('skirt'))) { wear.hem = 'dress_' + wear.skt; wear.skt = null; }   // a dress: the top and the skirt are one garment, its body running on to the skirt's hem
   // shoes are the original drawings, worn on the new foot
   const shoesOf = s => kid ? [] : items.filter(it => it.slot.id === 'shoe' && it.side === s && it.img && !it.lost && !it.ed);    // (turned, the tool splits a shoe into a heel piece and a toe piece, each clipped)
-  const shoeClip = (s, q) => {                                   // a shoe defines the foot: below its top edge the leg shows only where the shoe drawing does not cover it at rest
+  // A shoe is worn on the foot and the leg runs down into it. The shoe replaces the foot: from the shoe's top row down, nothing of the foot piece shows
+  // beside the shoe. The leg (the calf piece) ends where the shoe begins in its own column: a low shoe whose highest point is its vamp or a heel tab
+  // (a slip-on at 3/4) leaves the ankle beside that point bare, down to the shoe's opening, as the drawings show it (cut by the shoe's one top row,
+  // those ankle rows were background and the shoe hung loose). And what lies under the shoe is a pixel smaller than the shoe all round, so nothing of
+  // it comes through the soft edge of a turned shoe (the skin fringe at the sole).
+  const shoeClip = (s, q, part) => {
     const sh = shoesOf(s); if (!sh.length || !q) return null; const dx = Math.round(((V.jx || {})['leg' + s + '_toe'] || [0])[0]);
     const tests = sh.map(it => { const P = itemPix(it), w = it.img.width, h = it.img.height, x0 = it.x + dx, y0 = it.y, c = it.clip;
       return (X, Y) => { const sx = X - x0, sy = Y - y0; return sx >= 0 && sy >= 0 && sx < w && sy < h && P.d[(sy * w + sx) * 4 + 3] > 0; }; });   // (itemPix is already as drawn: mirrored and clipped)
-    const on = (X, Y) => tests.some(t => t(X, Y)); let T = 1e9;
-    for (const it of sh) for (let y = 0; y < it.img.height && it.y + y < T; y++) for (let x = 0; x < it.img.width; x++) if (on(it.x + dx + x, it.y + y)) { T = Math.min(T, it.y + y); break; }
-    const rows = q[3].map((r, j) => [...r].map((ch, i) => ch !== '0' && q[1] + j >= T && !on(q[0] + i, q[1] + j) ? '1' : '0').join(''));
-    return rows.some(r => r.includes('1')) ? [{ k: 'clip:' + sh.map(itemKey).join('+') + ':' + dx, p: [q[0], q[1], q[2], rows] }] : null;
+    const on = (X, Y) => tests.some(t => t(X, Y)), top = new Map(); let T = 1e9;
+    for (const it of sh) for (let x = 0; x < it.img.width; x++) { const X = it.x + dx + x; for (let y = 0; y < it.img.height; y++) if (on(X, it.y + y)) { top.set(X, Math.min(top.has(X) ? top.get(X) : 1e9, it.y + y)); T = Math.min(T, it.y + y); break; } }
+    if (!top.size) return null; const col = part === 'calves', inner = (X, Y) => on(X, Y) && on(X - 1, Y) && on(X + 1, Y) && on(X, Y - 1) && on(X, Y + 1);
+    const topAt = X => { if (!col) return T; for (let d = 0; d < 64; d++) { const a = top.get(X - d), b = top.get(X + d); if (a !== undefined || b !== undefined) return Math.max(a === undefined ? -1 : a, b === undefined ? -1 : b); } return T; };   // (a column the shoe does not reach: as the nearest one it does)
+    const rows = q[3].map((r, j) => [...r].map((ch, i) => ch !== '0' && q[1] + j >= topAt(q[0] + i) && !inner(q[0] + i, q[1] + j) ? '1' : '0').join(''));
+    return rows.some(r => r.includes('1')) ? [{ k: 'clip:' + (col ? 'c:' : 'f:') + sh.map(itemKey).join('+') + ':' + dx, p: [q[0], q[1], q[2], rows] }] : null;
   };
+  // A drawing with some of its pixels taken out (gone: by the pixel's place in the figure): the cut copy, kept by the drawing and the cut's name.
+  const cutItem = (it, name, gone) => { const P = itemPix(it), w = P.w, h = P.h, key = 'cuti|' + name + '|' + itemKey(it) + (it.clip ? ':' + it.clip.sx + ',' + it.clip.sw : '') + '@' + P.x0 + ',' + P.y0; let c = rig2CutMemo.get(key);
+    if (c === undefined) { let d = null; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4 + 3; if (P.d[o] > 0 && gone(P.x0 + x, P.y0 + y)) { if (!d) d = new Uint8ClampedArray(P.d); d[o] = 0; } }
+      if (d) { if (it.flip) for (let y = 0; y < h; y++) for (let x = 0; x < w >> 1; x++) for (let k = 0; k < 4; k++) { const a = (y * w + x) * 4 + k, b2 = (y * w + w - 1 - x) * 4 + k, t = d[a]; d[a] = d[b2]; d[b2] = t; }   // (the tool mirrors it again when it draws it)
+        c = makeCanvas(w, h); c.getContext('2d').putImageData(new ImageData(d, w, h), 0, 0); } else c = null;
+      if (rig2CutMemo.size > 200) rig2CutMemo.clear(); rig2CutMemo.set(key, c); }
+    return c ? { ...it, img: c, clip: null } : it; };
+  // A shoe under a made trouser leg. The shoe is an original drawing, placed for the leg it was drawn on; the made trouser leg lies over it and can be
+  // narrower than the shoe's collar or shaft. As under a jacket: in the rows of the trouser leg, the shoe shows only inside the leg's outline (a hightop's
+  // collar does not stand out beside the hem). Below the hem the shoe is whole.
+  const shoeFit = (it, dx) => { const tk = wear.trs && !(wear.trs && rig2Own('trs')) ? 'trs:' + wear.trs + '|' + wear.fit + ':calves' + it.side : null, q = tk && V.parts[tk]; if (!q) return it;
+    const span = Y => { const r = q[3][Y - q[1]]; if (!r) return null; const a = r.search(/[^0]/); if (a < 0) return null; let b = r.length - 1; while (r[b] === '0') b--; return [q[0] + a, q[0] + b]; };
+    return cutItem(it, body + '|' + v + '|' + tk + '|' + dx, (X, Y) => { const sp = span(Y); return !!sp && (X + dx < sp[0] || X + dx > sp[1]); }); };
   // Under a jacket. A jacket is an original drawing, and on this body it can be narrower than what it is worn over (from behind, the new torso is a pixel
   // wider each side than the old one the jackets were drawn on). So within the jacket's rows, below its collar and shoulders (there the top keeps its own
   // line), whatever lies on the body under it (the made top, the bare torso, the hips, the bust) does not stand out past the jacket's outline: where it
@@ -5149,11 +5171,15 @@ function rig2Items(items, v) {
     items.forEach((it, i) => { if (!/^(hips|thighs|calves)$/.test(it.slot.id) || !it.img || it.lost || it.ed) return; const L = look[i], P = itemPix(L), S = it.slot.id === 'hips' ? '' : it.side || '', dx = S ? legDx(S) : 0;
       const hem = S && !trsFull ? trsHem(P) : P.h - 1;   // (a full-length leg is cloth to its end)
       if (S && !trsFull) trsLeg.push([S, it.slot.id, P, hem, it.slot.id === 'thighs' ? P.y0 + P.h - 1 : whole.has(S) ? Math.round(jointRest('leg' + S + '_c')[1]) - 1 : -1]);   // (the drawing's own bare leg: read below, once every piece is known)
-      const piece = (slot, part, y0, y1) => { y1 = Math.min(y1, hem + 1); if (y1 <= y0) return; const key = 'trsk|' + itemKey(L) + (L.clip ? ':' + L.clip.sx + ',' + L.clip.sw : '') + '|' + y0 + ',' + y1; let c = rig2CutMemo.get(key);
-        if (c === undefined) { c = null; const d = P.d.slice(y0 * P.w * 4, y1 * P.w * 4); let any = false; for (let o = 3; o < d.length && !any; o += 4) any = d[o] > 0;
+      const piece = (slot, part, y0, y1, disc) => { y1 = Math.min(y1, hem + 1); if (y1 <= y0) return; const key = 'trsk|' + itemKey(L) + (L.clip ? ':' + L.clip.sx + ',' + L.clip.sw : '') + '|' + y0 + ',' + y1 + (disc ? '|' + disc.join(',') : ''); let c = rig2CutMemo.get(key);
+        if (c === undefined) { c = null; const d = P.d.slice(y0 * P.w * 4, y1 * P.w * 4); let any = false;
+          if (disc) for (let y = y0; y < y1; y++) { if (y >= disc[3] && y < disc[4]) continue; for (let x = 0; x < P.w; x++) if ((x - disc[0]) ** 2 + (y - disc[1]) ** 2 > disc[2] ** 2) d[((y - y0) * P.w + x) * 4 + 3] = 0; }   // (past its own rows, only the knee's disc)
+          for (let o = 3; o < d.length && !any; o += 4) any = d[o] > 0;
           if (any) { c = makeCanvas(P.w, y1 - y0); c.getContext('2d').putImageData(new ImageData(d, P.w, y1 - y0), 0, 0); } if (rig2CutMemo.size > 200) rig2CutMemo.clear(); rig2CutMemo.set(key, c); }
         if (!c) return; const k = { ...it, slot, side: S || undefined, img: c, x: P.x0 + dx, y: P.y0 + y0, flip: false, clip: null, rig2: 'trs:' + part + S, r2ord: trsBase + i * 1e-4, tdx: dx }; trsKept.push(k); if (S) trsBy[S][part] = k; else trsBy.hips = k; };
-      if (S && it.slot.id === 'calves' && whole.has(S) && thS) { const ky = Math.max(0, Math.min(P.h, Math.round(jointRest('leg' + S + '_c')[1]) - P.y0)); piece(thS, 'thighs', 0, ky); piece(it.slot, 'calves', ky, P.h); }
+      if (S && it.slot.id === 'calves' && whole.has(S) && thS) { const ky = Math.max(0, Math.min(P.h, Math.round(jointRest('leg' + S + '_c')[1]) - P.y0)); let a = -1, b = -1; for (let x = 0; x < P.w && ky < P.h; x++) if (P.d[(ky * P.w + x) * 4 + 3] > 0) { if (a < 0) a = x; b = x; }
+        // (the knee is a disc as wide as the leg there, centred on the cut, and both halves own the whole of it, as the body's own thigh and shin do: at rest the two lie on each other pixel for pixel, and a bent knee is round, not a straight cut edge)
+        const r = a < 0 ? 0 : Math.ceil((b - a + 1) / 2), dc = [(a + b) / 2, ky - 0.5, (b - a + 1) / 2]; if (r && trsFull) { piece(thS, 'thighs', 0, Math.min(P.h, ky + r), [...dc, 0, ky]); piece(it.slot, 'calves', Math.max(0, ky - r), P.h, [...dc, ky, P.h]); } else { piece(thS, 'thighs', 0, ky); piece(it.slot, 'calves', ky, P.h); } }
       else piece(it.slot, it.slot.id, 0, P.h); }); }
   // The drawing's own bare thigh, under worn shorts: in each row from below the hem down to the knee (the end of the drawn thigh), how wide the drawn
   // leg is there, thigh and calf together (the drawn thigh rounds off at the knee, where the drawn calf carries the leg on), down through this body's knee.
@@ -5190,7 +5216,7 @@ function rig2Items(items, v) {
     const O = trsBare[S === 'L' ? 'R' : 'L'], rows = q[3].map((r, j) => { const sp = B.get(q[1] + j), op = O.get(q[1] + j); if (!sp || !op) return r.replace(/./g, '0'); const rt = sp[0] + sp[1] < op[0] + op[1], e = rt ? sp[1] : sp[0];   // (only on the side that faces the other leg: its outer side stays this body's)
       return [...r].map((ch, i) => { const X = q[0] + i; return ch === '0' ? '0' : rt ? (X > e ? '1' : X === e ? '2' : '0') : (X < e ? '1' : X === e ? '2' : '0'); }).join(''); });   // ('2': on the gap's own edge, kept, as an outline)
     return rows.some(r => /[12]/.test(r)) ? [{ k: 'edge:trs:' + S + ':' + [...B].map(e => e[0] + ':' + e[1].join(',')).join('.'), p: [q[0], q[1], q[2], rows] }] : null; };
-  const legCuts = (S, q, part) => { const c = [...((part !== 'thighs' && shoeClip(S, q)) || []), ...(trsLegClip(S, q, part) || []), ...(trsBareCut(S, q, part) || [])]; return c.length ? c : null; };
+  const legCuts = (S, q, part) => { const c = [...((part !== 'thighs' && shoeClip(S, q, part)) || []), ...(trsLegClip(S, q, part) || []), ...(trsBareCut(S, q, part) || [])]; return c.length ? c : null; };
   const bodyCuts = q => { const c = [...(bodyClip(q) || []), ...(jacketClip(q) || []), ...(trsBodyClip(q) || [])]; return c.length ? c : null; };   // the torso, hips and bust: inside the worn top with sleeves, and inside the jacket
   const seen = new Set(), body = rig2Body(), split = new Set(items.filter(it => it.slot.id === 'thighs' && it.img && !it.lost).map(it => it.side)), thighSlot = (puppet.slots.find(sl => sl.id === 'thighs'));
   let out = items.filter(it => !RIG2_HIDE.has(it.slot.id) || ownId(it.slot.id)).map(it => {
@@ -5198,8 +5224,11 @@ function rig2Items(items, v) {
     if (id === 'top' && ownTop) return { ...(topFit.get(it) || it), rig2: 'top:top' };   // a top in the artist's own colours is its original drawing, worn on the new body
     if ((id === 'usleeve' || id === 'lsleeve') && ownSl) return it.side ? { ...it, x: it.x + sleeveDx(it), rig2: 'top:' + id + it.side } : { ...it, rig2: 'top:top' };   // (its sleeves too, each moved with the arm bone it rides on)
     if (kid && (id === 'jacket' || id === 'shoe' || (it.slot.g !== 'head' && id !== 'prop' && id !== 'hand' && !RIG2_BODY.has(id)))) return null;   // (a drawn size wears nothing drawn for an adult: see above)
+    if (isTat(id)) { const S = tattooSide(it, items), dx = S ? Math.round(((V.jx || {})['arm' + S + '_u'] || [0])[0]) : 0, m = new Set(); if (!S) return it;   // a tattoo is on the skin of its arm: it goes with the arm (as a worn sleeve does) and shows only on the arm's own pixels
+      for (const k of ['uarm' + S, 'larm' + S]) { const p = V.parts[k]; if (p) p[3].forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] !== '0') m.add((p[0] + i) + ',' + (p[1] + j)); }); }
+      return { ...cutItem(it, body + '|' + v + '|tat' + S + dx, (X, Y) => !m.has((X + dx) + ',' + Y)), x: it.x + dx, tatSide: S }; }
     if (id === 'jacket') return { ...it, rig2: 'jkt:jacket' };   // a jacket is its original drawing, worn on the new body (as the shoes are): its lapels, pockets and light are the artist's
-    if (id === 'shoe') { const dx = Math.round(((V.jx || {})['leg' + it.side + '_toe'] || [0])[0]); return { ...it, x: it.x + dx, rig2: 'sho:shoe' + it.side, ...(ownTrs ? { r2ord: trsBase + items.indexOf(it) * 1e-4 } : {}) }; }   // (an original shoe drawing, moved with the leg it is worn on)
+    if (id === 'shoe') { const dx = Math.round(((V.jx || {})['leg' + it.side + '_toe'] || [0])[0]), fit = shoeFit(it, dx); return { ...fit, x: it.x + dx, rig2: 'sho:shoe' + it.side, ...(ownTrs ? { r2ord: trsBase + items.indexOf(it) * 1e-4 } : {}) }; }   // (an original shoe drawing, moved with the leg it is worn on)
     if (id === 'hand' && V.parts['hand' + it.side]) { const k = 'hand' + it.side, q = V.parts[k]; if (seen.has(k)) return null; seen.add(k); return { ...it, img: rig2Img(body, v, k, q, tones), x: q[0], y: q[1], flip: false, clip: null, rig2: k }; }   // (a body that brings its own hand: the pack's piece, in this character's skin)
     if (id === 'hand') { const J = V.jx || {}, dx = Math.round((J['arm' + it.side + '_hand'] || J['arm' + it.side + '_f'] || [0])[0]); return { ...it, x: it.x + dx, rig2: 'hand' + it.side }; }   // (the drawn hand goes with its arm, onto the arm's centre line: the pack says how far, per view)
     if (!RIG2_BODY.has(id)) return it;
@@ -5286,6 +5315,10 @@ function rig2Items(items, v) {
   if (add.length) { const i0 = Math.max(0, out.findIndex(it => it.rig2)); out.splice(i0, 0, ...add); }
   const at = [], mine = []; out.forEach((it, i) => { if (it.rig2) { at.push(i); mine.push(it); } });       // the body's own layer order, written into the places its pieces already hold
   const ord = it => it.r2ord !== undefined ? it.r2ord : V.order.indexOf(it.rig2.split('+')[0]) + (it.rig2.includes('+') ? 0.5 : 0); mine.sort((a, b) => ord(a) - ord(b)); at.forEach((i, j) => { out[i] = mine[j]; });
+  // A tattoo is on the skin: it lies straight over the arm it is on, under whatever that arm wears (it kept its old place in the list, which on this body
+  // can be above a made sleeve).
+  for (const t of out.filter(it => isTat(it.slot.id) && it.img && !it.lost && !it.ed)) { const S = t.tatSide; let k = -1; out.forEach((it, i) => { if (S && (it.rig2 === 'uarm' + S || it.rig2 === 'larm' + S)) k = i; }); if (k < 0) continue;
+    const i0 = out.indexOf(t); out.splice(i0, 1); out.splice(i0 < k ? k : k + 1, 0, t); }
   return rig2Far(rig2Worn(rig2Overhang(out, v), v), v);
 }
 const rig2WornMemo = new Map(), rig2CutMemo = new Map();
@@ -5327,6 +5360,39 @@ function rig2Far(items, v) {                              // turned (3/4 front o
   const fa = arm && arm.slice(-1), fl = leg && leg.slice(-1);
   const far = k => { const b = k.split('+')[0], m = /(?:^|:)(uarm|larm|hand|usleeve|lsleeve|thighs|calves|foot|shoe|leg)([LR])$/.exec(b); return !!m && (/arm|hand|sleeve/.test(m[1]) ? m[2] === fa : m[2] === fl); };
   return items.map(it => it.rig2 && it.img && !it.lost && !it.ed && !it.farDone && far(it.rig2) ? { ...it, img: farShade(it.img) } : it);   // (farDone: a worn drawing that already carries the step: its far leg drawn in its shade)
+}
+// The new body opens no hole the drawings do not have. Its pieces are cut to fit one another (the top to the jacket, the body to the top, the arm to its
+// sleeve, the leg to its shoe), and the head, the hair and the worn drawings were drawn against today's body, so where they meet a pixel can be left that
+// nothing owns. Today's figure (old: the same character laid out for today's body) says what is meant there:
+// - a speck (one or two pixels of background shut in on all four sides, the rule the tool already keeps in every posed frame: pinholes) that is not a
+//   speck in today's figure is closed in the colour most of its neighbours have, as part of the piece that colour belongs to;
+// - a hole shut in all round where today's figure shows the neck's skin (the old rule neckFill: a hole the clothes leave beside the neck is skin, never
+//   the background; its result was lost with the old neck piece) shows that skin, as part of the neck.
+// A speck or a gap the drawings have themselves stays as drawn.
+const rig2CloseMemo = new Map();
+function rig2Close(old, now, v) {
+  const live = it => it && it.img && !it.lost && !it.ed, kOf = L => L.map(it => live(it) ? itemKey(it) + (it.clip ? ':' + it.clip.sx + ',' + it.clip.sw : '') : '').join('|'), key = v + '#' + kOf(old) + '#' + kOf(now);
+  let groups = rig2CloseMemo.get(key);
+  if (!groups) { groups = []; const W = 128, H = 176, OX = 24, OY = 24, N = W * H, fills = new Map();
+    const paint = L => { const own = new Int16Array(N).fill(-1), col = new Int32Array(N); L.forEach((it, i) => { if (!live(it)) return; const P = itemPix(it);
+      for (let y = 0; y < P.h; y++) { const Y = it.y + y + OY; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x + OX; if (X < 0 || X >= W) continue; const o = (y * P.w + x) * 4; if (P.d[o + 3] > 127) { own[Y * W + X] = i; col[Y * W + X] = (P.d[o] << 16) | (P.d[o + 1] << 8) | P.d[o + 2]; } } } }); return { own, col }; };
+    let o0 = old; try { o0 = despeckle(limbTaper(old, v), v); } catch (e) { o0 = old; }                      // (today's figure as it is shown: its limbs tapered, its own light pass done)
+    const A = paint(o0), B = paint(now), put = (i, p, c) => { if (!fills.has(i)) fills.set(i, []); fills.get(i).push([p % W - OX, ((p / W) | 0) - OY, c]); };
+    const specks = M => { const sp = new Uint8Array(N), on = p => M.own[p] >= 0, shut = (p, skip) => [1, -1, W, -W].every(d => p + d === skip || on(p + d));
+      for (let y = 1; y < H - 2; y++) for (let x = 1; x < W - 2; x++) { const p = y * W + x; if (on(p)) continue; if (shut(p, -1)) { sp[p] = 1; continue; } for (const d of [1, W]) { const q = p + d; if (!on(q) && shut(p, q) && shut(q, p)) { sp[p] = sp[q] = 1; break; } } } return sp; };
+    const s0 = specks(A), s1 = specks(B), done = new Uint8Array(N);
+    for (let p = W + 1; p < N - W - 1; p++) { if (!s1[p] || s0[p]) continue; const cnt = new Map(); let best = -1, bn = 0;
+      for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) { const q = p + d; if (B.own[q] < 0) continue; const n = (cnt.get(B.col[q]) || 0) + 1; cnt.set(B.col[q], n); if (n > bn) { bn = n; best = q; } }
+      if (best >= 0) { put(B.own[best], p, B.col[best]); done[p] = 1; } }
+    const ni = now.findIndex(it => live(it) && it.rig2 === 'neck'), skin = i => i >= 0 && /^(neck|collar)$/.test(o0[i].slot.id), seen = new Uint8Array(N);
+    if (ni >= 0) for (let p0 = 0; p0 < N; p0++) { if (seen[p0] || B.own[p0] >= 0) continue; const comp = [], st = [p0]; seen[p0] = 1; let open = false;
+      while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; comp.push(p); if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { open = true; continue; } for (const d of [1, -1, W, -W]) { const q = p + d; if (B.own[q] < 0 && !seen[q]) { seen[q] = 1; st.push(q); } } }
+      if (!open && comp.length <= 60 && comp.every(p => !done[p] && skin(A.own[p]))) for (const p of comp) put(ni, p, A.col[p]); }
+    for (const [i, px] of fills) groups.push({ i, b: bakeAdds(now[i], px.map(([X, Y, c]) => [X, Y, c >> 16, (c >> 8) & 255, c & 255, 255])) });   // (baked into the piece itself, the way the fitting rules add pixels: one piece stays one piece, and the fill goes where it goes)
+    if (rig2CloseMemo.size > 200) rig2CloseMemo.clear(); rig2CloseMemo.set(key, groups); }
+  if (!groups.length) return now; const out = now.slice();
+  for (const g of groups) out[g.i] = { ...now[g.i], img: g.b.img, x: g.b.x, y: g.b.y, flip: false, clip: null };
+  return out;
 }
 const rig2LineMemo = new Map();
 function rig2Outline(items, v) {                          // the body's own rule, kept for the head and ears: skin on the figure's outer edge is line; from behind an ear has no line inside it
@@ -5912,6 +5978,7 @@ function frontLegOrder(items, behind) {                            // behind: a 
 }
 const isTat = id => id === 'tattoo' || id === 'tattoo2';
 function tattooSide(it, items) {          // a tattoo belongs to whichever upper arm it overlaps
+  if (it.tatSide) return it.tatSide;                                   // (on the new body the arm is another piece: the side is read once, off the drawings, and kept)
   const cx = it.x + it.img.width / 2, cy = it.y + it.img.height / 2;
   for (const a of items) if (a.slot.id === 'uarm' && a.img && cx >= a.x && cx < a.x + a.img.width && cy >= a.y && cy < a.y + a.img.height) return a.side;
   return null;
