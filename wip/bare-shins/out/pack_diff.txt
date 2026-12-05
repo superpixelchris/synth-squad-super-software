@@ -1,0 +1,50 @@
+big             q      fields: -          pieces: calvesL, calvesR, footL, footR
+big             front  fields: -          pieces: calvesL, calvesR, footL, footR
+big             qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+big             back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+big|short       q      fields: -          pieces: calvesL, calvesR, footL, footR
+big|short       front  fields: -          pieces: calvesL, calvesR, footL, footR
+big|short       qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+big|short       back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+pregnant        q      fields: -          pieces: calvesL, calvesR, footL, footR
+pregnant        front  fields: -          pieces: calvesL, calvesR, footL, footR
+pregnant        qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+pregnant        back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+pregnant|short  q      fields: -          pieces: calvesL, calvesR, footL, footR
+pregnant|short  front  fields: -          pieces: calvesL, calvesR, footL, footR
+pregnant|short  qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+pregnant|short  back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular         q      fields: -          pieces: calvesL, calvesR, footL, footR
+regular         front  fields: -          pieces: calvesL, calvesR, footL, footR
+regular         qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular         back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|child   q      fields: -          pieces: calvesL, calvesR, footL, footR
+regular|child   front  fields: -          pieces: calvesL, calvesR, footL, footR
+regular|child   qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|child   back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|short   q      fields: -          pieces: calvesL, calvesR, footL, footR
+regular|short   front  fields: -          pieces: calvesL, calvesR, footL, footR
+regular|short   qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|short   back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|small   q      fields: -          pieces: calvesL, calvesR, footL, footR
+regular|small   front  fields: -          pieces: calvesL, calvesR, footL, footR
+regular|small   qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+regular|small   back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin            q      fields: -          pieces: calvesL, calvesR, footL, footR
+thin            front  fields: -          pieces: calvesL, calvesR, footL, footR
+thin            qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin            back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin|child      q      fields: -          pieces: calvesL, calvesR, footL, footR, thighsR
+thin|child      front  fields: -          pieces: calvesL, calvesR, footL, footR
+thin|child      qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR, thighsR
+thin|child      back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin|short      q      fields: -          pieces: calvesL, calvesR, footL, footR
+thin|short      front  fields: -          pieces: calvesL, calvesR, footL, footR
+thin|short      qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin|short      back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+thin|small      q      fields: -          pieces: calvesL, calvesR, footL, footR, thighsR
+thin|small      front  fields: -          pieces: calvesL, calvesR, footL, footR
+thin|small      qback  fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR, thighsR
+thin|small      back   fields: -          pieces: calvesL, calvesR, footL, footR, legL, legR
+pieces that differ, by kind: {'calves': 96, 'foot': 96, 'leg': 48, 'thighs': 4}
+RESULT: only bare leg pieces differ (calves, foot, the whole leg from behind, the knee end of a thigh); every other field and piece is byte-identical

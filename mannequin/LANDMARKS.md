@@ -221,3 +221,27 @@ shade is the pixel inside the leg's right edge. (Before 5b the round top of the 
 Not done (next stages): child entries in the pack; garments on child bodies (`wear.py` still reads `rig.SHOULDER_R` and `rig.SHOULDER_SLOPE`
 for sleeves: a child needs `2.5` and its own slope); the tool (its skeleton columns, a hand piece for the smaller hand, `heightFit` for worn
 originals, which has no row map to a child); a 3/4 hand drawing (the generator uses the front hand in every view, as it does for adults).
+
+## The bare shin and the clad leg (stage 5h)
+
+The legs come from the tool's standard trouser-leg art, which is straight below the knee: two bare legs made of it stand as one block. A drawn bare
+leg is not: it narrows from the knee to a 4-wide ankle and leaves a gap. So every body has two legs:
+
+- **the clad leg**: the straight one, as before. Everything worn is made on it (`Parts.worn(name)`: trousers, skirts, shoes, the line tones in
+  `pack.py`), so no garment changed, and the foot is placed from it;
+- **the bare leg**: the clad leg with its shin shaped by `mann5.shin` in `rig.parts_rest`. It is what the pack's `calves`, `foot` and (from behind)
+  `leg` pieces hold.
+
+The rule (one for every body, height and view; widths include the outline): from `knee + SHIN_FROM` (5 rows; 3 on a child) the side facing the other
+leg comes in 2 px at once and stays straight; the outer side then steps in 1 px at a time, the steps spread evenly down to the ankle (at most 3, never
+closer than 2 rows, never under `SHIN_MIN` = 4 wide). On the regular body this is Chris's drawing row for row: 7, 6, 5, 4 wide with steps at rows
+104, 107, 110 and a 4 px gap. The far leg at 3/4 (`SHIN_FAR`) comes in 1 px each side and steps near, near, far, and always stays at least one clear
+column from the near shin. The thigh, the knee and the joints are untouched: this is the calf and ankle outline of the drawings, not a taper of the
+whole leg.
+
+In the tool (`rig2Items`, "THE STANCE"): a character's own drawn bare legs can stand a pixel wider than the standard leg, with shorts, skirt and
+shoes drawn to match ("Lauren legs": Lauren and Sophia). The leg pieces, what is made on them and the leg joints (`RIG2_ST`) move by as far as the
+drawn leg stands from this body's leg, read at the knee row. The standard leg reads 0 on every body.
+
+`wip/bare-shins/tools/cmp_pack.py <commit>` lists what differs in the pack against a commit (use it where `checks/gate.py` fails by design).
+
