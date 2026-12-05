@@ -4538,7 +4538,7 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   // The new body's joint offsets for THIS drawing, from its first line (5c). They used to be set only at the end of a drawing, so everything before that
   // (the toe split, the elbow split, anything asking jointRest) saw the offsets of whatever was drawn last: another character's, another view's, or a
   // new-body thumbnail's while today's body was being drawn.
-  RIG2_DX = !editing && !TPL_RAW && rig2On() ? ((rig2View(vs0 ? vs0[0] : 'q') || {}).jx || null) : null;
+  RIG2_DX = !editing && !TPL_RAW && rig2On() ? ((rig2View(vs0 ? vs0[0] : 'q') || {}).jx || null) : null; RIG2_ST = null;
   drawn = [];
   { const s = viewState(ctx, hi); VIEW_ART_V = s && !editing && s[0] !== 'q' && !VIEW_ART_OFF ? s[0] : null; }   // (pieces drawn for this view are used as they're laid out)
   // 1) where every piece sits at rest
@@ -4671,7 +4671,7 @@ function drawPuppet(ctx, hi) {           // hi: a screen-resolution copy of the 
   if (vst && !editing) { if (vst[0] !== 'q') { try { items = viewItems(items, vst[0]); } catch (e) { reportError(e, 'view ' + vst[0]); } }   /* (a view that fails to build shows the 3/4 drawing instead of nothing) */ VIEW_LAST = { v: vst[0], mir: vst[1], ax: viewAxis(items) }; }
   items = items.map(it => it.slot.id === 'skirt' && it.img && !it.lost && !it.ed ? skirtWaistFill(it) : it);
   if (!editing && !POSE.on) items = legsUnderSkirt(items);   // (under a skirt the legs show only below its hem)   // (a skirt's waistband as wide as the skirt just under it: no notch of background at the waist)
-  const r2 = !editing && !TPL_RAW && rig2On(), r2skin = r2 ? items.filter(it => it.slot.id === 'neck' || it.slot.id === 'collar') : null; RIG2_DX = null; RIG2_SOCK = null;
+  const r2 = !editing && !TPL_RAW && rig2On(), r2skin = r2 ? items.filter(it => it.slot.id === 'neck' || it.slot.id === 'collar') : null; RIG2_DX = null; RIG2_SOCK = null; RIG2_ST = null;
   if (r2) { try { const v2 = vst ? vst[0] : 'q'; items = rig2Outline(rig2Tidy(rig2Items(items, v2), v2), v2); RIG2_DX = rig2View(v2).jx || null; } catch (e) { reportError(e, 'new body'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = limbTaper(items, vst ? vst[0] : 'q'); } catch (e) { reportError(e, 'taper'); } }
   if (!editing && !TPL_RAW && !r2) { try { items = despeckle(items, vst ? vst[0] : 'q'); }   /* (not a draft in the sheet's greys: that is the art itself) */ catch (e) { reportError(e, 'despeckle'); } }
@@ -4945,6 +4945,7 @@ const RIG2_PACK = {"regular":{"q":{"order":["uarmR","larmR","top:usleeveR","top:
 for (const B of Object.values(RIG2_PACK)) for (const V of Object.values(B)) for (const k in V.parts) if (typeof V.parts[k] === 'string') V.parts[k] = V.parts[V.parts[k].slice(1)];   // (a piece stored as '=key' is the same picture as that key's: one copy in the file)
 const RIG2_BODY = new Set(['torso', 'hips', 'neck', 'uarm', 'larm', 'thighs', 'calves']), RIG2_HIDE = new Set(['top', 'usleeve', 'lsleeve', 'skirt', 'collar', 'upper', 'trousers']), rig2Memo = new Map();   // (clothes made from the body replace these; ties, scarves, badges, capes, hoods and tattoos stay as drawn)
 let RIG2_DX = null;
+let RIG2_ST = null;                                       // how far each leg of the new body stands from where the pack puts it, in the last drawing: the character's own drawn stance (rig2Items)
 let RIG2_SOCK = null;                                     // how far the new body's hand took each hand socket in the last drawing (rig2Items)
 // A top or its sleeves in the artist's own colours (hand-picked shade and line colours on the slot: customShades) is a finished drawing: the new body
 // wears that drawing, as it wears jackets and shoes, and its colours stay as picked. Every other top is made from the body (wear.py). It is decided
@@ -5067,6 +5068,18 @@ function rig2Items(items, v) {
   if (wear.top && wear.skt && /dress/i.test(nameOf('skirt'))) { wear.hem = 'dress_' + wear.skt; wear.skt = null; }   // a dress: the top and the skirt are one garment, its body running on to the skirt's hem
   // shoes are the original drawings, worn on the new foot
   const shoesOf = s => kid ? [] : items.filter(it => it.slot.id === 'shoe' && it.side === s && it.img && !it.lost && !it.ed);    // (turned, the tool splits a shoe into a heel piece and a toe piece, each clipped)
+  // THE STANCE. This body's legs stand where today's standard leg drawing stands (plus the pack's own move, per view). A character's own drawn bare legs
+  // can stand somewhere else (a pixel wider each side), and the shorts, skirt and shoes drawn for them are placed to match. So the drawn stance is kept:
+  // each leg of this body (thigh, shin and foot, what is made on them, and the leg's joints: RIG2_ST) moves as far as the drawn leg stands from it, read
+  // off the two at the knee, where neither is shaped. The standard drawn leg reads 0 on every body. It applies where the leg is bare at the ankle;
+  // under a full-length trouser leg, and on a drawn size (no adult drawing is worn there), the leg stays where the pack puts it.
+  const stM = {};
+  const stance = S => { if (stM[S] !== undefined) return stM[S]; const jx = Math.round(((V.jx || {})['leg' + S + '_toe'] || [0])[0]), q = V.parts['calves' + S], ky = (V.joint || {}).leg_c; let st = 0;
+    if (q && !kid && ky !== undefined && wear.trs !== 'full') { const sp = spanOf(items.filter(it => it.slot.id === 'calves' && it.side === S && it.img && !it.lost && !it.ed));
+      for (let Y = ky; Y < ky + 3; Y++) { const d = sp.get(Y), r = q[3][Y - q[1]] || '', na = r.search(/[^0]/); if (!d || na < 0) continue; let nb = r.length - 1; while (r[nb] === '0') nb--;
+        const e = (d[0] + d[1]) / 2 + jx - (q[0] + (na + nb) / 2); st = e > 0 ? Math.floor(e) : Math.ceil(e); break; } }
+    return stM[S] = st; };
+  const legQ = k => { const q = V.parts[k], st = q && /^(foot|calves|thighs)[LR]$/.test(k) ? stance(k.slice(-1)) : 0; return st ? [q[0] + st, q[1], q[2], q[3]] : q; };   // (a leg piece, where it stands on this character)
   // A shoe is worn on the foot and the leg runs down into it. The shoe replaces the foot: from the shoe's top row down, nothing of the foot piece shows
   // beside the shoe. The leg (the calf piece) ends where the shoe begins in its own column: a low shoe whose highest point is its vamp or a heel tab
   // (a slip-on at 3/4) leaves the ankle beside that point bare, down to the shoe's opening, as the drawings show it (cut by the shoe's one top row,
@@ -5093,9 +5106,9 @@ function rig2Items(items, v) {
   // A shoe under a made trouser leg. The shoe is an original drawing, placed for the leg it was drawn on; the made trouser leg lies over it and can be
   // narrower than the shoe's collar or shaft. As under a jacket: in the rows of the trouser leg, the shoe shows only inside the leg's outline (a hightop's
   // collar does not stand out beside the hem). Below the hem the shoe is whole.
-  const shoeFit = (it, dx) => { const tk = wear.trs && !(wear.trs && rig2Own('trs')) ? 'trs:' + wear.trs + '|' + wear.fit + ':calves' + it.side : null, q = tk && V.parts[tk]; if (!q) return it;
-    const span = Y => { const r = q[3][Y - q[1]]; if (!r) return null; const a = r.search(/[^0]/); if (a < 0) return null; let b = r.length - 1; while (r[b] === '0') b--; return [q[0] + a, q[0] + b]; };
-    return cutItem(it, body + '|' + v + '|' + tk + '|' + dx, (X, Y) => { const sp = span(Y); return !!sp && (X + dx < sp[0] || X + dx > sp[1]); }); };
+  const shoeFit = (it, dx) => { const tk = wear.trs && !(wear.trs && rig2Own('trs')) ? 'trs:' + wear.trs + '|' + wear.fit + ':calves' + it.side : null, q = tk && V.parts[tk]; if (!q) return it; const st = stance(it.side);
+    const span = Y => { const r = q[3][Y - q[1]]; if (!r) return null; const a = r.search(/[^0]/); if (a < 0) return null; let b = r.length - 1; while (r[b] === '0') b--; return [q[0] + st + a, q[0] + st + b]; };
+    return cutItem(it, body + '|' + v + '|' + tk + '|' + dx + '|' + st, (X, Y) => { const sp = span(Y); return !!sp && (X + dx < sp[0] || X + dx > sp[1]); }); };
   // Under a jacket. A jacket is an original drawing, and on this body it can be narrower than what it is worn over (from behind, the new torso is a pixel
   // wider each side than the old one the jackets were drawn on). So within the jacket's rows, below its collar and shoulders (there the top keeps its own
   // line), whatever lies on the body under it (the made top, the bare torso, the hips, the bust) does not stand out past the jacket's outline: where it
@@ -5231,14 +5244,14 @@ function rig2Items(items, v) {
     if (id === 'hand') { const J = V.jx || {}, dx = Math.round((J['arm' + it.side + '_hand'] || J['arm' + it.side + '_f'] || [0])[0]); return { ...it, x: it.x + dx, rig2: 'hand' + it.side }; }   // (the drawn hand goes with its arm, onto the arm's centre line: the pack says how far, per view)
     if (!RIG2_BODY.has(id)) return it;
     const k = id + (id === 'torso' || id === 'hips' || id === 'neck' ? '' : it.side || ''), p = V.parts[k]; if (!p || seen.has(k)) return null; seen.add(k);
-    const mk = (src, k2, slot) => { const q = V.parts[k2]; return { ...src, slot, img: rig2Img(body, v, k2, q, tones, null, /^(calves|thighs)[LR]$/.test(k2) ? legCuts(k2.slice(-1), q, k2.slice(0, -1)) : /^(uarm|larm)/.test(k2) ? armCuts(k2.slice(-1), q, k2.slice(0, 4)) : k2 === 'torso' || k2 === 'hips' ? bodyCuts(q) : null), x: q[0], y: q[1], flip: false, clip: null, rig2: k2 }; };
+    const mk = (src, k2, slot) => { const q = legQ(k2); return { ...src, slot, img: rig2Img(body, v, k2, q, tones, null, /^(calves|thighs)[LR]$/.test(k2) ? legCuts(k2.slice(-1), q, k2.slice(0, -1)) : /^(uarm|larm)/.test(k2) ? armCuts(k2.slice(-1), q, k2.slice(0, 4)) : k2 === 'torso' || k2 === 'hips' ? bodyCuts(q) : null), x: q[0], y: q[1], flip: false, clip: null, rig2: k2 }; };
     if (id === 'calves' && !split.has(it.side) && thighSlot && V.parts['thighs' + it.side]) return [mk(it, k, it.slot), mk(it, 'thighs' + it.side, thighSlot)];   // (from behind the tool holds each trouser leg as one piece; this body's leg is thigh and shin in every view, so the knee bends)
     return mk(it, k, it.slot);
   }).flat().filter(Boolean);
   // The hand's socket, and a prop held in it. The socket is a spot in the hand's drawing (set on the regular body), and it goes where that spot goes on this
   // body: with a drawn hand moved onto its arm, by the same move; in a hand that is the body's own (a child's, smaller), to the same place in that hand,
   // in proportion. One rule for every body, size and view: it reads only where the hand was and where it is now. A prop held in that hand goes with it.
-  RIG2_SOCK = {};
+  RIG2_SOCK = {}; RIG2_ST = { L: stance('L'), R: stance('R') };
   for (const S of 'LR') { const h0 = liveOf(it => it.slot.id === 'hand' && it.side === S)[0], h1 = out.find(it => it.rig2 === 'hand' + S && it.img); if (!h0 || !h1) continue;
     const bx = it => { const sp = spanOf([it]), ys = [...sp.keys()], xs = [...sp.values()]; return [Math.min(...xs.map(e => e[0])), Math.min(...ys), Math.max(...xs.map(e => e[1])), Math.max(...ys)]; };
     const a = bx(h0), b = bx(h1), g = socketRest('hand' + S, 0, true), to = i => Math.round(a[i + 2] > a[i] ? b[i] + (g[i] - a[i]) * (b[i + 2] - b[i]) / (a[i + 2] - a[i]) : g[i] + b[i] - a[i]) - g[i];
@@ -5246,7 +5259,7 @@ function rig2Items(items, v) {
     if (d[0] || d[1]) out = out.map(it => it.slot.id === 'prop' && it.socket === 'hand' + S && it.img && !it.lost && !it.ed ? { ...it, x: it.x + d[0], y: it.y + d[1] } : it); }
   const have = new Set(out.filter(it => it.rig2).map(it => it.rig2)), add = [];                            // a part the outfit left out (hips under a skirt, legs under a long one): the body is whole whatever is worn
   for (const k of V.order) { if (have.has(k) || !V.parts[k]) continue; const side = /[LR]$/.test(k) && !/^(torso|hips|neck)$/.test(k) ? k.slice(-1) : '', slot = puppet.slots.find(sl => sl.id === (/^foot/.test(k) ? 'shoe' : side ? k.slice(0, -1) : k)); if (!slot) continue;   // (the bare foot rides where the shoe does: on the foot's own joint)
-    const q = V.parts[k]; add.push({ slot, side: side || undefined, img: rig2Img(body, v, k, q, tones, null, /^(foot|calves|thighs)[LR]$/.test(k) ? legCuts(side, q, k.slice(0, -1)) : /^(uarm|larm)/.test(k) ? armCuts(side, q, k.slice(0, 4)) : k === 'torso' || k === 'hips' ? bodyCuts(q) : null), x: q[0], y: q[1], flip: false, clip: null, rig2: k }); }
+    const q = legQ(k); add.push({ slot, side: side || undefined, img: rig2Img(body, v, k, q, tones, null, /^(foot|calves|thighs)[LR]$/.test(k) ? legCuts(side, q, k.slice(0, -1)) : /^(uarm|larm)/.test(k) ? armCuts(side, q, k.slice(0, 4)) : k === 'torso' || k === 'hips' ? bodyCuts(q) : null), x: q[0], y: q[1], flip: false, clip: null, rig2: k }); }
   if (wear.bust && V.parts['torso+bust']) { const q = V.parts['torso+bust'], ts = slotOf('torso'); if (ts) add.push({ slot: ts, img: rig2Img(body, v, 'torso+bust', q, tones, null, bodyCuts(q)), x: q[0], y: q[1], flip: false, clip: null, rig2: 'torso+bust' }); }   // breasts: shade on the body, seen wherever the top leaves it bare
   for (const k of V.order) { const g = k.slice(0, 3); if (k[3] !== ':' || !(wear[g] || k === 'add:turtle' || k === 'add:dressfit') || (g === 'trs' && ownTrs)) continue;
     if (g === 'top' && (k === 'top:top' ? ownTop : ownSl)) {                                   // worn as its original drawing: nothing is made for it, but from behind the crease down the back (the old light pass drew it) is laid over it in its own shade
@@ -5260,8 +5273,8 @@ function rig2Items(items, v) {
       if (wear.top && q2 && ts) { const s2 = shadesOf(ts.color); add.push({ slot: ts, img: rig2Img(body, v, ak, q2, rig2Tone([null, s2.main, s2.partial, s2.dark, null, s2.hi], ts.color)), x: q2[0], y: q2[1], flip: false, clip: null, rig2: k }); } continue; }
     const cuts = g === 'top' && nm === 'top' ? [...[wear.neck !== 'high' && 'cut:' + wear.neck, wear.tank && 'cut:tank'].filter(c => c && V.parts[c]).map(c => ({ k: c, p: V.parts[c] })), ...(jacketClip(V.parts[pk0]) || [])] : (g === 'trs' && nm === 'hips') || g === 'skt' ? [...(jacketClip(V.parts[pk0], false) || []), ...((g === 'trs' && topClip(V.parts[pk0])) || [])] : null;   // (whatever is worn under a jacket at the waist shows only inside it)
     const q = V.parts[pk0]; if (!q) continue; const side = /[LR]$/.test(nm) ? nm.slice(-1) : '', slot = slotOf(side ? nm.slice(0, -1) : nm), tint = slot; if (!slot) continue;
-    const sh = shadesOf(tint.color), tn0 = (slot.tint === 'none' && rig2Sample(items.find(it => it.slot === slot && it.img && !it.lost && !it.ed))) || [null, sh.main, sh.partial, sh.dark, null, sh.hi], tn = rig2Tone(tn0, slot.tint === 'none' ? null : tint.color, g === 'sho' ? sh.dark : null); add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk0, q, tn, g === 'trs' ? wear.pat : g === 'top' ? (nm === 'top' ? wear.tpat : wear.spat) : null, cuts), x: q[0], y: q[1], flip: false, clip: null, rig2: k });
-    for (const dn of [...(wear.det[g] || []), ...(g === 'top' && nm === 'top' && front && ['crew', 'v', 'deep', 'square', 'plain', 'sweet'].includes(wear.neck) ? ['rim_' + wear.neck] : [])]) { const pk = [dk0 && dk0 + '+' + dn, g + ':' + wear.hem + k.slice(3) + '+' + dn, g + k.slice(3) + '+' + dn].find(x => x && V.parts[x]), d = pk && V.parts[pk]; if (d) add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk, d, tn), x: d[0], y: d[1], flip: false, clip: null, rig2: k + '+' + dn }); } }
+    const lst = (g === 'trs' || g === 'sho') && side ? stance(side) : 0;   /* (a made trouser leg or shoe stands where its leg stands) */ const sh = shadesOf(tint.color), tn0 = (slot.tint === 'none' && rig2Sample(items.find(it => it.slot === slot && it.img && !it.lost && !it.ed))) || [null, sh.main, sh.partial, sh.dark, null, sh.hi], tn = rig2Tone(tn0, slot.tint === 'none' ? null : tint.color, g === 'sho' ? sh.dark : null); add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk0, q, tn, g === 'trs' ? wear.pat : g === 'top' ? (nm === 'top' ? wear.tpat : wear.spat) : null, cuts), x: q[0] + lst, y: q[1], flip: false, clip: null, rig2: k });
+    for (const dn of [...(wear.det[g] || []), ...(g === 'top' && nm === 'top' && front && ['crew', 'v', 'deep', 'square', 'plain', 'sweet'].includes(wear.neck) ? ['rim_' + wear.neck] : [])]) { const pk = [dk0 && dk0 + '+' + dn, g + ':' + wear.hem + k.slice(3) + '+' + dn, g + k.slice(3) + '+' + dn].find(x => x && V.parts[x]), d = pk && V.parts[pk]; if (d) add.push({ slot, side: side || undefined, img: rig2Img(body, v, pk, d, tn), x: d[0] + lst, y: d[1], flip: false, clip: null, rig2: k + '+' + dn }); } }
   // Specks of skin in a worn top. The old line pass took a pixel or two of skin shut in by clothes (beside a tie's knot, in a collar) into the cloth
   // around it; this body is not passed through it, so the same rule is kept here for a worn top: an island of one or two skin pixels of the torso or
   // neck, with the top's cloth against it, takes the colour of the cloth beside it (the commonest of its neighbours), as part of the top.
@@ -10835,8 +10848,8 @@ function anchorShift(b) {
 function jointRest(b) {
   const m = anchorShift(b), o = pivotOff(b), ins = armInset(), side = b[3];
   const li = b.startsWith('leg') ? legInset() : null, ax = b.startsWith('arm') ? (side === 'L' ? ins[0] : -ins[1]) : li ? (side === 'L' ? li[0] : li[0] < 0 ? 0 : -li[1]) : 0;   // (big: the legs are drawn thicker outward, the left foot steps out a pixel, the right stays)      // thin tops pull the shoulders, elbows and wrists in; thin and big bodies move the legs
-  const r2 = RIG2_DX && RIG2_DX[b] || [0, 0];
-  return [SKELETON[b][0] + m[0] + o[0] + ax + r2[0], hJointY(SKELETON[b][1], b) + m[1] + o[1] + r2[1]];   // (the new body at 3/4 sits under the turned head: its limbs' joints go with it)
+  const r2 = RIG2_DX && RIG2_DX[b] || [0, 0], st = RIG2_ST && b.startsWith('leg') ? RIG2_ST[side] || 0 : 0;   // (and a leg's joints stand where the leg stands: the drawn stance)
+  return [SKELETON[b][0] + m[0] + o[0] + ax + r2[0] + st, hJointY(SKELETON[b][1], b) + m[1] + o[1] + r2[1]];   // (the new body at 3/4 sits under the turned head: its limbs' joints go with it)
 }
 // An elbow cap (a rolled cuff sitting on the elbow) rides on the upper arm, turns part of the way with the forearm and slides
 // down onto the joint as the elbow bends, so it wraps the bend like a ring instead of staying put or swinging away. Straight arm: no change.
