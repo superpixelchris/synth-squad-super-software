@@ -134,7 +134,7 @@ What the full test set checks:
 Known noise:
 
 - A few back views differ by some pixels in the back of the head between two runs of the same build.
-- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package and scene file sizes by a few bytes, timings in ms, the camera after 60 wheel notches, and `restDiff/poseDiff` (194/512 on the old body) vary from the reference. `run_all.sh` masks exactly these.
+- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package and scene file sizes by a few bytes, timings in ms, the camera after 60 wheel notches and after a drag (`cam_t`), and `restDiff/poseDiff` (194/512 on the old body) vary from the reference. `run_all.sh` masks exactly these.
 - The fit checks can report a few "middle changes between body types" faults when the machine is busy (two test runs at once): rerun them alone before believing them.
 
 ## How to package and deliver a release
