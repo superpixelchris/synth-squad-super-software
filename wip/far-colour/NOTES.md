@@ -106,5 +106,10 @@ The remaining 0.3-0.4 on the whites is the residue of the tint at strength 0.007
 - `tools/`: render.sh (cast + 100 random looks of a build), rnd100.js, diff.py, farmask.js, fardist.py, farcols.js, swatch.js, sheet.py, run_in.sh.
   They need `NODE_PATH` set to a Playwright install if the repo has no node_modules.
 
-## Full test set
-See the end of this file.
+## Full test set (bash tests/run_all.sh, once, on the committed source)
+ALL PASSED: suite 30 of 30 sections, 0 FAIL, no crash, flags identical to the reference; code round-trip 37 true; version check 0 false;
+fit checks all passed (300 characters); template draft check errors [].
+- template3.html md5 f88647f0f9f26f9023644a1807e15dbe
+- test build tests/browser/new_test.html md5 4239dfb77c69a2ea9ab04394666e3123 (the cast and random renders above were made on an earlier build of the same
+  source, md5 a6deff0a; the two differ only in the BUILD_ID stamp, 14 bytes)
+- wip/far-colour/out/before_after.png md5 below in the hand-back report.
