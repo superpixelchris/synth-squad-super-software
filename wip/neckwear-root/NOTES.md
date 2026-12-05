@@ -21,9 +21,36 @@ What shows from behind depends on what the piece IS, never on its front drawing 
 run.js <build.html> cases.js <outdir> '{"part":"cast|rnd|nk|pick|pose|kids"}'; cmp.py dirA dirB; metrics.py; sheet.py spec.json out.png.
 Renders are kept outside the repo (scratch). main build = tests/browser/new_test.html built on fab1eec.
 
+## Details of the rule as coded
+- viewNeckBack only says what a piece is (braces / wrap / nothing). It no longer measures anything.
+- viewCollarBack makes the band, once: bottom row on the base of the neck (rows base-4..base-1 for a scarf or muffler; base-3..base-1 for a bandana, its
+  knot hanging 2 rows below over the collar). base = the collar line where a collar rises; otherwise (turtle neck, low back, bare) the top of the shoulders.
+- The nape goes under the band exactly as it goes under a collar (5e's cut-and-heal, unchanged). Width = neck + thickness (3 / 1), at least nape + 1.
+- Short and Teen (head sunk 4 rows, as many as the band's rows): no band. Children: none (as before).
+- Removed: the cord line, the front-drawing fallback, the collar code's re-placing and re-sizing of the band, roundTop. Not needed: viewWrapFit.
+
+## Results (main fab1eec build md5 c22c5aba vs this branch a22cff29, auto-blink off)
+| Set | Images | Differ | Front or 3/4 front | Holes today>now | Stray today>now |
+|---|---|---|---|---|---|
+| Cast x both bodies x Regular/Short/Teen x 4 views | 168 | 8 (Charles Regular back views; Timi forced to Regular back views) | 0 | 9>9 | 4>4 |
+| 100 random looks x both bodies x 4 views | 800 | 50 (13 looks with a cord or wrap, back views) | 0 | 54>51 | 195>187 |
+| Every neckwear piece (15) x Tee/Mockneck/Shirt/Busty v-neck x none/Longcoat/Denim x Regular/Short x hair/bald x both bodies, back views | 2880 | 539 (only the 3 wraps and 6 cords; ties, bow tie, braces, 3D glasses 0) | - | 748>748 | 116>56 |
+| Cast heads x 3 wraps x 5 jackets x 4 sizes x both bodies, back | 1680 | 620 | - | 497>543 | 2220>2220 |
+| Cast heads x 3 wraps x 5 tall/open tops x Regular/Short x both bodies, back | 840 | 324 | - | 228>236 | 1234>1234 |
+| Posed, 11 looks x both bodies x 4 views | 88 | 8 (back) | 0 | 3>3 | 66>66 |
+| Children, 24 looks x 4 views | 96 | 0 | 0 | | |
+| Picker path (8 picks x both bodies x 4 views) | 64 | 22 | 8 (Roddy + Muffler/Scarf: pickPiece, intended) | | |
+
+Extra holes, all looked at 6x:
+- Roddy + scarf/muffler: +1 (the band's clear corner now boxed in by his hanging hair; smaller on screen than the gap it replaces).
+- Sophia + Scarf on her own low-back top (8 images): the band now lies under her long hair, and 5 pixels of it show through the strand gaps of her
+  hairline. Today the same dots already show with a scarf on a camisole. Cause is in the hair/nape code (hairline gaps are skin pixels of the back of
+  the head), not the band. Not her preset. Left alone.
+Also: Darrick + a scarf (not his preset): the band now shows over his fur shoulders (today it was hidden under them).
+Timi as herself (Short) never showed the cord; the 20 px line was Timi set to Regular.
+
 ## Progress
 - [x] rule coded, builds, syntax OK
-- [ ] measure main vs new: cast, 100 random, nk matrix, pick, pose
-- [ ] look at differing pictures at 6x
-- [ ] before_after.png
-- [ ] full test set on final build
+- [x] measured main vs new (table above), differing pictures looked at 6x
+- [x] out/before_after.png (tools/before_after.py from the 'show' set)
+- [ ] full test set on final build (results appended below)
