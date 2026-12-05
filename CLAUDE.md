@@ -20,7 +20,7 @@ Two standing requirements:
 - One animation system for every character, whatever its size or shape.
 - Everything exportable to a game engine eventually.
 
-**The cast:** Frank, Roddy, Lauren, Darrick, Sophia, Charles, Timi and Shed. They are saved as presets inside the tool. Their original drawings are kept in `cast_originals_2026-11-30/` (dated tool, character files and four-view pictures).
+**The cast:** Frank, Roddy, Lauren, Darrick, Sophia, Charles and Timi. They are saved as presets inside the tool. **Shed is not a character** (Chris, 5 December): it is an alternate costume worn by Roddy, Frank, Charles, Timi and Lauren (the "Shed" tee, waistcoat and rolled sleeves in the art). Their original drawings are kept in `cast_originals_2026-11-30/` (dated tool, character files and four-view pictures).
 
 ## Chris's quality bar and how he likes to work
 
@@ -189,10 +189,9 @@ How the repository is kept:
   - The pregnant belly doesn't show from the front or behind.
   - The Fit menu offers four sleeve fits (should be two).
   - The small defects below ("Small defects from the last review"), grouped by cause.
-  - A Shed preset (no character file or four-view drawing exists; ask Chris for the source).
-  - Then show Chris all 8 cast members against his originals, and make the new body the default on his OK.
+  - Then show Chris all 7 cast members against his originals, and make the new body the default on his OK.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
-- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
+- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9). Chris adds them by hand, or allows Claude to create releases.
 
 ## Ideas parked (later, unless Chris raises them)
