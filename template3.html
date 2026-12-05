@@ -5359,7 +5359,7 @@ function rig2Close(old, now, v) {
   if (!groups) { groups = []; const W = 128, H = 176, OX = 24, OY = 24, N = W * H, fills = new Map();
     const paint = L => { const own = new Int16Array(N).fill(-1), col = new Int32Array(N); L.forEach((it, i) => { if (!live(it)) return; const P = itemPix(it);
       for (let y = 0; y < P.h; y++) { const Y = it.y + y + OY; if (Y < 0 || Y >= H) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x + OX; if (X < 0 || X >= W) continue; const o = (y * P.w + x) * 4; if (P.d[o + 3] > 127) { own[Y * W + X] = i; col[Y * W + X] = (P.d[o] << 16) | (P.d[o + 1] << 8) | P.d[o + 2]; } } } }); return { own, col }; };
-    let o0 = old; try { o0 = limbTaper(old, v); } catch (e) { o0 = old; }                                    // (today's figure as it is shown: its arms and ankles tapered)
+    let o0 = old; try { o0 = despeckle(limbTaper(old, v), v); } catch (e) { o0 = old; }                      // (today's figure as it is shown: its limbs tapered, its own light pass done)
     const A = paint(o0), B = paint(now), put = (i, p, c) => { if (!fills.has(i)) fills.set(i, []); fills.get(i).push([p % W - OX, ((p / W) | 0) - OY, c]); };
     const specks = M => { const sp = new Uint8Array(N), on = p => M.own[p] >= 0, shut = (p, skip) => [1, -1, W, -W].every(d => p + d === skip || on(p + d));
       for (let y = 1; y < H - 2; y++) for (let x = 1; x < W - 2; x++) { const p = y * W + x; if (on(p)) continue; if (shut(p, -1)) { sp[p] = 1; continue; } for (const d of [1, W]) { const q = p + d; if (!on(q) && shut(p, q) && shut(q, p)) { sp[p] = sp[q] = 1; break; } } } return sp; };
@@ -5371,12 +5371,10 @@ function rig2Close(old, now, v) {
     if (ni >= 0) for (let p0 = 0; p0 < N; p0++) { if (seen[p0] || B.own[p0] >= 0) continue; const comp = [], st = [p0]; seen[p0] = 1; let open = false;
       while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; comp.push(p); if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { open = true; continue; } for (const d of [1, -1, W, -W]) { const q = p + d; if (B.own[q] < 0 && !seen[q]) { seen[q] = 1; st.push(q); } } }
       if (!open && comp.length <= 60 && comp.every(p => !done[p] && skin(A.own[p]))) for (const p of comp) put(ni, p, A.col[p]); }
-    for (const [i, px] of fills) { const x0 = Math.min(...px.map(f => f[0])), y0 = Math.min(...px.map(f => f[1])), w = Math.max(...px.map(f => f[0])) - x0 + 1, h = Math.max(...px.map(f => f[1])) - y0 + 1, id = new ImageData(w, h);
-      for (const [X, Y, c] of px) { const o = ((Y - y0) * w + X - x0) * 4; id.data[o] = c >> 16; id.data[o + 1] = (c >> 8) & 255; id.data[o + 2] = c & 255; id.data[o + 3] = 255; }
-      const c = makeCanvas(w, h); c.getContext('2d').putImageData(id, 0, 0); groups.push({ i, c, x: x0, y: y0 }); }
+    for (const [i, px] of fills) groups.push({ i, b: bakeAdds(now[i], px.map(([X, Y, c]) => [X, Y, c >> 16, (c >> 8) & 255, c & 255, 255])) });   // (baked into the piece itself, the way the fitting rules add pixels: one piece stays one piece, and the fill goes where it goes)
     if (rig2CloseMemo.size > 200) rig2CloseMemo.clear(); rig2CloseMemo.set(key, groups); }
-  if (!groups.length) return now; const out = [];
-  now.forEach((it, i) => { out.push(it); for (const g of groups) if (g.i === i) out.push({ ...it, img: g.c, x: g.x, y: g.y, flip: false, clip: null, sway: null, nape: undefined, napeRest: undefined, r2fill: true }); });   // (each fill rides with the piece it belongs to)
+  if (!groups.length) return now; const out = now.slice();
+  for (const g of groups) out[g.i] = { ...now[g.i], img: g.b.img, x: g.b.x, y: g.b.y, flip: false, clip: null };
   return out;
 }
 const rig2LineMemo = new Map();

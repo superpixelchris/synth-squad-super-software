@@ -13,7 +13,7 @@ const HTML = process.argv[3] || process.env.HTML || path.resolve(__dirname, '../
    HH.rng = seed => { let s = seed >>> 0; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
    HH.cast = async (n, o = {}) => { const pp = presetPuppet(n); await applyPuppet(pp.d); if (o.body) setBody(o.body, true); if (o.height) puppet.height = o.height; puppet.rig2 = o.rig2 === undefined ? 1 : o.rig2; renderAll(); await new Promise(q => setTimeout(q, 30)); };
    HH.random = async (seed, o = {}) => { HH.rng(seed); puppet = defaultPuppet(); if (o.body) setBody(o.body, true); randomizeLook(); if (o.height) puppet.height = o.height; puppet.rig2 = o.rig2 === undefined ? 1 : o.rig2; renderAll(); await new Promise(q => setTimeout(q, 30)); };
-   HH.who = async (w, o) => typeof w === 'string' ? HH.cast(w, o || {}) : HH.random(w, o || {});
+   HH.who = async (w, o) => { await (typeof w === 'string' ? HH.cast(w, o || {}) : HH.random(w, o || {})); if (o && o.set) { for (const [id, n] of Object.entries(o.set)) { const s = slotById(id); s.vis = n !== null; if (n !== null) s.a = assetList(s.cat).findIndex(a => a && a.n === n); } renderAll(); await new Promise(q => setTimeout(q, 30)); } };
    const VN = { q: 0, f: 1, qb: 3, b: 4 };
    HH.draw = (view, pose, filter) => { const c = document.createElement('canvas'); c.width = HH.W; c.height = HH.H; const g = c.getContext('2d'); POSE.on = !!pose; POSE.angles = pose ? { ...pose } : {}; VIEW_FORCE = VN[view]; RENDER_FILTER = filter || null;
      try { for (let i = 0; i < 2; i++) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, HH.W, HH.H); g.translate(HH.OX, HH.OY); drawPuppet(g); } } catch (e) { HH.errs.push('draw ' + e.message); }

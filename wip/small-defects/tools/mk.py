@@ -33,6 +33,6 @@ def S(name):
         for n in CAST:
             for v in ('q', 'f', 'qb', 'b'): L.append(dict(tag=f'old_{n}_{v}', who=n, o=dict(rig2=0), view=v))
         for s in range(100):
-            for v in ('q', 'f', 'qb', 'b'): L.append(dict(tag=f'old_{s}_{v}', who=1000 + s * 7919, o=dict(rig2=0), view=v))
+            for v in ('q', 'f', 'qb', 'b'): L.append(dict(tag=f'old_{s}_{v}', who=1000 + s * 7919, o=dict(rig2=0, body=['regular', 'thin', 'big', 'pregnant'][s % 4], height='short' if s % 5 == 4 else 'regular'), view=v))   # (the same build and height as the rnd set gives that seed)
     return L
 print(json.dumps(dict(list=S(sys.argv[1]), own=len(sys.argv) > 2, meta="meta_" + sys.argv[1] + ".json")))
