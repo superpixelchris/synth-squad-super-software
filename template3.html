@@ -5163,11 +5163,15 @@ function rig2Items(items, v) {
     items.forEach((it, i) => { if (!/^(hips|thighs|calves)$/.test(it.slot.id) || !it.img || it.lost || it.ed) return; const L = look[i], P = itemPix(L), S = it.slot.id === 'hips' ? '' : it.side || '', dx = S ? legDx(S) : 0;
       const hem = S && !trsFull ? trsHem(P) : P.h - 1;   // (a full-length leg is cloth to its end)
       if (S && !trsFull) trsLeg.push([S, it.slot.id, P, hem, it.slot.id === 'thighs' ? P.y0 + P.h - 1 : whole.has(S) ? Math.round(jointRest('leg' + S + '_c')[1]) - 1 : -1]);   // (the drawing's own bare leg: read below, once every piece is known)
-      const piece = (slot, part, y0, y1) => { y1 = Math.min(y1, hem + 1); if (y1 <= y0) return; const key = 'trsk|' + itemKey(L) + (L.clip ? ':' + L.clip.sx + ',' + L.clip.sw : '') + '|' + y0 + ',' + y1; let c = rig2CutMemo.get(key);
-        if (c === undefined) { c = null; const d = P.d.slice(y0 * P.w * 4, y1 * P.w * 4); let any = false; for (let o = 3; o < d.length && !any; o += 4) any = d[o] > 0;
+      const piece = (slot, part, y0, y1, disc) => { y1 = Math.min(y1, hem + 1); if (y1 <= y0) return; const key = 'trsk|' + itemKey(L) + (L.clip ? ':' + L.clip.sx + ',' + L.clip.sw : '') + '|' + y0 + ',' + y1 + (disc ? '|' + disc.join(',') : ''); let c = rig2CutMemo.get(key);
+        if (c === undefined) { c = null; const d = P.d.slice(y0 * P.w * 4, y1 * P.w * 4); let any = false;
+          if (disc) for (let y = y0; y < y1; y++) { if (y >= disc[3] && y < disc[4]) continue; for (let x = 0; x < P.w; x++) if ((x - disc[0]) ** 2 + (y - disc[1]) ** 2 > disc[2] ** 2) d[((y - y0) * P.w + x) * 4 + 3] = 0; }   // (past its own rows, only the knee's disc)
+          for (let o = 3; o < d.length && !any; o += 4) any = d[o] > 0;
           if (any) { c = makeCanvas(P.w, y1 - y0); c.getContext('2d').putImageData(new ImageData(d, P.w, y1 - y0), 0, 0); } if (rig2CutMemo.size > 200) rig2CutMemo.clear(); rig2CutMemo.set(key, c); }
         if (!c) return; const k = { ...it, slot, side: S || undefined, img: c, x: P.x0 + dx, y: P.y0 + y0, flip: false, clip: null, rig2: 'trs:' + part + S, r2ord: trsBase + i * 1e-4, tdx: dx }; trsKept.push(k); if (S) trsBy[S][part] = k; else trsBy.hips = k; };
-      if (S && it.slot.id === 'calves' && whole.has(S) && thS) { const ky = Math.max(0, Math.min(P.h, Math.round(jointRest('leg' + S + '_c')[1]) - P.y0)); piece(thS, 'thighs', 0, ky); piece(it.slot, 'calves', ky, P.h); }
+      if (S && it.slot.id === 'calves' && whole.has(S) && thS) { const ky = Math.max(0, Math.min(P.h, Math.round(jointRest('leg' + S + '_c')[1]) - P.y0)); let a = -1, b = -1; for (let x = 0; x < P.w && ky < P.h; x++) if (P.d[(ky * P.w + x) * 4 + 3] > 0) { if (a < 0) a = x; b = x; }
+        // (the knee is a disc as wide as the leg there, centred on the cut, and both halves own the whole of it, as the body's own thigh and shin do: at rest the two lie on each other pixel for pixel, and a bent knee is round, not a straight cut edge)
+        const r = a < 0 ? 0 : Math.ceil((b - a + 1) / 2), dc = [(a + b) / 2, ky - 0.5, (b - a + 1) / 2]; if (r && trsFull) { piece(thS, 'thighs', 0, Math.min(P.h, ky + r), [...dc, 0, ky]); piece(it.slot, 'calves', Math.max(0, ky - r), P.h, [...dc, ky, P.h]); } else { piece(thS, 'thighs', 0, ky); piece(it.slot, 'calves', ky, P.h); } }
       else piece(it.slot, it.slot.id, 0, P.h); }); }
   // The drawing's own bare thigh, under worn shorts: in each row from below the hem down to the knee (the end of the drawn thigh), how wide the drawn
   // leg is there, thigh and calf together (the drawn thigh rounds off at the knee, where the drawn calf carries the leg on), down through this body's knee.
@@ -5212,6 +5216,9 @@ function rig2Items(items, v) {
     if (id === 'top' && ownTop) return { ...(topFit.get(it) || it), rig2: 'top:top' };   // a top in the artist's own colours is its original drawing, worn on the new body
     if ((id === 'usleeve' || id === 'lsleeve') && ownSl) return it.side ? { ...it, x: it.x + sleeveDx(it), rig2: 'top:' + id + it.side } : { ...it, rig2: 'top:top' };   // (its sleeves too, each moved with the arm bone it rides on)
     if (kid && (id === 'jacket' || id === 'shoe' || (it.slot.g !== 'head' && id !== 'prop' && id !== 'hand' && !RIG2_BODY.has(id)))) return null;   // (a drawn size wears nothing drawn for an adult: see above)
+    if (isTat(id)) { const S = tattooSide(it, items), dx = S ? Math.round(((V.jx || {})['arm' + S + '_u'] || [0])[0]) : 0, m = new Set(); if (!S) return it;   // a tattoo is on the skin of its arm: it goes with the arm (as a worn sleeve does) and shows only on the arm's own pixels
+      for (const k of ['uarm' + S, 'larm' + S]) { const p = V.parts[k]; if (p) p[3].forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] !== '0') m.add((p[0] + i) + ',' + (p[1] + j)); }); }
+      return { ...cutItem(it, body + '|' + v + '|tat' + S + dx, (X, Y) => !m.has((X + dx) + ',' + Y)), x: it.x + dx, tatSide: S }; }
     if (id === 'jacket') return { ...it, rig2: 'jkt:jacket' };   // a jacket is its original drawing, worn on the new body (as the shoes are): its lapels, pockets and light are the artist's
     if (id === 'shoe') { const dx = Math.round(((V.jx || {})['leg' + it.side + '_toe'] || [0])[0]), fit = shoeFit(it, dx); return { ...fit, x: it.x + dx, rig2: 'sho:shoe' + it.side, ...(ownTrs ? { r2ord: trsBase + items.indexOf(it) * 1e-4 } : {}) }; }   // (an original shoe drawing, moved with the leg it is worn on)
     if (id === 'hand' && V.parts['hand' + it.side]) { const k = 'hand' + it.side, q = V.parts[k]; if (seen.has(k)) return null; seen.add(k); return { ...it, img: rig2Img(body, v, k, q, tones), x: q[0], y: q[1], flip: false, clip: null, rig2: k }; }   // (a body that brings its own hand: the pack's piece, in this character's skin)
@@ -5293,7 +5300,7 @@ function rig2Items(items, v) {
   const ord = it => it.r2ord !== undefined ? it.r2ord : V.order.indexOf(it.rig2.split('+')[0]) + (it.rig2.includes('+') ? 0.5 : 0); mine.sort((a, b) => ord(a) - ord(b)); at.forEach((i, j) => { out[i] = mine[j]; });
   // A tattoo is on the skin: it lies straight over the arm it is on, under whatever that arm wears (it kept its old place in the list, which on this body
   // can be above a made sleeve).
-  for (const t of out.filter(it => isTat(it.slot.id) && it.img && !it.lost && !it.ed)) { const S = tattooSide(t, items); let k = -1; out.forEach((it, i) => { if (S && (it.rig2 === 'uarm' + S || it.rig2 === 'larm' + S)) k = i; }); if (k < 0) continue;
+  for (const t of out.filter(it => isTat(it.slot.id) && it.img && !it.lost && !it.ed)) { const S = t.tatSide; let k = -1; out.forEach((it, i) => { if (S && (it.rig2 === 'uarm' + S || it.rig2 === 'larm' + S)) k = i; }); if (k < 0) continue;
     const i0 = out.indexOf(t); out.splice(i0, 1); out.splice(i0 < k ? k : k + 1, 0, t); }
   return rig2Far(rig2Worn(rig2Overhang(out, v), v), v);
 }
@@ -5956,6 +5963,7 @@ function frontLegOrder(items, behind) {                            // behind: a 
 }
 const isTat = id => id === 'tattoo' || id === 'tattoo2';
 function tattooSide(it, items) {          // a tattoo belongs to whichever upper arm it overlaps
+  if (it.tatSide) return it.tatSide;                                   // (on the new body the arm is another piece: the side is read once, off the drawings, and kept)
   const cx = it.x + it.img.width / 2, cy = it.y + it.img.height / 2;
   for (const a of items) if (a.slot.id === 'uarm' && a.img && cx >= a.x && cx < a.x + a.img.width && cy >= a.y && cy < a.y + a.img.height) return a.side;
   return null;
