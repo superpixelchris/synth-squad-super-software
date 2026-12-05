@@ -3315,16 +3315,17 @@ function viewCollarBack(out) {                                      // the neck 
       for (let y = 0; y < P.h; y++) { const Y = it.y + y - NC.y; if (Y < 0 || Y >= NC.h) continue; for (let x = 0; x < P.w; x++) { const X = it.x + x - NC.x; if (X >= 0 && X < NC.w && NC.m[Y * NC.w + X] && d[(y * P.w + x) * 4 + 3]) { d[(y * P.w + x) * 4 + 3] = 0; ch = true; } } }
       return ch ? { ...it, img: viewCanvas(d, P.w, P.h), flip: false, clip: null, napeHid: it.napeHid || { d: P.d, w: P.w, h: P.h } } : it; }); }   // (napeHid: the piece as it was, for the head match where long hair lies over the nape)
   // what goes round the neck sits on the collar, over it (a scarf's band, a chain): it would be hidden under the raised collar otherwise
-  const round = out.filter(it => it.nbRound).map(it => { const y = yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1); if (it.nbRound !== 'band') return viewWrapFit({ ...it, y }, nk, hb0);   // (its bottom on the collar's top row)
+  const round = out.filter(it => it.nbRound).map(it => { const y = yc - 1 - it.img.height + (it.nbRound === 'band' ? 0 : 1); if (it.nbRound !== 'band') return viewWrapFit({ ...it, y }, nk, hb0, cutTop);   // (its bottom on the collar's top row)
     const P = viewPix(it), o = P.d, bc = makeCanvas(w, 1), bg = bc.getContext('2d'); bg.fillStyle = `rgb(${o[0]},${o[1]},${o[2]})`; bg.fillRect(0, 0, w, 1); return { ...it, img: bc, x: nx0 - 1, y }; });   // (a cord or chain: round the neck, as wide as the collar's rise)
   out = out.filter(it => !it.nbRound);
   const k = out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)); return [...out.slice(0, k + 1), rise, ...round, ...out.slice(k + 1)]; }
 // A scarf or muffler from behind, once the collar has set the rows it lies on: it covers what it wraps on those rows (the neck, and the skin of the back of the head
 // beside it: on a high collar the band lies on the bottom of the back of the head, which is wider than the neck), 1 px proud each side, centred on it. It is never
-// made narrower than viewNeckBack drew it (the neck's width and its own thickness each side).
-function viewWrapFit(it, nk, hb) {
+// made narrower than viewNeckBack drew it (the neck's width and its own thickness each side). Only the rows from the collar's cut down count: above it the back
+// of the head keeps its skin and lies over the band (a head low between the shoulders, as on the short body), so nothing there needs covering.
+function viewWrapFit(it, nk, hb, cutTop) {
   if (!it.nbDraw || it.nbRound === 'band') return it;
-  const y0 = it.y, y1 = it.y + it.nbRows - 1; let L = 1e9, R = -1; const on = X => { if (X < L) L = X; if (X > R) R = X; };
+  const y0 = Math.max(it.y, cutTop), y1 = it.y + it.nbRows - 1; if (y0 > y1) return it; let L = 1e9, R = -1; const on = X => { if (X < L) L = X; if (X > R) R = X; };
   { const N = viewPix(nk); for (let Y = y0; Y <= y1; Y++) { const y = Y - nk.y; if (y < 0 || y >= N.h) continue; for (let x = 0; x < N.w; x++) if (N.d[(y * N.w + x) * 4 + 3] > 200) on(nk.x + x); } }
   if (hb && hb.img) { const P = viewPix(hb), SK = hb.img.skin && !hb.flip && hb.img.skin.length === P.w * P.h ? hb.img.skin : null, sk = SK ? null : new Set(viewPalette(viewPix(nk).d).list.map(q => q.slice(0, 3).join(',')));   // (the skin as the collar's cut takes it)
     for (let Y = y0; Y <= y1; Y++) { const y = Y - hb.y; if (y < 0 || y >= P.h) continue; for (let x = 0; x < P.w; x++) { const o = (y * P.w + x) * 4; if (P.d[o + 3] > 200 && (SK ? SK[y * P.w + x] === 1 : sk.has(P.d[o] + ',' + P.d[o + 1] + ',' + P.d[o + 2]))) on(hb.flip ? hb.x + P.w - 1 - x : hb.x + x); } }
@@ -7406,7 +7407,7 @@ const jacketOn = () => { const j = slotById('jacket'); return !!(j && j.vis && j
 // Not for the figure's own parts (skin, hair, eyes, mouth): those move together as a face or a body, and a different nose keeps the face's place.
 const PICK_FIGURE = new Set(['whites', 'pupils', 'mouth']);
 function pickPiece(s, i, show = true) { const was = s.a; s.a = i; if (i < 0) return; if (show) s.vis = true; if (i === was) return;
-  const D = DEFAULT_SLOT[s.id]; if (!D || D.link === 'skin' || D.link === 'hair' || PICK_FIGURE.has(s.id) || s.role === 'brows' || s.role === 'lids') return;
+  const D = DEFAULT_SLOT[s.id]; if (!D || D.link === 'skin' || D.link === 'hair' || PICK_FIGURE.has(s.id)) return;   // (eyebrows and eyelids are hair- and skin-linked)
   s.x = D.x; s.y = D.y; if (s.pair) s.spread = D.spread; if (s.tint === 'none' && D.tint !== 'none') s.tint = D.tint; }
 function afterPick(s, was) { if (s.id === 'jacket') { jacketSleeves(s.a >= 0); sizeFit(); } if (s.id === 'top' && !jacketOn() && slotById('usleeve')) { const st = was || sleeveStyle(); setSleeves(isTankTop() ? 'none' : st === 'custom' ? 'short' : st, true); } }
 function setSleeves(kind, quiet) {
