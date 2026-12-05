@@ -66,7 +66,11 @@ the bust line. A chest pocket ends just above the bust line. A hoodie pouch star
 - `NECK_ROWS`, `BACK_ROWS`: keyed by rows below the shoulder line (0 = `lm.shoulder`). `COLLAR_ART` starts at shoulder -1.
 - All breast art (`DRESS_BULGE`, `DRESS_FARW`, `breasts`, `breasts_q`, the cleavage) is written in rows from the bust line as drawn on the regular body (0 = the bust line, -11 = where the breast begins) and put on a body by `wear.breast_rows`: upper rows hang from the shoulder joint, lower rows sit on the bust line, and on a shorter chest the plain middle rows without room are left out.
 - `dress_lit(lm)` (the dress's lit middle): its break rows are `bust-3, bust-2, bust-1, waist-4, waist+2, torso_end, knee-5`.
-- The pregnant belly: straight from `waist-4` to the navel, a pixel in to `torso_end-4`, then four rows turning under to `torso_end`.
+- The pregnant belly (`mann5.belly_front`): a ball on the front of the trunk, as wide as the hips, its lowest row `torso_end-2`. From the front and
+  from behind the trunk itself is the frame alone (chest width straight down from `chest`, the last rows stepping in to the hips). The ball is
+  made in `rig.parts_rest` on the body's own table (so the short body has its own), carried by the parts as `p.belly` (None on other bodies; an
+  empty shape at 3/4, where the belly is in the outline, and from behind, where it is hidden), drawn on the torso by `rig.whole`
+  (`mann5.belly_marks`: line, crescent, a row of shade under it) and followed by the clothes (`wear.hips`, `under_belly`, `belly_shade`).
 
 **What stays a plain number, and why**
 

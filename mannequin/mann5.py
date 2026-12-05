@@ -194,11 +194,16 @@ def build(body,lm=None):
     # ---------- front ----------
     Tr=raw(body,'torso_f'); T=smooth(m80(Tr),lm.shoulder+2,lm.torso_end)
     if body=='regular': T=inset(T,[lm.bust-2],1,1); T=inset(T,range(lm.waist-4,lm.waist+4),1,1)                # the slight waist
-    if body=='pregnant':                                                                # the belly from straight on: a rounded swell, turning under in even one-pixel steps
-        # (straight from above the waist to the navel, a pixel in below it, then four rows turning under to the torso's end)
-        for ys,l in ((range(lm.waist-4,lm.navel+1),23),(range(lm.navel+1,te-3),24),((te-3,),25),((te-2,),26),((te-1,),27),((te,),29)):
-            for y in ys: T[y,:]=False; T[y,l:80-l]=True
-    P=m80(raw(body,'hips_f')); LLr=raw(body,'legL_f'); LL=m80(LLr); LR=m80(raw(body,'legR_f'))
+    P=m80(raw(body,'hips_f'))
+    if body=='pregnant':
+        # THE BELLY COMES FORWARD, NOT OUT TO THE SIDES. From straight on (and from behind) the trunk is the frame alone: as wide as its chest all the way
+        # down, its last rows stepping in a pixel a row to the hips. The belly is a round form on the front of that trunk (belly_front), drawn on it by
+        # its underside and its shade (belly_marks); from behind it is not seen. (Before 5g the trunk itself was widened, exactly as far as the hanging
+        # arms' outer edges: in front the arms hid all of it, and from behind, where the trunk lies over the arms, it was a wide back hiding the forearms.)
+        ch=edges(T,lm.chest); pe=edges(P,te+1)
+        for y in range(lm.chest+1,te+1):
+            k=max(0,pe[0]-ch[0]-(te-y)); T[y,:]=False; T[y,ch[0]+k:ch[1]+1-k]=True
+    LLr=raw(body,'legL_f'); LL=m80(LLr); LR=m80(raw(body,'legR_f'))
     step=range(lm.mid_thigh-2,lm.mid_thigh+2)                                           # the bare thigh narrows to the knee in two steps, not at a hem: four rows about the middle of the thigh
     LL=inset(LL,step,left=1); LR=inset(LR,step,right=1)
     xi=edges(LL,lm.ankle+1)[1]; fL=foot_front(xi,lm.floor); fR=fL[:,::-1].copy()
@@ -208,11 +213,10 @@ def build(body,lm=None):
     ky=knee_row(LLr,lm); el=edges(LL,ky); er=edges(LR,ky)
     det=[(int(x),int(y),MID) for y,x in zip(*np.where(is_col(Tr,MID))) if y<=lm.shoulder+4]      # (the raw torso's own shade under the collarbone)
     det+=[(39,lm.navel,SOFT),(40,lm.navel,SOFT),(el[0]+1,ky,SOFT),(er[1]-1,ky,SOFT)]
-    flank=[(26,te-3,MID),(27,te-2,MID),(28,te-1,MID)] if body=='pregnant' else []        # the swell turns under, away from the light
-    under=flank+[(x,te-1,MID) for x in range(29,51)] if body=='pregnant' else []
-    out['f']=render(parts,order,[('legL','legR')]+([('torso','pelvis')] if body=='pregnant' else []),orient,det+under,HEAD(HEAD_F,28))
+    under=[(x-OX,y,{'line':SOFT,'shade':MID}[t]) for (y,x),t in belly_marks(belly_front(lm,parts['pelvis'])).items()] if body=='pregnant' else []   # (the belly's underside, on the proof sheet as in the pack)
+    out['f']=render(parts,order,[('legL','legR')],orient,det+under,HEAD(HEAD_F,28))
     out['P']={'f':(parts,HEAD(HEAD_F,28),36,43),'b':(parts,HEAD(HEAD_B,28),36,43)}
-    out['b']=render(parts,order,[('legL','legR')],orient,[(el[0]+1,ky,SOFT),(er[1]-1,ky,SOFT)]+flank+[(79-x,y,c) for x,y,c in flank],HEAD(HEAD_B,28))
+    out['b']=render(parts,order,[('legL','legR')],orient,[(el[0]+1,ky,SOFT),(er[1]-1,ky,SOFT)],HEAD(HEAD_B,28))
     # ---------- 3/4 (facing right: the near side is on the left) ----------
     Tr=raw(body,'torso_q'); T=m80(Tr)
     if body=='pregnant': T[lm.navel,57]=True                                                    # the underside of the belly: an even slope
@@ -241,7 +245,35 @@ def build(body,lm=None):
     hc=lambda s,view:np.where(m80(raw(body,'hand%s_%s'%(s,view))).any(0))[0]
     out.update(arm=A,hand=raw(body,'handL_f'),off={'f':{'armL':0,'armR':0,'legL':0,'legR':0},'q':{'armL':S,'armR':S-3,'legL':S,'legR':S-2}},
                shoulder_r=LMK.SHOULDER_R,slope=ADULT_SLOPE,jf=json.load(open(os.path.join(HERE,'raw_'+body,'info.json')))['info']['jf'],
-               hand_centre=lambda s,view:(hc(s,view).min()+hc(s,view).max()+1)/2)
+               hand_centre=lambda s,view:(hc(s,view).min()+hc(s,view).max()+1)/2,belly=body=='pregnant')
+    return out
+# ---------- THE BELLY (the pregnant body) ----------
+# A belly is a ball on the front of the trunk: as wide as the hips, its lowest row two above the torso's last (a row of the trunk shows under it).
+# Seen from the front it does not change the outline: it reads by its underside, a round line low on the trunk between the hanging arms, and by the
+# light's two rules: it turns away from the top-left light toward its lower right (a crescent of shade inside the line, on the right half only, thicker
+# further right), and it overhangs what is below it (a row of shade under the line). Turned (3/4) it is in the outline, as the raw art draws it.
+# From behind it is hidden by the body. Every row comes from the body's table and its hips: nothing here is a row number.
+def belly_front(lm,pelvis):
+    # pelvis: the hips' shape on the sheet. Returns the ball's shape on the sheet
+    e=edges(pelvis,lm.torso_end+1); r=(e[1]-e[0]+1)/2-0.5; cx=(e[0]+e[1]+1)/2; cy=lm.torso_end-1-r
+    Y,X=np.mgrid[0:pelvis.shape[0],0:pelvis.shape[1]]; return ((X+0.5-cx)**2+(Y+0.5-cy)**2)<=r*r+0.01
+def belly_under(B):
+    # the ball's underside, column by column: column -> (the first and the last row of its edge there, in the ball's lower half; how thick the crescent of
+    # shade above the edge is there: nothing on the lit left half, one pixel, then two from halfway out to the right)
+    xs=np.where(B.any(0))[0]; ys=np.where(B.any(1))[0]; cx=(xs[0]+xs[-1]+1)/2; r=(xs[-1]-xs[0]+1)/2; cy=(ys[0]+ys[-1]+1)/2; p=np.pad(B,1)
+    rim=B&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]); rim[:int(cy)]=False; out={}
+    for x in xs:
+        e=np.where(rim[:,x])[0]
+        if len(e): out[int(x)]=(int(e[0]),int(e[-1]),0 if x+0.5<cx else 1 if x+0.5-cx<r/2 else 2)
+    return out
+def belly_marks(B):
+    # on bare skin: {(row, column): 'line' | 'shade'}: the underside's line, the crescent above it, the row of shade below it
+    U=belly_under(B); out={}
+    for x,(y0,y1,k) in U.items():
+        out[(y1+1,x)]='shade'
+        for i in range(1,k+1): out[(y0-i,x)]='shade'
+    for x,(y0,y1,k) in U.items():
+        for y in range(y0,y1+1): out[(y,x)]='line'
     return out
 ADULT_SLOPE=((0,2),(1,2),(2,2),(3,1),(4,1))   # rows below the arm's top, and how far in from the arm's settled outer edge its outer side sits there (rig.SHOULDER_SLOPE)
 # ---------- CHILDREN (5a): bodies drawn by rule, not the adult with rows cut out ----------

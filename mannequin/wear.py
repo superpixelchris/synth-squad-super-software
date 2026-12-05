@@ -137,6 +137,30 @@ def tank_cut(lm,body,sides='LR',na=None,nb=None):
             if 'L' in sides: cut[y,ed[0]:ed[0]+kl]=True
             if 'R' in sides: cut[y,ed[1]-kr+1:ed[1]+1]=True
     return cut
+# ---- A BELLY (the pregnant body: p.belly, see landmarks.Parts and mann5.belly_front). Clothes follow it by three rules, the same in every view:
+#   on the hips    trousers and a skirt sit UNDER the belly: they are made on the hips alone (hips), and where the belly is a form on the trunk (from
+#                  the front) it lies over them: it is cut out of them (their edge there is an inner line), and it drops a row of shade on them (under_belly)
+#   over the trunk a top or a dress hangs over the belly and shows it by its shade, with no line: the cloth under the belly's underside is in its shade
+#                  down to the hem, and the belly turns from the light toward its lower right (belly_shade). This takes the place of the top's own
+#                  'lower part turns under' band: on this body the belly is what turns under
+#   turned         the belly is in the trunk's outline, and a garment made from the trunk has it by itself
+def has_belly(p): return p.belly is not None and bool(p.belly.any())
+def hips(p):
+    U=p['torso']|p['pelvis']
+    if p.belly is None: return U
+    U=p['pelvis'].copy(); e=M.edges(U,p.lm.torso_end+1); U[p.lm.waistband:p.lm.torso_end+1,e[0]:e[1]+1]=True      # (the hips' own width, carried up to the waistband)
+    return U
+def under_belly(p,S):
+    # S: a finished piece (tones) that the belly lies over: the row under the belly's edge takes shade
+    B=p.belly; e=np.zeros_like(B); e[1:]=B[:-1]&(S[1:]>0); d=np.zeros_like(B); d[1:]=e[:-1]; S[d&(S==1)]=2
+def belly_shade(p,body):
+    # the shade of a garment's body that hangs over the belly: where the cloth is below the belly's underside (beside the belly: below its middle), and the crescent
+    B=p.belly; U=M.belly_under(B); band=np.zeros_like(B); ys=np.where(B.any(1))[0]; mid=(ys[0]+ys[-1]+1)//2
+    for x in np.where(body.any(0))[0]:
+        if x in U:
+            y0,y1,k=U[x]; band[y1+1:,x]=True; band[y0-k+1:y0+1,x]=k>0
+        else: band[mid:,x]=True
+    return band&body
 def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
     # p: the body's parts at rest (rig.parts_rest names, L = screen left). sleeve: none, short, long
     lm=p.lm; HEM=G.hems(lm)[hem]; core=p['torso']|p['pelvis']; core=core.copy(); core[HEM+1:]=False; core[:lm.shoulder]=False
@@ -229,13 +253,15 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
                 if x is not None and HEM>=y+3:
                     for i in range(n): bmark[y,x+d*i]=True
     band=G.curve_band(body,PIT+1,HEM-round((HEM-SH)*0.27),HEM)&body                 # (the lower 27% of the top, shoulder line to hem, turns under)
+    if has_belly(p): band=belly_shade(p,body)                                         # (over a belly: the belly's own shade)
     if only=='body': P={'body':body}; order=['body']                                 # the body piece is drawn by itself, so one body serves every sleeve
     smark=bmark if only=='body' else smark
     spr=split(P,order,group,band,'body',smark)[1]
     if only=='sleeves': order=[k for k in order if k!='body']; spr={k:spr[k] for k in order}
     return spr,order
 def trousers(p,length,kind='reg'):
-    lm=p.lm; WAIST=lm.waistband; END=G.legs(lm)[length]; seat=(p['torso']|p['pelvis']).copy(); seat[:WAIST]=False; seat[lm.crotch+1:]=False; seat=G.grow_x(seat); seat[lm.crotch+1:]=False; G.hang(seat,WAIST,lm.hip)     # (the seat hangs over the top of the hip; below that the thigh's round top takes over, so a lifted leg still shows no square corner)
+    lm=p.lm; WAIST=lm.waistband; END=G.legs(lm)[length]; seat=hips(p).copy(); seat[:WAIST]=False; seat[lm.crotch+1:]=False; seat=G.grow_x(seat); seat[lm.crotch+1:]=False; G.hang(seat,WAIST,lm.hip)     # (the seat hangs over the top of the hip; below that the thigh's round top takes over, so a lifted leg still shows no square corner)
+    if has_belly(p): seat&=~p.belly                                    # (the belly lies over the seat: see hips)
     import rig as R
     whole={s:(p['thigh'+s]|p['calf'+s]).copy() for s in 'RL'}
     for m in whole.values(): m[:WAIST]=False; m[END+1:]=False
@@ -278,11 +304,12 @@ def trousers(p,length,kind='reg'):
     Y=np.arange(H)[:,None]; band=np.broadcast_to(Y==WAIST+2,(H,WW))                 # the waistband: one line
     # no line between the seat and a leg (one garment); a line where the near leg lies on the far one
     img,spr=split(P,order,{k:(group[k] if k!='seat' else 'seat') for k in P},band)
+    if has_belly(p): under_belly(p,spr['seat'])
     return spr,order
 
 def jackets(lm): return {'waist':lm.torso_end,'hip':lm.hip-1,'thigh':lm.mid_thigh,'long':lm.mid_shin}     # the row the jacket ends on (regular: 75, 81, 90, 104; the originals: a waistcoat at 75, a suit at 81)
-def lower(p):
-    U=p['torso']|p['pelvis']
+def lower(p,on_hips=False):
+    U=hips(p) if on_hips else p['torso']|p['pelvis']                             # (on_hips: a garment that starts at the waistband)
     for k in p:
         if k.startswith('thigh') or k.startswith('calf'): U=U|p[k]
     U=U.copy()
@@ -291,7 +318,7 @@ def lower(p):
         if ed: U[y,ed[0]:ed[1]+1]=True
     return U
 def skirt(p,length,flare=3):
-    lm=p.lm; WAIST=lm.waistband; END=G.skirts(lm)[length]; U=lower(p); U[:WAIST]=False; U[END+1:]=False; S=G.grow_x(U); S[END+1:]=False; lo=hi=None; F0=lm.crotch+1      # (F0: the flare starts where the legs part)
+    lm=p.lm; WAIST=lm.waistband; END=G.skirts(lm)[length]; U=lower(p,True); U[:WAIST]=False; U[END+1:]=False; S=G.grow_x(U); S[END+1:]=False; lo=hi=None; F0=lm.crotch+1      # (F0: the flare starts where the legs part)
     # the flare: a pixel wider each side four times down the thigh, evenly spaced, then every `flare` rows below the knee. (On the regular body the
     # thigh is twelve rows, so that is every third row all the way; on a shorter thigh the steps come closer and the skirt keeps its width at the knee)
     steps={F0+round(i*(lm.knee-F0)/4) for i in (1,2,3,4)}|set(range(lm.knee+flare,H,flare)) if flare else set()
@@ -302,8 +329,10 @@ def skirt(p,length,flare=3):
         if y in steps: lo-=1; hi+=1
         S[y,lo:hi+1]=True
     Y=np.arange(H)[:,None]; band=G.curve_band(S,WAIST+4,END-round((END-WAIST)*0.27),END)|np.broadcast_to(Y==WAIST+2,(H,WW))
-    P={'skirt':S}
-    return split(P,['skirt'],{'skirt':'skirt'},band)[1],['skirt']
+    if has_belly(p): S&=~p.belly                                                    # (the belly lies over the skirt's top: see hips)
+    P={'skirt':S}; spr=split(P,['skirt'],{'skirt':'skirt'},band)[1]
+    if has_belly(p): under_belly(p,spr['skirt'])
+    return spr,['skirt']
 # A breast, as the originals draw it on the regular body, is eleven rows from where it begins (level with the shoulder joint) down to the bust line.
 # All breast art is written in those rows, counted from THE BUST LINE (0 = the bust line, -11 = where it begins), and put on a body by breast_rows:
 # its upper rows (down to the row under the armpit) hang from the shoulder joint, its lower rows sit on the bust line. On a body whose chest is
@@ -347,6 +376,9 @@ def dress(p,view,na,nb,length):
             a0=an[1]+(3 if y<=lm.waist else 4 if y<=lm.navel else 5) if an and y<lm.torso_end else e[0]+5
             a1=e[1]+bulge.get(y,0)-farw.get(y,3); band[y,xs[(xs<a0)|(xs>a1)]]=True
         else: band[y,xs[(np.abs(xs-mid)>hw) if view=='f' else (xs-mid>hw)]]=True        # (behind, nothing hides the sides: the usual light, shade down the right side only)
+    if has_belly(p):                                                                    # over a belly: the belly is in the light, but for its crescent; the dress runs on below it, so its shade there is two rows
+        band&=~p.belly
+        for x,(y0,y1,k) in M.belly_under(p.belly).items(): band[y1+1:y1+3,x]=True; band[y0-k+1:y0+1,x]=True
     P={'body':body}
     return split(P,['body'],{'body':'body'},band)[1],['body']
 def dress_fit(p,view,body):

@@ -1,0 +1,16 @@
+1/5 browser suite (30 sections)...
+2/5 code round-trip...
+3/5 version check...
+4/5 fit checks (300 characters)...
+5/5 template draft check...
+
+Results:
+  PASS  suite: 30 of 30 sections ran, 0 FAIL
+  PASS  no suite section crashed
+  PASS  suite flags identical to the reference
+  PASS  code round-trip: 37 true (need 37)
+  PASS  version check: 0 false (need 0)
+  PASS  fit checks: fit checks: all passed
+  PASS  template draft check: errors [] 
+
+ALL PASSED

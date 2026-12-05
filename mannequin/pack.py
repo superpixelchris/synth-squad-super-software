@@ -13,6 +13,7 @@ def view_parts(body,view,height='regular'):
     if view in('f','q'): p,order,art,head,J=R.parts_rest(body,view,height)
     elif view=='b':
         p,order,art,head,J=R.parts_rest(body,'f',height); head=R.head_at(body,'b',height)
+        if p.belly is not None: p.belly=np.zeros_like(p.belly)             # (from behind the body hides its belly)
     else:                                                               # 3/4 behind on screen = the 3/4 front mirrored, near and far swapped
         q,order,art,head,J=R.parts_rest(body,'q',height); p={n[:-1]+SW[n[-1]] if n[-1] in 'LR' and n not in('torso','pelvis','neck') else n:M.mir(m) for n,m in q.items()}
         pv={n[:-1]+SW[n[-1]]:(WW-x,y) for n,(x,y) in q.piv.items()}; p=q.like(p,pv)        # (the same body, so the same landmark table; its pivots mirrored with it)
