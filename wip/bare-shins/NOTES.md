@@ -101,4 +101,14 @@ pictures; `probe.js`, `probe2.js` are debugging aids.
 
 ## Checksums and tests
 
-See the end of this file (filled in after the full test set).
+
+
+Full test set (`bash tests/run_all.sh`, run once at the end on the build below): ALL PASSED. Suite 30 of 30 sections, 0 FAIL, no section crashed,
+flags identical to the reference; code round-trip 37 true; version check 0 false; fit checks all passed; template draft check errors [].
+
+| File | md5 |
+|---|---|
+| `template3.html` | 4c79e2341ad06ed2021ab61c626f2d87 |
+| `tests/browser/new_test.html` (the build tested and rendered) | d17d905357c1e909f158746a98e60047 |
+| `mannequin/body_pack.json` | 375b3bca0ae3d1f4189d88e664136024 |
+| 5g test build used as "before" | 09f664a7f186fbc74541a1cc2a016b12 |
