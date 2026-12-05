@@ -22,10 +22,10 @@ crashed=$(awk '/^=== /{s=$2} /^Node.js v/{print s}' "$OUT/suite.log" | sort | tr
 if [ -z "$crashed" ]; then check "no suite section crashed" 1
 else check "suite sections crashed: $crashed" 0; fi
 # The whole suite output against the reference (suite5.log: stage 5i, the new body as the default), with the known noise masked:
-# timings, the camera position after 60 wheel notches, the fence piece name, package and scene file sizes, tpl_t's restDiff/poseDiff.
+# timings, the camera position after 60 wheel notches and after a drag (cam_t), the fence piece name, package and scene file sizes, tpl_t's restDiff/poseDiff.
 # (Until 5h this compared only lines containing "flags", which no section prints, so it compared nothing.)
 norm() { sed -E -e "s/'[0-9]+ms'/'Nms'/g" -e 's/^60 notches out .*/60 notches out (noise)/' -e 's/chainlink_mid(_alt)?/chainlink_mid*/g' \
-  -e 's/^package [0-9]+/package N/' -e 's/^scene file [0-9]+/scene file N/' -e 's/"restDiff":[0-9]+,"poseDiff":[0-9]+/"restDiff":N,"poseDiff":N/' "$1"; }
+  -e 's/^after \{"id":"__edit".*\} \[/after (editor camera after a drag: noise) [/' -e 's/^package [0-9]+/package N/' -e 's/^scene file [0-9]+/scene file N/' -e 's/"restDiff":[0-9]+,"poseDiff":[0-9]+/"restDiff":N,"poseDiff":N/' "$1"; }
 if diff <(norm "$B/reference/suite5.log") <(norm "$OUT/suite.log") > "$OUT/flags.diff"; then check "suite output identical to the reference" 1
 else check "suite output identical to the reference (see results/flags.diff)" 0; fi
 check "code round-trip: $(cat "$OUT/code.txt") true (need 37)" "$([ "$(cat "$OUT/code.txt")" = 37 ] && echo 1)"

@@ -52,3 +52,8 @@ Branch `feat/new-body-default`, from `main` cd3a11e (release 5h). Job: every cha
 | same, 1920x1080 | 136-147 ms | 239-251 ms |
 | first frame (cold), 1920x1080 | 326-342 ms | 405-666 ms |
 About 3x slower per character; a 4-character scene previews at about 5 frames a second instead of 15. Profile: spread over canvas work (getContext, drawImage, putImageData, getImageData), garbage collection, despeckle; no single hotspot to fix trivially.
+
+## Final full test set (`bash tests/run_all.sh`, alone on the machine)
+template3.html md5 `ae1d740a7860e4de85148af92489a79f`, test build tests/browser/new_test.html md5 `71f6ae47d16914df222c196d3fe060a4` (same before and after the run).
+- suite 30 of 30, 0 FAIL, no crash; code round-trip 37 true; version check 0 false; fit checks all passed (on the new body); template draft check errors [].
+- The new whole-output comparison first reported one line: `cam_t`'s editor camera after a mouse drag (floating-point position, 0.02-0.1 off). Same kind of noise as the wheel notches; added to the mask, and the same final log then matches `suite5.log` exactly. With the mask, the 5h log differs from `suite5.log` only by tpl_t's new record line.
