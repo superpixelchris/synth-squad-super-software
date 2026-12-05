@@ -59,7 +59,7 @@ Act as a chief of staff: plan the work, hand each job to a sub-agent with the mo
 - Give each sub-agent a self-contained brief: point it at this file, state the job, the hard requirements (what must stay pixel-identical), what to deliver (a picture, a report) and whether it may release (usually not).
 - **Check its work yourself before reporting:** test numbers, file checksums, and look at the pictures.
 - Once per round, have a fresh reviewer that hasn't seen the work check every cast member and a spread of random looks. This caught a real defect on five cast members.
-- Sessions can be cut off (container restarts). Have long jobs keep progress notes in their branch so a successor can continue.
+- Sessions can be cut off (container restarts). Have long jobs keep progress notes in `wip/<topic>/` on their branch so a successor can continue.
 
 ## Art rules (the design doc is the authority)
 
@@ -138,7 +138,14 @@ Known noise:
 
 ## How to package and deliver a release
 
-**Pull requests and merges are Claude's job (Chris, 5 December).** Claude opens, reviews and merges every pull request into `main`, and tidies up finished branches. Chris doesn't need to. His OK is still needed on the look of anything visual before it's merged as a release.
+**Git is Claude's job (Chris, 5 December).** Chris isn't a git user and only makes the final decisions (looks, trade-offs, whether to release). Claude does all the engineering in git and GitHub by ordinary best practice and doesn't ask him about it: branches, pull requests, merges and tidying. His OK is still needed on the look of anything visual before it's merged as a release.
+
+How the repository is kept:
+- `main` is always the last release plus finished notes. Never force-push or rewrite it.
+- The session's own branch carries the current work. A sub-agent works on its own short-lived branch, and Claude merges its result into the session branch.
+- Everything goes into `main` through a pull request that Claude opens and merges. Use a merge commit; don't squash release history.
+- Findings worth keeping (notes, reports, pictures, small scripts) go into `wip/<topic>/` and are merged with the work. Abandoned code is saved there as a `.patch` file. Never leave knowledge only on a branch.
+- Once a branch is merged or its findings are saved in `wip/`, delete it. Only `main` and the live session branch should remain.
 
 1. Work on a branch (one per batch of changes). Commit as you go. Bring it into `main` through a pull request that Claude opens and merges (squash or merge commit; never rewrite `main`).
 2. Run the full test set and look at the pictures. For anything visual, show Chris a before-and-after and wait for his OK.
@@ -178,7 +185,7 @@ Known noise:
 
 - **Last release:** stage 5f (5 December): neckwear from behind, fixed at the root. Scarves, mufflers and bandanas lie as one band on the base of the neck; cords, chains, lanyards and ties aren't drawn from behind; picking a piece resets its nudge. Before that, 5e (beard block from behind), 5d and 5c. Details in `docs/STAGES.md`.
 - **Next job:** none agreed yet. Ask Chris.
-- **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings on `refactor/nape-piece`), and the symptom fix on `fix/neckwear` (replaced by 5f).
+- **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9). Chris adds them by hand, or allows Claude to create releases.
 
