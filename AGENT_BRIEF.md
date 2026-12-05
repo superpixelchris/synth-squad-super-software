@@ -56,5 +56,10 @@ One HTML tool for making pixel-art movies: characters, sets, scenes, export. The
 - Pieces made by `rig2Img` are cropped tight, so when a piece is turned the canvas smooths its outer edge (a column of blended colours along a slightly turned arm); today's arm drawings have a clear column beside them and turn crisp. (Review finding F4's dress line over a moving arm is fixed in 4h: `add:dressfit` now lies under the arms in the pack order.) Changing the blended edge would change every posed frame of the new body: the user has decided it does not matter.
 - `mannequin/checks/gate.py` compares the regular-height pack with the latest stage (5b, not released; against 4h only the ankle shade pixels of the bare foot pieces differ). Against 4g only the place of `add:dressfit` in the f/q `order` differs; against 4f or earlier also the upper-sleeve pieces (the shoulder cap).
 
+- **Two legs per body (5h).** Garments are made on the straight clad leg (`Parts.worn`), the body shows the shaped bare leg (`mann5.shin`, see
+  LANDMARKS.md "The bare shin"). Make anything worn from `p.worn(...)`, never from `p['calves..']`, or hems and shoes will follow the narrow shin.
+  In the tool, leg pieces are placed through `legQ` (the drawn stance); a leg piece read straight from `V.parts` is where the pack puts it, not
+  where it stands on this character.
+
 ## How to report back
 Say what you changed, what you measured, what you verified and how, and anything you were unsure of. Do not release unless the brief you were given says to.

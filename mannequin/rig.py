@@ -46,6 +46,9 @@ def parts_rest(body,view,height='regular',lm=None):
         return o
     off=r['off'][view]; dL,dR=off['armL'],off['armR']                    # where the limbs sit in this view (at 3/4: under the turned head)
     aL,aR=place(A,dL),place(A,dR,True); legA,legB=('legL','legR') if view=='f' else ('legN','legF')
+    # THE BARE SHIN (mann5.shin): shaped here, on this body's own rows. C keeps the legs as they were: the leg a garment is made on (Parts.clad)
+    C={legA:P[legA],legB:P[legB]}; s0=lm.knee+r.get('shin_from',M.SHIN_FROM); P=dict(P); P[legA]=M.shin(P[legA],lm,'R',start=s0)
+    P[legB]=M.shin(P[legB],lm,'L',start=s0) if view=='f' else M.shin(P[legB],lm,'L',M.SHIN_FAR,s0,clear=M.edges(P[legA],s0)[1])
     # (a belly: from the front it is a form on the trunk, made on this height's own table and hips; in any other view an empty shape. See landmarks.Parts)
     belly=(M.belly_front(lm,P['pelvis']) if view=='f' else np.zeros((H,WW),bool)) if r.get('belly') else None
     p=LMK.Parts({},lm,None,SHOULDER_R,r['slope'],r.get('breast',True),r['hand_centre'] is None,r['off'][view],belly); Yg,Xg=np.mgrid[0:H,0:WW]; hips=[]
@@ -63,6 +66,10 @@ def parts_rest(body,view,height='regular',lm=None):
         hx=PIV['knee'+s][0]; ed=M.edges(leg,HIP_Y); hr=max(hx-ed[0],ed[1]+1-hx); hips.append((hx,hr))   # the hip: a ball on the leg's centre line, inside the pelvis
         ball=(((Xg+0.5-hx)**2+(Yg+0.5-HIP_Y)**2)<=hr*hr+0.01)&(P['pelvis']|leg)
         p['thigh'+s]=th|ball; p['calf'+s]=cf; p['foot'+s]=ft
+        # the leg a garment is made on (mann5.shin: cloth falls from the knee, only skin shows the calf): cut at the same joints, kept beside the bare pieces
+        cl=C[legB if s=='R' else legA]; thc,rest,_=joint(cl,PIV['knee'+s][1],PIV['knee'+s][0]); p.clad['calf'+s],p.clad['foot'+s],_=joint(rest,PIV['ankle'+s][1],PIV['ankle'+s][0])
+        p.clad['thigh'+s]=thc|ball                                         # (a child's knee disc reaches down into its calf's first rows: its thigh piece has a clad form too)
+        assert all(not (p[k+s]&~p.clad[k+s]).any() for k in ('thigh','calf','foot')),(body,view,height,s,'the bare leg lies inside the leg a garment is made on')
     pv=P['pelvis'].copy(); lo=min(h[0] for h in hips); hi=max(h[0] for h in hips)
     keep=(Yg+0.5<HIP_Y)|((Xg+0.5>=lo)&(Xg+0.5<=hi))
     for hx,hr in hips: keep|=((Xg+0.5-hx)**2+(Yg+0.5-HIP_Y)**2)<=hr*hr+0.01                              # the pelvis's lower corners follow the hip discs, so a lifted thigh shows no square corner
