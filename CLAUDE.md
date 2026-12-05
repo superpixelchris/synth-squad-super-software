@@ -178,26 +178,22 @@ How the repository is kept:
 - **Soft edges on rotated limbs** are accepted.
 - **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view; a scarf band covers what it wraps; 5e's cut-and-heal code stays (simpler rebuild dropped).
 - **New body finish (5 December, 5g):** the pregnant belly comes forward, not out to the sides (a soft under-belly curve from the front, a plain back from behind, trousers and skirts under the bump); a held prop follows the hand's drawing at every height, on both bodies; ankles show above low shoes and trousers go over boots; 1-2 px seam dots where the new body meets a piece are closed, including between two shoes, but a hole drawn in a piece is never touched.
-- **Cast review (5 December):** bare shins keep a gap, calf and ankle shape as in Chris's drawings (still not tapered); a colour's far side at 3/4 is a step darker along its own hue, so warm blacks stay warm and whites stay white; only true greys take the cool shade.
+- **Cast review (5 December):** bare shins keep a gap, calf and ankle shape as in Chris's drawings, on every character including children (still not tapered); Roddy's jacket back stays clean (no tee strip or waist skin); bare shoulders keep their outline; a colour's far side at 3/4 is a step darker along its own hue, so warm blacks stay warm and whites stay white; only true greys take the cool shade.
 - **Neckwear from behind (5 December):** decided by the kind of piece, never measured from the front drawing: wraps show as one band on the base of the neck (a bandana's knot hangs over the collar); cords and anything that hangs in front don't show; nothing shows on Short and Teen, where the head covers the neck.
 - **Swapping a piece (4 December):** a hand nudge and colour setting belong to the piece they were made for; picking another piece resets them.
 - **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
 ## Where things stand (5 December 2026)
 
-- **Last release:** stage 5g (5 December): props sit in the hand at every height on both bodies; the pregnant belly shows from the front; small seams, shoes, ankles, tattoos and knees fixed by rule; the Fit menu has two sleeve fits. Before that, 5f (neckwear from behind), 5e, 5d and 5c. Details in `docs/STAGES.md`.
-- **Next job (Chris agreed, 5 December): finish the new body so it can become the default.** Work list, each fixed by root cause, not one by one:
-  - Done in 5g: Teen props, the pregnant belly, the Fit menu, the small defects.
-  - Cast review done (5 December, wip/cast-5g/): not ready yet. Fixing now, one round, each by cause: bare shins merge into one block (Lauren, Sophia); far-side colours of near-blacks and near-whites turn blue; Roddy's back loses the tee and skin between his jacket and arms; a top's line pokes above the far shoulder on sleeveless tops at 3/4; a missing far sneaker at 3/4 behind (random look); Darrick's feet strays; Sophia's loose hair pixel and shoulder row.
-  - Then show Chris the same cast sheet again, and make the new body the default on his OK.
+- **Last release:** stage 5h (5 December): bare shins shaped as drawn, far-side colours keep their own hue, sleeveless tops no longer poke out at the far shoulder. Before that, 5g (props in the hand, pregnant belly, small defects, Fit menu), 5f (neckwear from behind), 5e, 5d and 5c. Details in `docs/STAGES.md`.
+- **Next job (Chris agreed, 5 December): make the new body the default** for every character, as its own release, after checking that every cast preset and older saved characters load and look right on it. The cast sheets Chris signed off are in `wip/cast-5h/`.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
 - **Known, not fixed (Chris chose to leave them, 5 December):** from behind, 1-4 px notches where neck meets collar on some turned heads; the slit between the legs at 3/4 (from the agreed leg overlap); worn shade left on Timi's waistcoat when her arms go up (today's body does the same). Also: at 3/4 a prop in the far hand is drawn over that hand on both bodies; 11 single dots between hair pieces at 3/4 on some random looks.
-- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9), `release/5g-new-body-finish` (the 5g release commit on `main`). Chris adds them by hand, or allows Claude to create releases.
+- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9), `release/5g-new-body-finish` (54da824), `release/5h-cast-review` (the 5h release commit on `main`). Chris adds them by hand, or allows Claude to create releases.
 
 ## Ideas parked (later, unless Chris raises them)
 
 **New body**
-- Making the new body the default.
 - Ripped trousers.
 - Prints and painted pieces.
 - Patterned tops.
