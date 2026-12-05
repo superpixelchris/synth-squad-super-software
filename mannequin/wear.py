@@ -161,8 +161,9 @@ def belly_shade(p,body):
             y0,y1,k=U[x]; band[y1+1:,x]=True; band[y0-k+1:y0+1,x]=k>0
         else: band[mid:,x]=True
     return band&body
-def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
+def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular',far=True):
     # p: the body's parts at rest (rig.parts_rest names, L = screen left). sleeve: none, short, long
+    # far: turned, the body runs on at the far shoulder to meet the far sleeve (False: the body as it is with no sleeve to meet: see pack.py, 'bare')
     lm=p.lm; HEM=G.hems(lm)[hem]; core=p['torso']|p['pelvis']; core=core.copy(); core[HEM+1:]=False; core[:lm.shoulder]=False
     SH,PIT,piv=lm.shoulder,lm.armpit,p.piv
     body=G.grow_x(core); body[HEM+1:]=False; G.hang(body,PIT-1,HEM)                   # (it hangs from just above the armpit)
@@ -176,7 +177,7 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
     X=np.arange(WW)[None,:]; Y=np.arange(H)[:,None]; XX=np.arange(WW); nh=(nb-na+1)/2; c=(na+nb)/2+OX
     if neck!='high': body&=~neck_cut(lm,view,na,nb,neck)                                 # (the tool cuts the neck out of the one high-necked body: see neck_cut)
     P={'body':body}; group={'body':'body'}; smark=np.zeros((H,WW),bool); bmark=np.zeros((H,WW),bool)   # marks on the sleeves, marks on the body
-    if view in('q','qb'):                                                               # turned: the far shoulder runs on behind the neck to the far arm (mirrored at 3/4 behind)
+    if far and view in('q','qb'):                                                       # turned: the far shoulder runs on behind the neck to the far arm (mirrored at 3/4 behind)
         fxq=piv['shoulderR'][0] if view=='q' else WW-piv['shoulderL'][0]
         for y,toq in ((SH,int(fxq)-2),(SH+1,int(fxq))):                                    # (following the shoulder's slope: each row ends inside the one below)
             ed=M.edges(body,y)

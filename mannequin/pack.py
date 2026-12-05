@@ -102,6 +102,25 @@ def build_pack():
                 for nk in ('crew','v','deep','square','plain','sweet'): putraw('top:top+rim_'+nk,wear.neck_rim(lm,view,na,nb,nfit(nk),hb0))
                 for ck in ('open','hood'): putraw('add:collar_'+ck,wear.on_shoulders(wear.collar_art(lm,view,na,nb,ck),lm,stands[ck]))
             putraw('cut:tank',wear.tank_cut(lm,hb0,{'q':'L','qb':TANK_QB}.get(view,'LR'),na,nb))
+            # A top with no sleeves, turned. The one body per hem runs on at the far shoulder to meet the far sleeve (wear.top). With no sleeve there is
+            # nothing to meet: the run-on stood out above the bare far arm as a spur of one or two pixels. So beside the pieces the pack keeps what the
+            # tool needs to wear the same body with bare arms: 'cut', the run-on's pixels, and 'top', the body's own pixels against them as they are
+            # drawn on the body made without the run-on (its line and shade at that shoulder). The same for every hem (checked); a dress has no run-on.
+            bare=None
+            if view in('q','qb'):
+                def raw(a):
+                    a=np.asarray(a).astype(np.uint8); a=a[:,::-1] if view=='qb' else a; a=a[:,OX:OX+M.W]; ys,xs=np.where(a>0); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
+                    return [int(x0),int(y0),int(x1-x0+1),[''.join(str(v) for v in a[y,x0:x1+1]) for y in range(y0,y1+1)]]
+                def runon(hem):
+                    A=wear.top(p0,view,na,nb,'none',hem,'high','body')[0]['body']; B=wear.top(p0,view,na,nb,'none',hem,'high','body',far=False)[0]['body']
+                    c=(A>0)&(B==0); assert not ((B>0)&(A==0)).any(); pd=np.pad(c,1); nearc=np.zeros_like(c)     # (nearc: the run-on and the pixels against it)
+                    for dy in range(3):
+                        for dx_ in range(3): nearc|=pd[dy:dy+c.shape[0],dx_:dx_+c.shape[1]]
+                    return c,np.where((nearc|(A!=B))&(B>0),B,0)                               # (and wherever else the two bodies differ: on the thin small child one pixel of shade two columns away)
+                c,t=runon('hip')
+                for hem in ('crop','waist','long'):
+                    c2,t2=runon(hem); assert (c2==c).all() and (t2==t).all(),(bk,view,hem)
+                if c.any(): bare={'cut':raw(c),'top':raw(t)}
             putraw('add:dressfit',wear.dress_fit(p0,view,wear.dress(p0,view,na,nb,'knee')[0]['body']>0)); putraw('add:turtle',wear.on_shoulders(wear.turtle(lm,view,na,nb),lm,stands['turtle']))
             if p0.breast: putraw('torso+bust',wear.skin_bust(lm,view,na,nb))
             for L in ('mini','knee','long'):
@@ -137,7 +156,8 @@ def build_pack():
             sv2=lambda n:(n[:-1]+SW[n[-1]]) if view=='qb' else n
             piv={sv2(n):[round(float((WW-x if view=='qb' else x)-OX),2),round(float(y),2)] for n,(x,y) in sorted(p0.piv.items())}
             pack[bk][tv]={'order':ordk,'dx':dx,'jx':jx,'parts':parts,'cut':list(Ht.cut),'head':lm.head_top-LMK.BODIES[body].head_top,'joint':R.joint_rows(lm),'lm':lm.rows(),'piv':piv}   # (head: how far the head is below the regular-height body's of the same build)
-            if height in LMK.DRAWN: pack[bk][tv]['drawn']=1                      # a body of its own: no row map leads to it from the regular figure, so nothing drawn for an adult can be fitted to it
+            if bare: pack[bk][tv]['bare']=bare                                    # (a field of its own beside 'parts': see 'A top with no sleeves, turned')
+            if height in LMK.DRAWN: pack[bk][tv]['drawn']=1                     # a body of its own: no row map leads to it from the regular figure, so nothing drawn for an adult can be fitted to it
     return pack
 if __name__=='__main__':
     out=sys.argv[1] if len(sys.argv)>1 else M.HERE; pk=build_pack()
