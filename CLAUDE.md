@@ -98,7 +98,7 @@ Everything runs from the repository root. Build scripts use paths relative to th
 
 ### The new body (the current project)
 
-The new body (`puppet.rig2 = 1`, a "New body: on/off" button in the stage toolbar) sits beside today's hand-drawn body. It is a generated mannequin with generated clothes. Chris's original drawings are worn on it for jackets, shoes, and the cast's own tops, sleeves and trousers.
+The new body (`puppet.rig2 = 1`) sits beside the old hand-drawn body. On branch `feat/new-body-default` (not yet released) it is the default for every character: `defaultPuppet()` carries `rig2: 1`, a file with no `rig2` opens on it, and an explicit `rig2: 0` keeps the old body; the stage button reads "Old body: off/on" (see `wip/new-body-default/NOTES.md`). Before that, the button was "New body: on/off" and the old body was the default. It is a generated mannequin with generated clothes. Chris's original drawings are worn on it for jackets, shoes, and the cast's own tops, sleeves and trousers.
 
 - **Bodies:** regular, thin, big and pregnant, each at regular and short height. Short is a real body of its own.
 - **One table of rows:** each body has one landmark table (`mannequin/landmarks.py`), and no other file may contain a body row.
@@ -125,16 +125,17 @@ Needs Python 3 with Pillow and NumPy, and Node 22 with Playwright 1.63 and Chrom
 
 What the full test set checks:
 
-- the 30-section browser suite (0 FAIL, no section crashing apart from the three known ones below, and every flag identical to `tests/browser/reference/suite4.log`);
+- the 30-section browser suite (0 FAIL, no section crashing, and its whole output identical to `tests/browser/reference/suite5.log` once the known noise below is masked; until 5h this compared only lines with "flags", which no section prints, so it compared nothing);
 - the code round-trip (37 true);
 - the version check (0 false);
-- fit checks on 300 random characters and every garment on every body ("all passed");
-- the template draft check ("errors []").
+- fit checks on 300 random characters and every garment on every body ("all passed"; since the new body became the default they run on the new body);
+- the template draft check ("errors []"; it runs on the old body, the only one that wears drawn template pieces, and prints the new body's numbers for the record).
 
 Known noise:
 
 - A few back views differ by some pixels in the back of the head between two runs of the same build.
-- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package size by a few bytes, and `restDiff/poseDiff` (194/512 since stage 4f, 197/548 in the old reference) vary from the reference.
+- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package and scene file sizes by a few bytes, timings in ms, the camera after 60 wheel notches and after a drag (`cam_t`), and `restDiff/poseDiff` (194/512 on the old body) vary from the reference. `run_all.sh` masks exactly these.
+- The fit checks can report a few "middle changes between body types" faults when the machine is busy (two test runs at once): rerun them alone before believing them.
 
 ## How to package and deliver a release
 
@@ -185,11 +186,11 @@ How the repository is kept:
 
 ## Where things stand (5 December 2026)
 
-- **Last release:** stage 5h (5 December): bare shins shaped as drawn, far-side colours keep their own hue, sleeveless tops no longer poke out at the far shoulder. Before that, 5g (props in the hand, pregnant belly, small defects, Fit menu), 5f (neckwear from behind), 5e, 5d and 5c. Details in `docs/STAGES.md`.
-- **Next job (Chris agreed, 5 December): make the new body the default** for every character, as its own release, after checking that every cast preset and older saved characters load and look right on it. The cast sheets Chris signed off are in `wip/cast-5h/`.
+- **Last release:** stage 5i (5 December): the new body is the default for every character; the old body stays one click away ("Old body" button, saved with the character; a random look keeps the character's body). Before that, 5h (bare shins shaped as drawn, far-side colours keep their own hue), 5g (props in the hand, pregnant belly, small defects, Fit menu), 5f (neckwear from behind), 5e, 5d and 5c. Details in `docs/STAGES.md`.
+- **Next jobs (Chris agreed, 5 December):** (1) speed: the new body draws about 3x slower than the old one (a 4-character scene previews at about 5 frames a second instead of 15; the time is spread over canvas work, garbage collection and despeckle); (2) Spine export on the new body (it still exports the old body's pieces: its list `restItems` is taken before `rig2Items`; needs a design, since the slots change); (3) pieces drawn on the Workshop template are not worn on the new body. Notes in `wip/new-body-default/NOTES.md`. The cast sheets Chris signed off are in `wip/cast-5h/`.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
 - **Known, not fixed (Chris chose to leave them, 5 December):** from behind, 1-4 px notches where neck meets collar on some turned heads; the slit between the legs at 3/4 (from the agreed leg overlap); worn shade left on Timi's waistcoat when her arms go up (today's body does the same). Also: at 3/4 a prop in the far hand is drawn over that hand on both bodies; 11 single dots between hair pieces at 3/4 on some random looks.
-- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9), `release/5g-new-body-finish` (54da824), `release/5h-cast-review` (the 5h release commit on `main`). Chris adds them by hand, or allows Claude to create releases.
+- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9), `release/5g-new-body-finish` (54da824), `release/5h-cast-review` (cd3a11e), `release/5i-new-body-default` (the 5i release commit on `main`). Chris adds them by hand, or allows Claude to create releases.
 
 ## Ideas parked (later, unless Chris raises them)
 
