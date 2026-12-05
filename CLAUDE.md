@@ -138,7 +138,9 @@ Known noise:
 
 ## How to package and deliver a release
 
-1. Work on a branch (one per batch of changes). Commit as you go.
+**Pull requests and merges are Claude's job (Chris, 5 December).** Claude opens, reviews and merges every pull request into `main`, and tidies up finished branches. Chris doesn't need to. His OK is still needed on the look of anything visual before it's merged as a release.
+
+1. Work on a branch (one per batch of changes). Commit as you go. Bring it into `main` through a pull request that Claude opens and merges (squash or merge commit; never rewrite `main`).
 2. Run the full test set and look at the pictures. For anything visual, show Chris a before-and-after and wait for his OK.
 3. Build the release: `python3 release.py "<what changed>"`. This writes `dist/Synth Squad Super Software.html`. Then run `python3 tools/mktest.py` and check the test build matches what was tested (only the `BUILD_ID` date stamp may differ).
 4. Merge to `main`, then tag the commit, e.g. `git tag release/5c-children` and `git push --tags`. The tag is the rollback. (On 2 December this cloud session's GitHub access refused tag pushes with HTTP 403. If that happens, don't work around it: ask Chris to add the tag as a GitHub Release on that commit, and note the commit id in `docs/STAGES.md`.)
@@ -178,7 +180,7 @@ Known noise:
 - **Next job:** none agreed yet. Ask Chris.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings on `refactor/nape-piece`), and the symptom fix on `fix/neckwear` (replaced by 5f).
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
-- **Tags:** this cloud session can't push git tags. After each release Chris adds a GitHub Release on the release commit (he has done it for 5c).
+- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9). Chris adds them by hand, or allows Claude to create releases.
 
 ## Ideas parked (later, unless Chris raises them)
 
