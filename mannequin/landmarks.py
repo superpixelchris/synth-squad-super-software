@@ -128,12 +128,20 @@ class Parts(dict):
     .own_hand: the hand is the generator's own drawing (a child's), not the tool's drawn hand.  .off: how far each limb sits from its front place in this view.
     .belly: None on a body without one. On a body with a belly (the pregnant one): the shape of the belly where it is a form drawn ON the trunk in this view
     (from the front: mann5.belly_front), and an empty shape where it is not (turned, it is in the trunk's outline; from behind, hidden). A garment on the
-    hips sits under the belly; a garment over the trunk shows it by its shade."""
-    def __init__(self,parts,lm,piv=None,shoulder_r=SHOULDER_R,slope=None,breast=True,own_hand=False,off=None,belly=None):
+    hips sits under the belly; a garment over the trunk shows it by its shade.
+    .clad: the shin and foot pieces of the leg a garment is made on ('calfL', 'footL', ...): the leg as it falls from the knee. The parts themselves are the
+    bare leg, whose shin has a calf and an ankle and stands clear of the other one (mann5.shin). Read a leg for a garment with .worn(name)."""
+    def __init__(self,parts,lm,piv=None,shoulder_r=SHOULDER_R,slope=None,breast=True,own_hand=False,off=None,belly=None,clad=None):
         super().__init__(parts); self.lm=lm; self.piv=dict(piv or {}); self.shoulder_r=shoulder_r; self.slope=slope; self.breast=breast; self.own_hand=own_hand; self.off=dict(off or {}); self.belly=belly
+        self.clad=dict(clad or {})
+    def worn(self,name):
+        """the part a garment is made on: the clad leg below the knee, the part itself everywhere else"""
+        return self.clad.get(name,self[name])
     def like(self,parts,piv):
         """the same body seen another way (mirrored): other shapes and pivots, the same table and build"""
-        return Parts(parts,self.lm,piv,self.shoulder_r,self.slope,self.breast,self.own_hand,self.off,None if self.belly is None else self.belly[:,::-1].copy())
+        sw={'L':'R','R':'L'}
+        return Parts(parts,self.lm,piv,self.shoulder_r,self.slope,self.breast,self.own_hand,self.off,None if self.belly is None else self.belly[:,::-1].copy(),
+                     {n[:-1]+sw[n[-1]]:m[:,::-1].copy() for n,m in self.clad.items()})
 def check(p,head=None):
     """the table must describe the body it is used with: each part starts and ends on the row the table says"""
     import numpy as np

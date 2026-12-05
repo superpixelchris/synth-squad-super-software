@@ -40,7 +40,7 @@ def build_pack():
             p,order,art,head=view_parts(body,view,height); p0=p; lm=p0.lm                # (p0: the body's parts at rest, with its landmark table and pivots; every garment is made from them)
             img,spr=R.whole(p,order,art,head); parts={}; ordk=[]
             import wear; ins=head[:,:,3]>0
-            for m_ in p.values(): ins=ins|m_
+            for m_ in list(p.values())+list(p.clad.values()): ins=ins|m_      # (with the leg a garment is made on, not only the bare shin: a hem's line is judged against the leg it hangs on)
             wear.INSIDE=ins
             ti=order.index('torso'); bh=np.zeros_like(ins)
             for n_ in order[:ti]:

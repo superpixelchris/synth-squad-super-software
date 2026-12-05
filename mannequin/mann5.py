@@ -178,6 +178,40 @@ def render(parts,order,pairs,orient,details,head):
         if own[y,X]>=0 and order[own[y,X]]!='neck' and not line[y,X]: img[y,X]=c
     img[hm]=head[hm]
     return Image.fromarray(img,'RGBA')
+# ---------- THE BARE SHIN ----------
+# The leg in the raw art (and the child's leg drawn by rule after it) is the tool's standard TROUSER leg with skin painted on it: below the knee it falls
+# nearly straight, as cloth does, and the two legs stand two columns apart from the front and on each other when turned. A bare leg is not that shape.
+# As every original draws it (the cast pictures; today's body after its own taper pass), a bare shin stands clear of the other one and has a calf and
+# an ankle. ONE RULE, for every body, size and view (rig.parts_rest applies it on the body's own rows, after a height's rows are taken out):
+#   - The shin's own shape begins a few rows under the knee joint (adult: SHIN_FROM, where the originals' knee ends; a child: where its calf begins) and
+#     runs to the row above the foot.
+#   - The side that faces the other leg sits 2 columns in from the knee's own edge, and stays straight.
+#   - The outer side carries the calf: it starts on the knee's edge and steps in one column three times, evenly spaced (the shin's rows in four runs as
+#     equal as can be, the shorter ones first: the regular shin's 11 rows run 2, 3, 3, 3, as the originals do; under a 9-wide knee it is 7, 6, 5, 4 wide).
+#   - A run is never a single row, so a shin too short for four runs has fewer steps (a small child's: one); and no row is narrower than SHIN_MIN
+#     (outline, light, shade, outline), so a leg that reaches 4 stops there.
+#   - Turned (3/4), the near leg is seen as from the front. The far leg is seen more from its side: it sits one column in on each side of its knee, and
+#     its steps, counted up from the ankle, are on the side facing the near leg twice and then once on the far side (measured on the originals' far leg).
+#   - Bare shins never touch: the far shin always stands at least one clear column from the near one (on a thin body, whose turned legs lie further over
+#     each other, the far shin gives way).
+# Only skin is drawn this way. Cloth does not cling to the calf: every garment is still made on the leg as it falls from the knee (the 'clad' leg, kept
+# beside the bare pieces: landmarks.Parts.clad / .worn), and the foot is placed from that leg too, so feet and shoes stay where they are.
+SHIN_FROM=5; SHIN_MIN=4
+SHIN_FRONT=(0,2,'ooo'); SHIN_FAR=(1,1,'iio')      # columns in on the outer side, on the inner side (the side facing the other leg), and the side each step is on, from the ankle up
+def shin(leg,lm,inner,rule=SHIN_FRONT,start=None,clear=None):
+    # leg: one leg's shape; inner: 'R' if the side facing the other leg is its right side, else 'L'; start: the first row of the shin's own shape;
+    # clear: the column of the other shin's edge that faces this one (this shin keeps one clear column from it)
+    o=leg.copy(); start=lm.knee+SHIN_FROM if start is None else start; k=edges(leg,lm.knee); out_in,in_in,steps=rule
+    a,b=(k[0]+out_in,k[1]-in_in) if inner=='R' else (k[0]+in_in,k[1]-out_in)
+    if clear is not None: a,b=(a,min(b,clear-2)) if inner=='R' else (max(a,clear+2),b)
+    n=lm.ankle+2-start; ns=max(0,min(len(steps),n//2-1)); base,rem=divmod(n,ns+1); runs=[base]*(ns+1-rem)+[base+1]*rem
+    at={start+sum(runs[:t+1]):steps[ns-1-t] for t in range(ns)}                      # the row each step is on -> its side (the top step is the last in the list)
+    for y in range(start,lm.ankle+2):
+        if y in at and b-a+1>SHIN_MIN:
+            if (at[y]=='o')==(inner=='R'): a+=1
+            else: b-=1
+        keep=np.zeros_like(o[y]); keep[a:b+1]=True; o[y]&=keep
+    return o
 S=2                                           # at 3/4 the turned body sits 2 right, under the head and neck as the 3/4 drawing has them
 def knee_row(legraw,lm):
     # the row the raw leg marks its knee on: looked for around the knee joint, one below it if the drawing has no mark
@@ -357,7 +391,7 @@ def kid_build(body,size,lm=None,lm0=None):
         for i,ch in enumerate(rw):
             if ch!='.': hand[lm.hand_end-len(hr)+1+j,hx+i]=COL[ch]
     zero={'armL':0,'armR':0,'legL':0,'legR':0}
-    out.update(arm=A,hand=hand,off={'f':zero,'q':d},shoulder_r=r,slope=K['arm_slope'],
+    out.update(arm=A,hand=hand,off={'f':zero,'q':d},shoulder_r=r,slope=K['arm_slope'],shin_from=3,     # (shin_from: a child's calf begins three rows under its knee joint: see leg())
                jf=json.load(open(os.path.join(HERE,'raw_'+body,'info.json')))['info']['jf'],hand_centre=None,breast=False)   # (jf: the tool's own pivots for this build: it moves a thin body's limbs in itself)
     return out
 def shift_c(m,dx):                            # a shape in the body's 80-wide frame moved dx columns

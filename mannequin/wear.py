@@ -263,7 +263,7 @@ def trousers(p,length,kind='reg'):
     lm=p.lm; WAIST=lm.waistband; END=G.legs(lm)[length]; seat=hips(p).copy(); seat[:WAIST]=False; seat[lm.crotch+1:]=False; seat=G.grow_x(seat); seat[lm.crotch+1:]=False; G.hang(seat,WAIST,lm.hip)     # (the seat hangs over the top of the hip; below that the thigh's round top takes over, so a lifted leg still shows no square corner)
     if has_belly(p): seat&=~p.belly                                    # (the belly lies over the seat: see hips)
     import rig as R
-    whole={s:(p['thigh'+s]|p['calf'+s]).copy() for s in 'RL'}
+    whole={s:(p.worn('thigh'+s)|p.worn('calf'+s)).copy() for s in 'RL'}                 # (the leg cloth hangs on, not the bare shin: Parts.worn)
     for m in whole.values(): m[:WAIST]=False; m[END+1:]=False
     U=whole['R']|whole['L']; gap=np.zeros_like(U)
     for y in range(H):
@@ -311,7 +311,7 @@ def jackets(lm): return {'waist':lm.torso_end,'hip':lm.hip-1,'thigh':lm.mid_thig
 def lower(p,on_hips=False):
     U=hips(p) if on_hips else p['torso']|p['pelvis']                             # (on_hips: a garment that starts at the waistband)
     for k in p:
-        if k.startswith('thigh') or k.startswith('calf'): U=U|p[k]
+        if k.startswith('thigh') or k.startswith('calf'): U=U|p.worn(k)
     U=U.copy()
     for y in range(p.lm.crotch+1,H):                                             # below the seat a hanging garment spans both legs
         ed=M.edges(U,y)
@@ -476,7 +476,7 @@ def shoes(p):
     # a shoe is the foot let out by a pixel, up over the ankle; the sole stays on the ground line
     P={}
     for s in 'RL':
-        f=(p['foot'+s]|p['calf'+s]).copy(); f[:p.lm.ankle-(p.lm.floor-p.lm.ankle)//3]=False; P['shoe'+s]=f      # (over the ankle by a third of the foot's height: two rows on an adult, one on a child)
+        f=(p.worn('foot'+s)|p.worn('calf'+s)).copy(); f[:p.lm.ankle-(p.lm.floor-p.lm.ankle)//3]=False; P['shoe'+s]=f      # (over the ankle by a third of the foot's height: two rows on an adult, one on a child)
     U=P['shoeR']|P['shoeL']; gap=np.zeros_like(U)
     for y in range(H):
         ed=M.edges(U,y)
