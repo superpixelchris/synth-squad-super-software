@@ -184,7 +184,13 @@ How the repository is kept:
 ## Where things stand (5 December 2026)
 
 - **Last release:** stage 5f (5 December): neckwear from behind, fixed at the root. Scarves, mufflers and bandanas lie as one band on the base of the neck; cords, chains, lanyards and ties aren't drawn from behind; picking a piece resets its nudge. Before that, 5e (beard block from behind), 5d and 5c. Details in `docs/STAGES.md`.
-- **Next job:** none agreed yet. Ask Chris.
+- **Next job (Chris agreed, 5 December): finish the new body so it can become the default.** Work list, each fixed by root cause, not one by one:
+  - Teen props sit above the hand.
+  - The pregnant belly doesn't show from the front or behind.
+  - The Fit menu offers four sleeve fits (should be two).
+  - The small defects below ("Small defects from the last review"), grouped by cause.
+  - A Shed preset (no character file or four-view drawing exists; ask Chris for the source).
+  - Then show Chris all 8 cast members against his originals, and make the new body the default on his OK.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
 - **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). The tool has 7 cast presets; there is no Shed preset (never added). From behind, 1-4 px notches where neck meets collar on some turned heads.
 - **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9). Chris adds them by hand, or allows Claude to create releases.
