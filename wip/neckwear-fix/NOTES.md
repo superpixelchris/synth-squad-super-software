@@ -74,4 +74,4 @@ This conflicts with "cast unchanged except Charles". It follows directly from Ch
 - A saved character (JSON) reloads with its nudge. Reroll-one-part and the catalogue card also reset.
 
 ## Full test set
-See the final report (md5s before and after, result).
+bash tests/run_all.sh on template3.html md5 58c85d0b, test build new_test.html md5 0a940385 (the same before and after the run; differs from the build the renders were measured on only by BUILD_ID): ALL PASSED (30/30 sections, 0 FAIL, flags identical to reference, round-trip 37 true, version 0 false, fit checks all passed, draft errors []). mannequin/checks/gate.py: all entries byte-identical (pack not touched).
