@@ -21,8 +21,13 @@ check "suite: $n of 30 sections ran, $f FAIL" "$([ "$n" = 30 ] && [ "$f" = 0 ] &
 crashed=$(awk '/^=== /{s=$2} /^Node.js v/{print s}' "$OUT/suite.log" | sort | tr '\n' ' ')
 if [ -z "$crashed" ]; then check "no suite section crashed" 1
 else check "suite sections crashed: $crashed" 0; fi
-if diff <(grep -o 'flags.*' "$B/reference/suite4.log") <(grep -o 'flags.*' "$OUT/suite.log") > "$OUT/flags.diff"; then check "suite flags identical to the reference" 1
-else check "suite flags identical to the reference (see results/flags.diff)" 0; fi
+# The whole suite output against the reference (suite5.log: stage 5i, the new body as the default), with the known noise masked:
+# timings, the camera position after 60 wheel notches, the fence piece name, package and scene file sizes, tpl_t's restDiff/poseDiff.
+# (Until 5h this compared only lines containing "flags", which no section prints, so it compared nothing.)
+norm() { sed -E -e "s/'[0-9]+ms'/'Nms'/g" -e 's/^60 notches out .*/60 notches out (noise)/' -e 's/chainlink_mid(_alt)?/chainlink_mid*/g' \
+  -e 's/^package [0-9]+/package N/' -e 's/^scene file [0-9]+/scene file N/' -e 's/"restDiff":[0-9]+,"poseDiff":[0-9]+/"restDiff":N,"poseDiff":N/' "$1"; }
+if diff <(norm "$B/reference/suite5.log") <(norm "$OUT/suite.log") > "$OUT/flags.diff"; then check "suite output identical to the reference" 1
+else check "suite output identical to the reference (see results/flags.diff)" 0; fi
 check "code round-trip: $(cat "$OUT/code.txt") true (need 37)" "$([ "$(cat "$OUT/code.txt")" = 37 ] && echo 1)"
 check "version check: $(cat "$OUT/ver.txt") false (need 0)" "$([ "$(cat "$OUT/ver.txt")" = 0 ] && echo 1)"
 check "fit checks: $(tail -1 "$OUT/fit.txt")" "$(grep -q 'fit checks: all passed' "$OUT/fit.txt" && echo 1)"

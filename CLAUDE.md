@@ -98,7 +98,7 @@ Everything runs from the repository root. Build scripts use paths relative to th
 
 ### The new body (the current project)
 
-The new body (`puppet.rig2 = 1`, a "New body: on/off" button in the stage toolbar) sits beside today's hand-drawn body. It is a generated mannequin with generated clothes. Chris's original drawings are worn on it for jackets, shoes, and the cast's own tops, sleeves and trousers.
+The new body (`puppet.rig2 = 1`) sits beside the old hand-drawn body. On branch `feat/new-body-default` (not yet released) it is the default for every character: `defaultPuppet()` carries `rig2: 1`, a file with no `rig2` opens on it, and an explicit `rig2: 0` keeps the old body; the stage button reads "Old body: off/on" (see `wip/new-body-default/NOTES.md`). Before that, the button was "New body: on/off" and the old body was the default. It is a generated mannequin with generated clothes. Chris's original drawings are worn on it for jackets, shoes, and the cast's own tops, sleeves and trousers.
 
 - **Bodies:** regular, thin, big and pregnant, each at regular and short height. Short is a real body of its own.
 - **One table of rows:** each body has one landmark table (`mannequin/landmarks.py`), and no other file may contain a body row.
@@ -125,16 +125,17 @@ Needs Python 3 with Pillow and NumPy, and Node 22 with Playwright 1.63 and Chrom
 
 What the full test set checks:
 
-- the 30-section browser suite (0 FAIL, no section crashing apart from the three known ones below, and every flag identical to `tests/browser/reference/suite4.log`);
+- the 30-section browser suite (0 FAIL, no section crashing, and its whole output identical to `tests/browser/reference/suite5.log` once the known noise below is masked; until 5h this compared only lines with "flags", which no section prints, so it compared nothing);
 - the code round-trip (37 true);
 - the version check (0 false);
-- fit checks on 300 random characters and every garment on every body ("all passed");
-- the template draft check ("errors []").
+- fit checks on 300 random characters and every garment on every body ("all passed"; since the new body became the default they run on the new body);
+- the template draft check ("errors []"; it runs on the old body, the only one that wears drawn template pieces, and prints the new body's numbers for the record).
 
 Known noise:
 
 - A few back views differ by some pixels in the back of the head between two runs of the same build.
-- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package size by a few bytes, and `restDiff/poseDiff` (194/512 since stage 4f, 197/548 in the old reference) vary from the reference.
+- One random fence piece name (`chainlink_mid` / `chainlink_mid_alt`), the package and scene file sizes by a few bytes, timings in ms, the camera after 60 wheel notches, and `restDiff/poseDiff` (194/512 on the old body) vary from the reference. `run_all.sh` masks exactly these.
+- The fit checks can report a few "middle changes between body types" faults when the machine is busy (two test runs at once): rerun them alone before believing them.
 
 ## How to package and deliver a release
 
