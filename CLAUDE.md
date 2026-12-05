@@ -177,22 +177,20 @@ How the repository is kept:
 - **Children:** teen is the short thin adult body. Child is about 80 rows (3 heads) and small child about 62 rows (2.3 heads), on bodies of their own. They keep the adult head drawing, come in regular and thin builds only (no big, no pregnant), and the small child has no neck. Long hair and the hijab are allowed to be wider than a child's shoulders for now. Generated basic clothes come first, then jackets and originals.
 - **Soft edges on rotated limbs** are accepted.
 - **From behind (4 December):** no beard shows from behind; long hair hangs to the collar as long as in the front view; a scarf band covers what it wraps; 5e's cut-and-heal code stays (simpler rebuild dropped).
+- **New body finish (5 December, 5g):** the pregnant belly comes forward, not out to the sides (a soft under-belly curve from the front, a plain back from behind, trousers and skirts under the bump); a held prop follows the hand's drawing at every height, on both bodies; ankles show above low shoes and trousers go over boots; 1-2 px seam dots where the new body meets a piece are closed, including between two shoes, but a hole drawn in a piece is never touched.
 - **Neckwear from behind (5 December):** decided by the kind of piece, never measured from the front drawing: wraps show as one band on the base of the neck (a bandana's knot hangs over the collar); cords and anything that hangs in front don't show; nothing shows on Short and Teen, where the head covers the neck.
 - **Swapping a piece (4 December):** a hand nudge and colour setting belong to the piece they were made for; picking another piece resets them.
 - **Children in the tool (3 December):** jackets hidden on Child and Small child (Teen keeps them), and the sleeves then take the top's colour; children always use the new body; a plain generated child shoe with the outline as dark as the original shoe drawings; no collar, turtleneck or hood on children until drawn for child shoulders; random looks on children never pick facial hair, grey hair or make-up (hand-picking still allowed); a short, thin character counts as Teen.
 
 ## Where things stand (5 December 2026)
 
-- **Last release:** stage 5f (5 December): neckwear from behind, fixed at the root. Scarves, mufflers and bandanas lie as one band on the base of the neck; cords, chains, lanyards and ties aren't drawn from behind; picking a piece resets its nudge. Before that, 5e (beard block from behind), 5d and 5c. Details in `docs/STAGES.md`.
+- **Last release:** stage 5g (5 December): props sit in the hand at every height on both bodies; the pregnant belly shows from the front; small seams, shoes, ankles, tattoos and knees fixed by rule; the Fit menu has two sleeve fits. Before that, 5f (neckwear from behind), 5e, 5d and 5c. Details in `docs/STAGES.md`.
 - **Next job (Chris agreed, 5 December): finish the new body so it can become the default.** Work list, each fixed by root cause, not one by one:
-  - Teen props sit above the hand.
-  - The pregnant belly doesn't show from the front or behind.
-  - The Fit menu offers four sleeve fits (should be two).
-  - The small defects below ("Small defects from the last review"), grouped by cause.
-  - Then show Chris all 7 cast members against his originals, and make the new body the default on his OK.
+  - Done in 5g: Teen props, the pregnant belly, the Fit menu, the small defects.
+  - Next: show Chris all 7 cast members on the new body against his originals, then make the new body the default on his OK.
 - **Dropped:** the simpler rebuild of 5e's back-of-head code (Chris, 4 December; findings and the abandoned code in `wip/nape-piece/`), and the symptom fix for neckwear (replaced by 5f; in `wip/neckwear-fix/`).
-- **Known, not fixed:** Teen (short body) props sit above the hand (the short body's known fault, as in 5b). From behind, 1-4 px notches where neck meets collar on some turned heads.
-- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9). Chris adds them by hand, or allows Claude to create releases.
+- **Known, not fixed (Chris chose to leave them, 5 December):** from behind, 1-4 px notches where neck meets collar on some turned heads; the slit between the legs at 3/4 (from the agreed leg overlap); worn shade left on Timi's waistcoat when her arms go up (today's body does the same). Also: at 3/4 a prop in the far hand is drawn over that hand on both bodies; 11 single dots between hair pieces at 3/4 on some random looks.
+- **Tags:** this cloud session can't push git tags, and creating a GitHub Release from here was refused (5 December). Still missing: `release/5d-nape-band` (de6f382), `release/5e-beard-back` (fab1eec), `release/5f-neckwear-back` (f2df3d9), `release/5g-new-body-finish` (the 5g release commit on `main`). Chris adds them by hand, or allows Claude to create releases.
 
 ## Ideas parked (later, unless Chris raises them)
 
@@ -204,17 +202,9 @@ How the repository is kept:
 - Drawn back art for busty tops and cast tees.
 - Roddy's collar pixels.
 - Two shoe pairs a pixel off-centre from behind.
-- The Fit menu still lists four sleeve fits (should be two).
-- The pregnant belly doesn't show from the front or behind.
 
-**Small defects from the last review**
-- Small holes: Roddy's cuffs, Darrick's collar, Sophia's hair at the shoulder (and a few hairline dots through a scarf under her long hair), between the legs on Charles and Timi.
-- A detached shoe under a maxi skirt on a raised knee.
-- A waistcoat edge outside a sleeve.
-- A hightop collar beside a trouser hem.
-- Worn-drawing shade left behind when Timi raises her arms.
-- A straight cut edge on trouser legs from behind at a deep knee bend.
-- A faint skin fringe at the shoe sole when posed.
+**Small defects left (Chris chose to leave them, 5 December)**
+- The slit between the legs at 3/4; worn shade on Timi's waistcoat with raised arms; neck notches from behind (see Where things stand).
 
 **Wider tool**
 - DaVinci Resolve timeline export.
