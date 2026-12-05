@@ -1864,7 +1864,7 @@ function slvRandom() {                                          // after a rando
   const u = slotById('usleeve'), l = slotById('lsleeve'); if (!u || !l) return; if (!u.smod) slvMigratePuppet(puppet); const m = { ...SLV_DEFAULT, ...u.smod };
   const pick = (opts) => { let t = Math.random() * opts.reduce((a, o) => a + o[1], 0); for (const o of opts) if ((t -= o[1]) <= 0) return o[0]; return opts[0][0]; };
   if (jacketOn() && u.link === 'jacket') return;   // (a jacket's own sleeves)
-  if (m.len !== 'none') { m.fit = pick([['regular', 6], ['fitted', 2], ['baggy', 1]]);
+  if (m.len !== 'none') { m.fit = pick([['regular', 8], ['baggy', 1]]);
     m.end = m.end === 'roll' ? 'roll' : m.len === 'long' ? pick([[null, 4], ['cuff', 3], ['rib', 1]]) : m.len === '34' ? pick([[null, 3], ['roll', 2], ['cuff', 1]]) : pick([[null, 6], ['cuff', 1]]);
     m.print = Math.random() < 0.08 ? 'stripes' : null; }
   slvApply(u, l, m); }
@@ -1876,6 +1876,7 @@ const SLV_FITS = { regular: ['Full', 'Plain', 'Regular'], fitted: ['Fitted', 'Pl
 const SLV_LENS = [['none', 'Sleeveless'], ['short', 'Short'], ['elbow', 'Elbow'], ['34', '3/4'], ['long', 'Long']];
 const SLV_ENDS = [[null, 'Plain hem'], ['cuff', 'Cuff'], ['rib', 'Ribbed cuff'], ['roll', 'Rolled up'], ['shirt', 'Shirt cuff'], ['buttons', 'Cuff buttons']];
 const SLV_PRINTS = [[null, 'None'], ['stripes', 'Stripes']];
+const SLV_MENU_FITS = ['regular', 'baggy'], slvMenuFit = (f) => f === 'baggy' ? 'baggy' : 'regular';   // the Fit menu offers regular and baggy only; a saved 'fitted' or 'tailored' keeps its art (so cast and old saves look the same) and shows as regular, as the new body already draws it
 const SLV_DEFAULT = { fit: 'regular', len: 'short', end: null, print: null };
 const SLV_UP = { 'Full': ['regular'], 'Fitted': ['fitted'], 'Suit': ['tailored'], 'Coat': ['tailored'], 'Rolled short': ['regular', 'short', 'roll'], 'Frank suit': ['tailored'], 'Shed tee': ['regular', 'short'],
   'Frank shirt': ['regular'], 'Shed shirt': ['regular'], 'Lauren tee': ['regular'], 'Darrick suit': ['tailored'] };
@@ -18672,9 +18673,9 @@ function crSection(sec) {
     const u = slotById('usleeve'), l = slotById('lsleeve'); if (!u.smod) slvMigratePuppet(puppet); const cur = { ...SLV_DEFAULT, ...u.smod }, Z = slvZoom();
     head('Sleeves', isTankTop() && !jacketOn() ? el('span', { className: 'hint', textContent: 'this top never has sleeves' }) : u.link === 'jacket' && jacketOn() ? el('span', { className: 'hint', textContent: "the jacket's sleeves" }) : null);
     const row = (lbl, key, opts, show = true) => { if (!show) return; box.append(el('div', { className: 'hint', style: 'margin:6px 0 2px', textContent: lbl })); const g = grid();
-      for (const [v, name] of opts) tt(g, name, (cur[key] || null) === v, () => slvApply(u, l, { ...cur, [key]: v, ...(key === 'len' && !['long', '34'].includes(v) && ['shirt', 'buttons'].includes(cur.end) ? { end: null } : {}) }), { area: Z, bare: true }); };
+      for (const [v, name] of opts) tt(g, name, (key === 'fit' ? slvMenuFit(cur.fit) : (cur[key] || null)) === v, () => slvApply(u, l, { ...cur, [key]: v, ...(key === 'len' && !['long', '34'].includes(v) && ['shirt', 'buttons'].includes(cur.end) ? { end: null } : {}) }), { area: Z, bare: true }); };
     row('Length', 'len', SLV_LENS);
-    row('Fit', 'fit', Object.entries(SLV_FITS).map(([k, v]) => [k, v[2]]), cur.len !== 'none');
+    row('Fit', 'fit', SLV_MENU_FITS.map(k => [k, SLV_FITS[k][2]]), cur.len !== 'none');
     row('Cuff', 'end', [...SLV_ENDS.filter(([k]) => cur.len === 'long' || cur.len === '34' || !['shirt', 'buttons'].includes(k)), ...upOpts('sleeve', 'end')], cur.len !== 'none');   // (a shirt cuff or cuff buttons only go on a forearm)
     row('Print', 'print', [...SLV_PRINTS, ...upOpts('sleeve', 'print')], cur.len !== 'none');
     box.append(el('button', { textContent: '+ Your own sleeve piece…', title: 'Draw a piece on a template and add it', onclick: () => upDialog('sleeve') }));
