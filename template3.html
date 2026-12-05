@@ -551,7 +551,7 @@
       <button id="turnDraw" title="Draw the piece you pick as it looks in this view (turn first: Q / E)" aria-label="Draw this view">✎ Draw view</button>
       <button id="turnSheet" title="Download all four views side by side: a reference to draw the real views from" aria-label="Download the turnaround">⬇ 4 views</button>
       <span class="spacer"></span>
-      <button id="body2Btn" aria-pressed="false" title="Switch this character between today's body (off) and the new body (on). Saved with the character">New body: off</button>
+      <button id="body2Btn" aria-pressed="false" title="Every character is on the new body. Switch this one to the old hand-drawn body (on) or back to the new body (off). Saved with the character">Old body: off</button>
       <button id="poseBtn" class="ws-only tpl-only" title="Test the rig: joint pivots and which arm / leg is in front (poses and animations are made in 🦴 Moves)">🦴 Rig</button>
       <button id="stageOnlyBtn" title="Hide the side panels so the stage fills the window (F)">⛶ Stage only</button>
     </div>
@@ -1287,7 +1287,7 @@ function download(name, blob) {
 function defaultPuppet() {
   return { version: 57, app: 'pixel-puppet-rigger', name: 'My Character', w: 80, h: 128, bg: '#1b1b2f', bobOn: true,
            head: [26, 13], expression: 'neutral', slots: clone(DEFAULT_RIG.slots), nudge: clone(DEFAULT_RIG.nudge),
-           custom: {}, sheetOverrides: {}, sheetPatches: {}, pivots: {}, sides: {}, body: 'regular', height: 'regular', mouths: 'standard', anims: {}, view: 'front', wardrobe: [] };
+           custom: {}, sheetOverrides: {}, sheetPatches: {}, pivots: {}, sides: {}, body: 'regular', height: 'regular', mouths: 'standard', anims: {}, view: 'front', wardrobe: [], rig2: 1 };   // rig2: every character starts on the new body (the old body is a per-character choice: the Old body button)
 }
 let puppet = defaultPuppet();
 const sheetImgs = {};        // sheet key -> canvas
@@ -2874,7 +2874,7 @@ function tplRegion(body) {                                     // which bone own
   const k = BODY_TYPES.includes(body) ? body : 'regular'; if (TPL_REG[k]) return TPL_REG[k];
   const W = 80, H = 128, lab = new Int16Array(W * H), keep = { puppet, EXPORTING, restItems, pose: POSE.on }, cv = makeCanvas(W, H), g = cv.getContext('2d'), sc = makeCanvas(W, H), sg = sc.getContext('2d'), BI = tplBoneIdx();
   let mann = null;
-  try { puppet = Object.assign(defaultPuppet(), { body: k }); for (const sl of puppet.slots) if (['hair', 'hairback', 'hat', 'glasses', 'beard', 'mustache', 'neckwear', 'nosering', 'tattoo'].includes(sl.id)) sl.vis = false;   /* a plain body to draw on */
+  try { puppet = Object.assign(defaultPuppet(), { body: k, rig2: 0 }); for (const sl of puppet.slots) if (['hair', 'hairback', 'hat', 'glasses', 'beard', 'mustache', 'neckwear', 'nosering', 'tattoo'].includes(sl.id)) sl.vis = false;   /* a plain body to draw on */
     for (const id of ['uarm', 'larm']) { const s = puppet.slots.find(q => q.id === id), i = s ? assetList(s.cat).findIndex(a => a && a.n === BODY_ARMS[k]) : -1; if (s && i >= 0) s.a = i; }
     EXPORTING = true; POSE.on = false; drawPuppet(g); const items = restItems.filter(it => !it.lost && it.img), arm = it => /^arm/.test(boneOf(it, items)), capY = Math.round(jointRest('armR_u')[1] + 3);
     for (const it of [...items, ...items.filter(arm).map(it => ({ ...it, cap: true }))]) { const bi = BI[boneOf(it, items)];   /* in drawing order; then each arm owns its shoulder cap (above the armpit it turns with the arm) */ if (!bi) continue; sg.clearRect(0, 0, W, H); sg.save(); const { img, x, y, flip, clip } = it;
@@ -2936,7 +2936,7 @@ function tplTemplate(body) {                                   // the blank body
   for (let i = 0; i < W * H; i++) if (R.lab[i]) { g.fillStyle = colOf(BONES[R.lab[i] - 1][0]) + '66'; g.fillRect((i % W) * S, ((i / W) | 0) * S, S, S); }
   g.globalAlpha = 0.55; g.drawImage(R.mann, 0, 0, W * S, H * S); g.globalAlpha = 1; g.strokeStyle = '#ffffff22';
   for (let x = 0; x <= W; x += 8) { g.beginPath(); g.moveTo(x * S, 0); g.lineTo(x * S, H * S); g.stroke(); } for (let y = 0; y <= H; y += 8) { g.beginPath(); g.moveTo(0, y * S); g.lineTo(W * S, y * S); g.stroke(); }
-  const keep = puppet; let J = {}; try { puppet = Object.assign(defaultPuppet(), { body }); for (const [b] of BONES) J[b] = jointRest(b); } finally { puppet = keep; }
+  const keep = puppet; let J = {}; try { puppet = Object.assign(defaultPuppet(), { body, rig2: 0 }); for (const [b] of BONES) J[b] = jointRest(b); } finally { puppet = keep; }
   g.font = 'bold 22px sans-serif'; for (const [b, [x, y]] of Object.entries(J)) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x * S, y * S, 7, 0, 7); g.fill(); g.fillStyle = '#000'; g.beginPath(); g.arc(x * S, y * S, 3, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText(b, x * S + 10, y * S - 6); }
   g.fillStyle = '#fff'; g.font = 'bold 26px sans-serif'; g.fillText(`${body} body · draw at 80×128, in place`, 16, 34);
   return { t, gd };
@@ -8746,7 +8746,7 @@ function renderAdvanced() {
   sliderRow(g, 'Dark shadow & outline', () => SETTINGS.shadeDark, v => SETTINGS.shadeDark = v, 20, 90, 1, '%');
   sliderRow(g, 'Highlight (lit edges)', () => SETTINGS.shadeHi ?? 35, v => SETTINGS.shadeHi = v, 0, 80, 1, '%');
   sliderRow(g, 'Shade colour shift', () => SETTINGS.shadeShift ?? 100, v => SETTINGS.shadeShift = v, 0, 150, 5, '%', 'How far a shade\'s hue moves as it darkens, following the palette\'s ramps (yellow to amber, green to teal, red to plum). 0 = the same colour, only darker');
-  sliderRow(g, 'New body (in progress)', () => puppet.rig2 ? 1 : 0, v => { setRig2(!!v); renderAll(); }, 0, 1, 1, '', '1 = this character uses the new body: the bare mannequin made for the rig, in all four views. It wears a top, trousers or a skirt, and a jacket made from the body, in the colours and lengths of what the character has on, and shoes; details are not built for it yet. Hair, face and hands are today\'s. 0 = today\'s body. Saved with the character. The same switch is the New body button above the stage');
+  sliderRow(g, 'Old body', () => puppet.rig2 ? 0 : 1, v => { setRig2(!v); renderAll(); }, 0, 1, 1, '', '0 = this character uses the new body (every character starts on it): the body made for the rig, in all four views, wearing clothes made from the body and the original drawings of jackets, shoes and the cast\'s own clothes. 1 = the old hand-drawn body. Children are made on the new body only. Saved with the character. The same switch is the Old body button above the stage');
   sliderRow(g, 'Tapered limbs', () => SETTINGS.limbTaper ?? 1, v => SETTINGS.limbTaper = v, 0, 1, 1, '', '1 = arms narrow a pixel at the wrist and legs at the ankle (sleeves and trouser legs follow; wide ones hang straight), and from the front a pixel of each arm is tucked behind the body so the chest is as wide as at 3/4; 0 = straight limbs');
   sliderRow(g, 'Light from the top left', () => SETTINGS.lightPass ?? 2, v => SETTINGS.lightPass = v, 0, 2, 1, '', '0 = off; 1 = a line of shade under whatever overhangs (chin, fringe, sleeve ends, hems); 2 = that, and each part shaded down its right side. The light mirrors when a figure faces the other way');
   sliderRow(g, 'Softer lines inside the figure', () => SETTINGS.innerLines ?? 50, v => SETTINGS.innerLines = v, 0, 100, 5, '%', 'Lines inside the figure (seams, pockets, where a sleeve lies on the body) are lightened by this much; the outer outline keeps its full strength');
@@ -8872,12 +8872,12 @@ async function applyPuppet(obj) {
     sheetOverrides: (obj.sheetOverrides && typeof obj.sheetOverrides === 'object') ? obj.sheetOverrides : {},
     sheetPatches: (obj.sheetPatches && typeof obj.sheetPatches === 'object') ? obj.sheetPatches : {},
     artOwner: typeof obj.artOwner === 'string' ? obj.artOwner : undefined,
-    rig2: obj.rig2 ? 1 : undefined,                        // (the new body, in progress)
+    rig2: obj.rig2 === 0 || obj.rig2 === false ? 0 : 1,   // the new body unless the file chose the old one (0); a file from before the new body has no rig2 and opens on it
     pivots: (obj.pivots && typeof obj.pivots === 'object') ? obj.pivots : {},
     sides: (obj.sides && typeof obj.sides === 'object') ? obj.sides : {},
     preset: typeof obj.preset === 'string' ? obj.preset : undefined,
     body: BODY_TYPES.includes(obj.body) ? obj.body : 'regular',
-    height: HEIGHTS.includes(obj.height) || (DRAWN_SIZES.includes(obj.height) && obj.rig2) ? obj.height : 'regular',   // (a child size is kept only with the new body on: today's body has none)
+    height: HEIGHTS.includes(obj.height) || (DRAWN_SIZES.includes(obj.height) && !(obj.rig2 === 0 || obj.rig2 === false)) ? obj.height : 'regular',   // (a child size is kept only with the new body on: today's body has none)
     mouths: MOUTH_FAMS[obj.mouths] ? obj.mouths : 'standard',
     anims: (obj.anims && typeof obj.anims === 'object') ? obj.anims : {},
     poses: (obj.poses && typeof obj.poses === 'object') ? obj.poses : {},
@@ -9797,7 +9797,7 @@ async function runArtCheck() {
   // 3) fit at rest: arm skin showing past the sleeve edge, for each body type
   const saved = puppet; await new Promise(r => setTimeout(r, 0));
   try {
-    puppet = defaultPuppet();
+    puppet = Object.assign(defaultPuppet(), { rig2: 0 });   // (today's arm and sleeve drawings, judged on the old body they were drawn for)
     const mask = (ids, sd) => { const c = makeCanvas(puppet.w, puppet.h), x = c.getContext('2d');
       RENDER_FILTER = it => ids.includes(it.slot.id) && it.side === sd; try { drawPuppet(x); } finally { RENDER_FILTER = null; }
       return x.getImageData(0, 0, c.width, c.height).data; };
@@ -18968,10 +18968,10 @@ function crJumpTo(slotId) {                                          // clicking
 }
 let RENDER_HOLD = 0, RENDER_PENDING = false;
 function withRenderHold(f) { RENDER_HOLD++; try { return f(); } finally { if (--RENDER_HOLD === 0 && RENDER_PENDING) { RENDER_PENDING = false; renderAll(); } } }   // (one interface rebuild at the end, however many steps asked for one)
-function syncBody2Btn() {                                       // the New body button always shows this character's switch (puppet.rig2)
-  const b = $('body2Btn'); if (!b) return; const on = !!(puppet && puppet.rig2);
-  b.textContent = 'New body: ' + (on ? 'on' : 'off'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  const kid = on && kidSize(); b.disabled = kid; b.title = kid ? 'Children are made on the new body only, so it stays on. Choose an adult size to switch it off' : "Switch this character between today's body (off) and the new body (on). Saved with the character";
+function syncBody2Btn() {                                       // the Old body button always shows this character's switch (puppet.rig2; the new body is normal, so the button lights up only for the old one)
+  const b = $('body2Btn'); if (!b) return; const on = !!(puppet && puppet.rig2), old = !on;
+  b.textContent = 'Old body: ' + (old ? 'on' : 'off'); b.classList.toggle('on', old); b.setAttribute('aria-pressed', old ? 'true' : 'false');
+  const kid = on && kidSize(); b.disabled = kid; b.title = kid ? 'Children are made on the new body only, so the old body is not available. Choose an adult size to use it' : "Every character is on the new body. Switch this one to the old hand-drawn body (on) or back to the new body (off). Saved with the character";
 }
 function renderAll() {
   if (RENDER_HOLD) { RENDER_PENDING = true; return; }
