@@ -1,5 +1,5 @@
-// tank top with and without a jacket: which sleeve pieces today's body lays out, and what the new body wears
+// a tattoo under a made sleeve: how many tattoo pixels show, with a long sleeve, on today's body and the new one (seed 71's look, tank cut taken off)
 const out = {};
-for (const jk of [1, 0]) for (const r of [0, 1]) { await HH.who(ARGS.who, { rig2: r }); if (!jk) { slotById('jacket').vis = false; renderAll(); await new Promise(q => setTimeout(q, 30)); }
-  const o = HH.owners('q', null); out['jacket' + jk + '_rig2' + r] = o.names.filter(n => /sleeve|uarm|jkt|jacket/.test(n)).join(' ') + ' | us.link=' + slotById('usleeve').link + ' us.vis=' + slotById('usleeve').vis + ' tank=' + isTankTop(); }
+for (const r of [0, 1]) { await HH.who(563249, { rig2: r }); const tp = slotById('top'); if (ARGS && ARGS.untank) { tp.mod = { ...tp.mod, shape: null }; renderAll(); await new Promise(q => setTimeout(q, 30)); }
+  for (const v of ['q', 'f', 'qb', 'b']) { const o = HH.owners(v, null), ti = o.names.map((n, i) => n === 'tattoo' ? i : -1).filter(i => i >= 0); let n = 0; for (const x of o.own) if (ti.includes(x)) n++; out['rig2' + r + '_' + v] = n; } out['tank' + r] = isTankTop(); }
 return out;
