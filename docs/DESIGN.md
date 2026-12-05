@@ -36,7 +36,7 @@ Build from parts: body type (thin, regular, big, pregnant), head, hair, face, to
 
 Cast | 
 
-Named characters saved as presets: Frank, Roddy, Lauren, Darrick, Sophia, Charles, Timi, Shed. Import and export of cast files
+Named characters saved as presets: Frank, Roddy, Lauren, Darrick, Sophia, Charles, Timi. (Shed is not a character: it is an alternate costume for Roddy, Frank, Charles, Timi and Lauren; Chris, 5 December 2026.) Import and export of cast files
 |  | 
 
 Randomizer | 
