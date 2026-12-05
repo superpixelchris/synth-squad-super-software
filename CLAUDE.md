@@ -29,6 +29,7 @@ Two standing requirements:
 - **No patches.** Fix problems at the source, from first principles. Never add a special case for one character.
 - **Measure by program, never by eye.** Compare pixel rows and counts of before and after before deciding anything.
 - **"VERY close to the originals, but err on the side of simple."** Where a garment's character lives in hand-drawn detail, wear Chris's original drawing on the new body; don't rebuild it from rules. Generated jackets were rejected as "too simplified and flat" for this reason.
+- **Find the root cause before fixing (Chris, 5 December).** When the same kind of defect keeps reappearing with new triggers, stop fixing symptoms: work out from first principles why it happens and replace the heuristics with one simple rule. Don't run round after round of fixes and reviews on one problem.
 - **Test in proportion to the change.** A small fix gets a quick check. A character or body change gets the full test set (see below). Look at the pictures as well as the numbers.
 - **Test everything before handing anything over.** Check the delivered file is the one that was tested.
 - **No silent regressions.** If something that worked is now broken, say so plainly.
