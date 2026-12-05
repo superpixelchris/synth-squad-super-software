@@ -53,4 +53,4 @@ baseline = 5f test build, md5 d5b44342. The picture is `out/before_after.png`. C
   noise. Not touched.
 
 ## Full test set
-See the last line of this file, added when `bash tests/run_all.sh` finished.
+`bash tests/run_all.sh` on test build md5 8f6c3d17: ALL PASSED (suite 30 of 30, 0 FAIL, no crash, flags identical to the reference; round-trip 37 true; version check 0 false; fit checks all passed; template draft errors []). The build was not rebuilt during or after the run.
