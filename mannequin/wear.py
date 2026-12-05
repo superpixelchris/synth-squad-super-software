@@ -161,8 +161,9 @@ def belly_shade(p,body):
             y0,y1,k=U[x]; band[y1+1:,x]=True; band[y0-k+1:y0+1,x]=k>0
         else: band[mid:,x]=True
     return band&body
-def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
+def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular',far=True):
     # p: the body's parts at rest (rig.parts_rest names, L = screen left). sleeve: none, short, long
+    # far: turned, the body runs on at the far shoulder to meet the far sleeve (False: the body as it is with no sleeve to meet: see pack.py, 'bare')
     lm=p.lm; HEM=G.hems(lm)[hem]; core=p['torso']|p['pelvis']; core=core.copy(); core[HEM+1:]=False; core[:lm.shoulder]=False
     SH,PIT,piv=lm.shoulder,lm.armpit,p.piv
     body=G.grow_x(core); body[HEM+1:]=False; G.hang(body,PIT-1,HEM)                   # (it hangs from just above the armpit)
@@ -176,7 +177,7 @@ def top(p,view,na,nb,sleeve,hem='hip',neck='v',only=None,sfit='regular'):
     X=np.arange(WW)[None,:]; Y=np.arange(H)[:,None]; XX=np.arange(WW); nh=(nb-na+1)/2; c=(na+nb)/2+OX
     if neck!='high': body&=~neck_cut(lm,view,na,nb,neck)                                 # (the tool cuts the neck out of the one high-necked body: see neck_cut)
     P={'body':body}; group={'body':'body'}; smark=np.zeros((H,WW),bool); bmark=np.zeros((H,WW),bool)   # marks on the sleeves, marks on the body
-    if view in('q','qb'):                                                               # turned: the far shoulder runs on behind the neck to the far arm (mirrored at 3/4 behind)
+    if far and view in('q','qb'):                                                       # turned: the far shoulder runs on behind the neck to the far arm (mirrored at 3/4 behind)
         fxq=piv['shoulderR'][0] if view=='q' else WW-piv['shoulderL'][0]
         for y,toq in ((SH,int(fxq)-2),(SH+1,int(fxq))):                                    # (following the shoulder's slope: each row ends inside the one below)
             ed=M.edges(body,y)
@@ -263,7 +264,7 @@ def trousers(p,length,kind='reg'):
     lm=p.lm; WAIST=lm.waistband; END=G.legs(lm)[length]; seat=hips(p).copy(); seat[:WAIST]=False; seat[lm.crotch+1:]=False; seat=G.grow_x(seat); seat[lm.crotch+1:]=False; G.hang(seat,WAIST,lm.hip)     # (the seat hangs over the top of the hip; below that the thigh's round top takes over, so a lifted leg still shows no square corner)
     if has_belly(p): seat&=~p.belly                                    # (the belly lies over the seat: see hips)
     import rig as R
-    whole={s:(p['thigh'+s]|p['calf'+s]).copy() for s in 'RL'}
+    whole={s:(p.worn('thigh'+s)|p.worn('calf'+s)).copy() for s in 'RL'}                 # (the leg cloth hangs on, not the bare shin: Parts.worn)
     for m in whole.values(): m[:WAIST]=False; m[END+1:]=False
     U=whole['R']|whole['L']; gap=np.zeros_like(U)
     for y in range(H):
@@ -311,7 +312,7 @@ def jackets(lm): return {'waist':lm.torso_end,'hip':lm.hip-1,'thigh':lm.mid_thig
 def lower(p,on_hips=False):
     U=hips(p) if on_hips else p['torso']|p['pelvis']                             # (on_hips: a garment that starts at the waistband)
     for k in p:
-        if k.startswith('thigh') or k.startswith('calf'): U=U|p[k]
+        if k.startswith('thigh') or k.startswith('calf'): U=U|p.worn(k)
     U=U.copy()
     for y in range(p.lm.crotch+1,H):                                             # below the seat a hanging garment spans both legs
         ed=M.edges(U,y)
@@ -476,7 +477,7 @@ def shoes(p):
     # a shoe is the foot let out by a pixel, up over the ankle; the sole stays on the ground line
     P={}
     for s in 'RL':
-        f=(p['foot'+s]|p['calf'+s]).copy(); f[:p.lm.ankle-(p.lm.floor-p.lm.ankle)//3]=False; P['shoe'+s]=f      # (over the ankle by a third of the foot's height: two rows on an adult, one on a child)
+        f=(p.worn('foot'+s)|p.worn('calf'+s)).copy(); f[:p.lm.ankle-(p.lm.floor-p.lm.ankle)//3]=False; P['shoe'+s]=f      # (over the ankle by a third of the foot's height: two rows on an adult, one on a child)
     U=P['shoeR']|P['shoeL']; gap=np.zeros_like(U)
     for y in range(H):
         ed=M.edges(U,y)
