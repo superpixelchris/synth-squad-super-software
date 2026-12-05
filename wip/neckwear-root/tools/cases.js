@@ -50,6 +50,12 @@ if (part === 'nk') {   // every neckwear piece on a few collars and jackets, Reg
     puppet = defaultPuppet(); if (z !== 'regular') setSize(z, true); put('top', t); if (j) put('jacket', j); put('neckwear', w); if (bald) { put('hair', null); slotById('hairback').vis = false; }
     for (const r2 of [0, 1]) { puppet.rig2 = r2; await settle(); await snap(`nk_${w}_${t}_${j || 'none'}_${z}_${bald ? 'bald' : 'hair'}_${r2}`.replace(/ /g, ''), ARG.all ? ALL : BACK); } }
 }
+if (part === 'show') {   // the looks on the before-and-after sheet: every neckwear kind on a plain figure (tee, and a turtle neck), and the cast cases
+  const pickIt = (id, n) => { const s = slotById(id), i = idx(s.cat, n); if (typeof pickPiece === 'function') pickPiece(s, i); else { s.a = i; s.vis = true; } afterPick(s); };
+  for (const w of ['Scarf', 'Muffler', 'Bandana', 'Chain', 'Necklace', 'Pendant', 'Choker', 'Lanyard', 'Stethoscope', 'Tie', 'Braces']) for (const t of ['Tee', 'Mockneck']) {
+    puppet = defaultPuppet(); put('top', t); put('neckwear', w); put('hair', null); slotById('hairback').vis = false; put('hat', null); puppet.rig2 = 1; await settle(); await snap(`show_${w}_${t}`, ALL); }
+  for (const [who, w] of [['Charles', null], ['Timi', null], ['Sophia', 'Necklace'], ['Sophia', 'Lanyard'], ['Roddy', 'Muffler'], ['Roddy', null]]) { await loadP(who); if (w) pickIt('neckwear', w); puppet.rig2 = 0; await settle(); await snap(`show_${who}_${w || 'own'}`, ALL); }
+}
 if (part === 'kids') {
   for (const z of ['child', 'small']) for (let i = 0; i < 12; i++) { seeded(5000 + i * 13); puppet = defaultPuppet(); setSize(z, true); setBody(i % 2 ? 'thin' : 'regular', true); try { randomizeLook(); } catch (e) { errs.push('kid' + e.message); } Math.random = R0;
     put('neckwear', ['Muffler', 'Scarf', 'Bandana', 'Chain'][i % 4]); puppet.rig2 = 1; await settle(); await snap(`kid_${z}_${i}`, ALL); }

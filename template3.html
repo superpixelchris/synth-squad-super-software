@@ -3289,7 +3289,9 @@ function viewCollarBack(out) {                                      // the neck 
   const kidWear = rig2On() && !TPL_RAW && !!rig2View('back').drawn;   // (a child's body wears no drawing made for an adult (rig2Items): what goes round the neck is left off it)
   // the base of the neck: the collar line, or where there is none to rise, the top of the shoulders. A wrap's band lies on it.
   const tor = out.find(it => it.slot.id === 'torso' && it.img && !it.lost && !it.side), base = rises ? yc : wr && tor && !kidWear ? topAt(tor) : null; if (base === null) return out;
-  const wrap = kidWear ? null : wr, bandTop = wrap ? base - (wrap.wrap === 'knot' ? 5 : 4) : 0;
+  // (a head sunk between the shoulders, as on the short body, lies over that many rows of the neck: a band whose rows round the neck are all under it isn't seen)
+  const rows = wr && wr.wrap === 'knot' ? 3 : 4, wrap = kidWear || hSink(base) >= rows ? null : wr, bandTop = base - rows;   // (its bottom row on the base of the neck; a bandana's knot hangs below it, over the collar)
+  if (!rises && !wrap) return out;
   let rise = null; if (rises) { const Pg = viewPalette(viewPix(gar).d), w = nx1 - nx0 + 3, c = makeCanvas(w, 2), g = c.getContext('2d'), rgb = q => `rgb(${q[0]},${q[1]},${q[2]})`;
     g.fillStyle = rgb(Pg.dark); g.fillRect(1, 0, w - 2, 1); g.fillRect(0, 1, w, 1); g.fillStyle = rgb(Pg.mid); g.fillRect(1, 1, w - 2, 1);
     rise = { ...gar, img: c, x: nx0 - 1, y: yc - 2, flip: false, clip: null, sway: undefined, as: { ...(gar.as || {}), va: undefined } }; }
@@ -3318,7 +3320,7 @@ function viewCollarBack(out) {                                      // the neck 
   // a wrap's band: on the base of the neck, over the collar. It covers what it is wound round on its rows: the neck, its own thickness proud each side (a scarf
   // 3, a bandana 1), and never less than 1 proud of the nape it took from the back of the head (a head that sits low on a high collar is wider than the neck there)
   let band = null; if (wrap) { const pad = wrap.wrap === 'knot' ? 1 : 3, NC = (out.find(it => it.hb && it.napeCut) || {}).napeCut; let L = nx0 - pad, R = nx1 + pad;
-    if (NC) for (let Y = Math.max(bandTop, NC.y); Y < Math.min(bandTop + (wrap.wrap === 'knot' ? 3 : 4), NC.y + NC.h); Y++) for (let X = NC.x; X < NC.x + NC.w; X++) if (NC.m[(Y - NC.y) * NC.w + X - NC.x]) { L = Math.min(L, X - 1); R = Math.max(R, X + 1); }
+    if (NC) for (let Y = Math.max(bandTop, NC.y); Y < Math.min(bandTop + rows, NC.y + NC.h); Y++) for (let X = NC.x; X < NC.x + NC.w; X++) if (NC.m[(Y - NC.y) * NC.w + X - NC.x]) { L = Math.min(L, X - 1); R = Math.max(R, X + 1); }
     band = { ...wrap, img: viewWrapBand(wrap, R - L + 1), x: L, y: bandTop, flip: false, clip: null, sway: undefined, wrap: undefined }; }
   const k = G.length ? out.lastIndexOf(G.reduce((a, b) => out.indexOf(a) > out.indexOf(b) ? a : b)) : out.indexOf(out.find(it => it.slot.id === 'neck' && it.img && !it.lost));
   return [...out.slice(0, k + 1), ...[rise, band].filter(Boolean), ...out.slice(k + 1)]; }
