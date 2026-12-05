@@ -2726,10 +2726,8 @@ function socketRest(id, bob = 0, raw) {                 // (raw: before the new 
 // socket with the hand's drawing, which is fitted to a height by the row map (heightFit). On the new body the hand is then moved onto its arm, or is the
 // body's own smaller hand (a child's): the one place that knows where this body's hand is in this view is rig2Items, which works out how far the spot went
 // with the hand (RIG2_SOCK, as RIG2_DX is for the joints) and takes a held prop along.
-// (KNOWN FAULT kept on TODAY'S body only, so that it stays pixel-identical until the user decides: at Short height its sockets stay on the regular
-// body's rows, a held prop 7 rows above the hand. Taking the first line of socketSize out puts them right there too: the rule is the same.)
+// (The same rule on today's body: at Short height its sockets follow its own drawn rows, so a held prop sits in the hand; Chris, 5 December.)
 function socketSize(b, y) {
-  if (!rig2On()) return [0, 0];
   const D = hDrawn();
   return [0, b === 'head' ? hJointY(SKELETON[b][1], b) - SKELETON[b][1] : /^arm/.test(b) ? hDrawnY(y) - y : (D ? hLmY(y, D) : hDrawnY(y)) - y];
 }
